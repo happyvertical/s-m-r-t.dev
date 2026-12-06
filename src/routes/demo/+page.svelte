@@ -1,4 +1,6 @@
 <script lang="ts">
+	import '@fontsource/jetbrains-mono/latin-500.css';
+	import '@fontsource/jetbrains-mono/latin-700.css';
 	import { siteUrl } from '$lib/site';
 	import { onMount } from 'svelte';
 	import { tryGetThemeContext } from '@happyvertical/smrt-ui/themes';
@@ -17,13 +19,6 @@
 
 	// The three doors below the map (#361), from the one source in `doors.ts`.
 </script>
-
-<svelte:head>
-	<link
-		rel="stylesheet"
-		href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap"
-	/>
-</svelte:head>
 
 <SEO
 	title="Demo"

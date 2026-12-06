@@ -69,10 +69,16 @@ describe('shared site theme', () => {
 	});
 
 	it('loads the faces the font tokens name', () => {
-		const fonts = read('src/app.html');
-		expect(fonts).toContain('family=Gabarito:wght@700;800');
-		expect(fonts).toContain('family=Inter:');
-		expect(fonts).toContain('family=JetBrains+Mono');
+		// Fonts are self-hosted from @fontsource (no third-party font request),
+		// imported once in the root layout.
+		const layout = read('src/routes/+layout.svelte');
+		expect(layout).toContain("'@fontsource/gabarito/latin-700.css'");
+		expect(layout).toContain("'@fontsource/gabarito/latin-800.css'");
+		expect(layout).toContain("'@fontsource/inter/latin-400.css'");
+		expect(layout).toContain("'@fontsource/inter/latin-600.css'");
+		expect(layout).toContain("'@fontsource/jetbrains-mono/latin-400.css'");
+		const html = read('src/app.html');
+		expect(html).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
 
 		const variables = read('src/lib/styles/variables.css');
 		expect(variables).toMatch(/--site-font-sans: var\(--smrt-font-family, Inter,/);

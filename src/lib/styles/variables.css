@@ -9,7 +9,7 @@
 	--grid-gap: 24px;
 	--container-width: 1200px;
 	--site-header-height: 3.5rem;
-	/* Loaded in app.html: Gabarito 700/800, Inter, JetBrains Mono. */
+	/* Self-hosted via @fontsource in +layout.svelte: Gabarito 700/800, Inter, JetBrains Mono. */
 	--site-font-sans: var(--smrt-font-family, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif);
 	--site-font-display: var(
 		--smrt-typography-headline-large-font-family,

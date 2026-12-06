@@ -4,6 +4,12 @@
 	import { page } from '$app/state';
 	import { tick } from 'svelte';
 	import { initMatomo } from '$lib/analytics/matomo';
+	// Self-hosted fonts (OFL), latin subset: no request leaves this origin.
+	import '@fontsource/gabarito/latin-700.css';
+	import '@fontsource/gabarito/latin-800.css';
+	import '@fontsource/inter/latin-400.css';
+	import '@fontsource/inter/latin-600.css';
+	import '@fontsource/jetbrains-mono/latin-400.css';
 	import '$lib/styles/reset.css';
 	import '$lib/styles/variables.css';
 	import '@happyvertical/smrt-ui/themes/styles/all.css';
