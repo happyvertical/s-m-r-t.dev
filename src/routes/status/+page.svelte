@@ -5,7 +5,7 @@
 <InfoPage
 	path="/status"
 	title="Status and incidents"
-	description="What smrt runs as a service, and where problems are reported."
+	description="smrt is a library with no hosted service; where to check dependencies and report problems."
 >
 	<p>
 		smrt is a library, not a hosted service. There is no application to be up or down. The things
