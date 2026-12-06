@@ -22,6 +22,11 @@ const baseUrl = SITE_ORIGIN;
 const staticRoutes = [
 	{ path: '', priority: '1.0', changefreq: 'weekly' },
 	{ path: '/demo', priority: '0.7', changefreq: 'monthly' },
+	{ path: '/about', priority: '0.4', changefreq: 'yearly' },
+	{ path: '/brand', priority: '0.4', changefreq: 'yearly' },
+	{ path: '/changelog', priority: '0.5', changefreq: 'weekly' },
+	{ path: '/status', priority: '0.3', changefreq: 'yearly' },
+	{ path: '/subscribe', priority: '0.4', changefreq: 'yearly' },
 	{ path: '/tools', priority: '0.9', changefreq: 'weekly' },
 	{ path: '/features', priority: '0.95', changefreq: 'weekly' },
 	{ path: '/docs', priority: '0.95', changefreq: 'weekly' },

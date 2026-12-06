@@ -203,6 +203,7 @@ const NON_PROSE_PROPERTIES = new Set([
 	'packages',
 	'page',
 	'packageName',
+	'path',
 	'pinnedVersion',
 	'plane',
 	'prev',

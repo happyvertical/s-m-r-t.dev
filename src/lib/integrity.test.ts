@@ -148,9 +148,12 @@ describe('emitted-route inventory (#187 S4)', () => {
 
 	it('resolves exactly one active primaryNavigation item per emitted content route', () => {
 		// The header links (Docs, Features, Tools, Demo) cover every content
-		// route except the landing page (the brand link) and the standalone
-		// playground, which belong to no door by design, not by omission.
-		const noPrimaryDestination = (path: string) => path === '/' || path === '/playground';
+		// route except the landing page (the brand link), the standalone
+		// playground and the footer-linked site pages (about, brand kit, changelog,
+		// status, subscribe), which belong to no door by design, not by omission.
+		const sitePages = ['/about', '/brand', '/changelog', '/status', '/subscribe'];
+		const noPrimaryDestination = (path: string) =>
+			path === '/' || path === '/playground' || sitePages.includes(path);
 
 		for (const route of contentRoutes) {
 			const activeCount = primaryNavigation.filter((item) =>
@@ -200,7 +203,11 @@ describe('href literals resolve to an emitted route (#187 S4)', () => {
 				const target = stripQueryAndHash(href);
 				expect(
 					// Generated after prerender; exhaustive artifact coverage is checked by check:agent-docs.
-					routesByPath.has(target) || target === '/llms.txt' || target === '/llms-full.txt',
+					routesByPath.has(target) ||
+						target === '/llms.txt' ||
+						target === '/llms-full.txt' ||
+						// Logo files shipped from static/brand.
+						/^\/brand\/smrt-[a-z-]+\.(svg|png)$/.test(target),
 					`${file}: href "${href}" does not resolve to any route in ` +
 						`src/routes (checked "${target}").`
 				).toBe(true);

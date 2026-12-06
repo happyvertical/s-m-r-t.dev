@@ -16,6 +16,10 @@
 				<a href={link.href}>{link.label}</a>
 			{/each}
 			<a href="/docs/reference/faq">FAQ</a>
+			<a href="/about">About</a>
+			<a href="/changelog">Changelog</a>
+			<a href="/brand">Brand</a>
+			<a href="/status">Status</a>
 			<a href="https://github.com/happyvertical/smrt" target="_blank" rel="noreferrer">GitHub ↗</a>
 		</nav>
 	</div>
