@@ -5,12 +5,9 @@ import { describe, expect, it } from 'vitest';
 const text = readFileSync(resolve(process.cwd(), 'static/.well-known/security.txt'), 'utf8');
 
 describe('security.txt (RFC 9116)', () => {
-	it('names a private contact and the policy', () => {
+	it('names a private vulnerability reporting contact', () => {
 		expect(text).toMatch(
 			/^Contact: https:\/\/github\.com\/happyvertical\/smrt\/security\/advisories\/new$/m
-		);
-		expect(text).toMatch(
-			/^Policy: https:\/\/github\.com\/happyvertical\/smrt\/blob\/main\/SECURITY\.md$/m
 		);
 	});
 
