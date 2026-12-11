@@ -101,7 +101,13 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
         with:
           name: build
-          path: s-m-r-t.dev/build/
+          # Allow only the public disclosure file through the hidden-path filter.
+          include-hidden-files: true
+          path: |
+            s-m-r-t.dev/build/
+            !s-m-r-t.dev/build/**/.*
+            !s-m-r-t.dev/build/**/.*/**
+            s-m-r-t.dev/build/.well-known/security.txt
           retention-days: 7
 
   deploy-staging:
