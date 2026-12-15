@@ -8,6 +8,9 @@ import { generate, writeReference } from './generate-release-reference.mjs';
 import { createFixture, versions } from './release-reference/fixtures.mjs';
 import { pinStatus } from './check-release-pin-age.mjs';
 
+// These integration cases compile isolated declaration graphs several times.
+const compilerTest = (name, run) => test(name, { timeout: 30_000 }, run);
+
 function fixture(run) {
 	const dir = mkdtempSync(path.join(tmpdir(), 'smrt-reference-input-'));
 	try {
@@ -17,7 +20,7 @@ function fixture(run) {
 	}
 }
 
-test('projects added, changed and removed public declarations from two releases', () =>
+compilerTest('projects added, changed and removed public declarations from two releases', () =>
 	fixture((dir) => {
 		const first = generate(dir, createFixture(dir, versions[0]));
 		const second = generate(dir, createFixture(dir, versions[1]));
@@ -32,48 +35,52 @@ test('projects added, changed and removed public declarations from two releases'
 		expect(first.bindings[1].signatures[0]).toContain('after: string');
 		expect(second.bindings[0].signatures[0]).toContain('after: number');
 		expect(second.retiredSlugs).toEqual([first.slug]);
-	}));
+	})
+);
 
-test('fails for a removed export, broken example, mixed release and stale or missing output', () =>
-	fixture((dir) => {
-		const selection = createFixture(dir, versions[1]);
-		const [binding] = selection.bindings;
-		expect(() =>
-			generate(dir, { ...selection, bindings: [{ ...binding, symbol: 'dispatchFixture' }] })
-		).toThrow('no longer exports');
-		expect(() =>
-			generate(dir, {
-				...selection,
-				bindings: [
-					{
-						...binding,
-						example:
-							"import { scheduleFixture } from '@happyvertical/smrt-messages'; scheduleFixture('invalid');"
+compilerTest(
+	'fails for a removed export, broken example, mixed release and stale or missing output',
+	() =>
+		fixture((dir) => {
+			const selection = createFixture(dir, versions[1]);
+			const [binding] = selection.bindings;
+			expect(() =>
+				generate(dir, { ...selection, bindings: [{ ...binding, symbol: 'dispatchFixture' }] })
+			).toThrow('no longer exports');
+			expect(() =>
+				generate(dir, {
+					...selection,
+					bindings: [
+						{
+							...binding,
+							example:
+								"import { scheduleFixture } from '@happyvertical/smrt-messages'; scheduleFixture('invalid');"
+						}
+					]
+				})
+			).toThrow('example failed typechecking');
+			const feed = generate(dir, selection);
+			const output = path.join(dir, 'feed.json');
+			expect(() => writeReference(output, feed, true)).toThrow('missing or stale');
+			writeReference(output, feed);
+			expect(() => writeReference(output, feed, true)).not.toThrow();
+			expect(() => writeReference(output, { ...feed, slug: 'other' }, true)).toThrow(
+				'missing or stale'
+			);
+			writeFileSync(
+				path.join(dir, 'package.json'),
+				JSON.stringify({
+					dependencies: {
+						'@happyvertical/smrt-messages': '1.0.0',
+						'@happyvertical/smrt-core': '1.0.0'
 					}
-				]
-			})
-		).toThrow('example failed typechecking');
-		const feed = generate(dir, selection);
-		const output = path.join(dir, 'feed.json');
-		expect(() => writeReference(output, feed, true)).toThrow('missing or stale');
-		writeReference(output, feed);
-		expect(() => writeReference(output, feed, true)).not.toThrow();
-		expect(() => writeReference(output, { ...feed, slug: 'other' }, true)).toThrow(
-			'missing or stale'
-		);
-		writeFileSync(
-			path.join(dir, 'package.json'),
-			JSON.stringify({
-				dependencies: {
-					'@happyvertical/smrt-messages': '1.0.0',
-					'@happyvertical/smrt-core': '1.0.0'
-				}
-			})
-		);
-		expect(() => generate(dir, selection)).toThrow('expected exact pin');
-	}));
+				})
+			);
+			expect(() => generate(dir, selection)).toThrow('expected exact pin');
+		})
+);
 
-test('rejects declarations without the Node runtime export or referenced types', () =>
+compilerTest('rejects declarations without the Node runtime export or referenced types', () =>
 	fixture((dir) => {
 		const name = '@happyvertical/smrt-messages';
 		const fixturePackage = path.join(dir, 'node_modules', name);
@@ -111,33 +118,37 @@ export declare function scheduleFixture(after: BrokenOptions): boolean;
 `
 		);
 		expect(() => generate(dir, selection)).toThrow("Cannot find module './missing.js'");
-	}));
+	})
+);
 
-test('links the selected export despite unrelated or type-suppressed wildcard conflicts', () =>
-	fixture((dir) => {
-		const fixturePackage = path.join(dir, 'node_modules', '@happyvertical/smrt-messages');
-		const selection = createFixture(dir, versions[1]);
-		writeFileSync(
-			path.join(fixturePackage, 'index.js'),
-			"// @ts-nocheck\nexport * from './runtime.js'; export * from './collision.js';"
-		);
-		writeFileSync(
-			path.join(fixturePackage, 'runtime.js'),
-			'export function scheduleFixture() {} export function previewFixture() {} export function helper() {}'
-		);
-		writeFileSync(path.join(fixturePackage, 'collision.js'), 'export function helper() {}');
-		expect(generate(dir, selection).bindings.map(({ label }) => label)).toEqual([
-			'scheduleFixture',
-			'previewFixture'
-		]);
-		writeFileSync(
-			path.join(fixturePackage, 'collision.js'),
-			'export function helper() {} export function scheduleFixture() {}'
-		);
-		expect(() => generate(dir, selection)).toThrow(/Ambiguous import "scheduleFixture"/);
-	}));
+compilerTest(
+	'links the selected export despite unrelated or type-suppressed wildcard conflicts',
+	() =>
+		fixture((dir) => {
+			const fixturePackage = path.join(dir, 'node_modules', '@happyvertical/smrt-messages');
+			const selection = createFixture(dir, versions[1]);
+			writeFileSync(
+				path.join(fixturePackage, 'index.js'),
+				"// @ts-nocheck\nexport * from './runtime.js'; export * from './collision.js';"
+			);
+			writeFileSync(
+				path.join(fixturePackage, 'runtime.js'),
+				'export function scheduleFixture() {} export function previewFixture() {} export function helper() {}'
+			);
+			writeFileSync(path.join(fixturePackage, 'collision.js'), 'export function helper() {}');
+			expect(generate(dir, selection).bindings.map(({ label }) => label)).toEqual([
+				'scheduleFixture',
+				'previewFixture'
+			]);
+			writeFileSync(
+				path.join(fixturePackage, 'collision.js'),
+				'export function helper() {} export function scheduleFixture() {}'
+			);
+			expect(() => generate(dir, selection)).toThrow(/Ambiguous import "scheduleFixture"/);
+		})
+);
 
-test('links package self-reference subpaths when checking wildcard ambiguity', () =>
+compilerTest('links package self-reference subpaths when checking wildcard ambiguity', () =>
 	fixture((dir) => {
 		const name = '@happyvertical/smrt-messages';
 		const fixturePackage = path.join(dir, 'node_modules', name);
@@ -168,7 +179,8 @@ test('links package self-reference subpaths when checking wildcard ambiguity', (
 			'export function scheduleFixture() {}'
 		);
 		expect(() => generate(dir, selection)).toThrow(/Ambiguous import "scheduleFixture"/);
-	}));
+	})
+);
 
 test('surfaces an overdue release and rejects a malformed registry result', () => {
 	const published = '2026-12-11T00:00:00.000Z';
