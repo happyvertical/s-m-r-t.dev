@@ -94,6 +94,14 @@ test('rejects declarations without the Node runtime export or referenced types',
 		expect(() => generate(dir, selection)).toThrow('Node runtime export missing');
 
 		createFixture(dir, versions[1]);
+		writeFileSync(path.join(fixturePackage, 'index.js'), 'export function previewFixture() {}');
+		expect(() => generate(dir, selection)).toThrow('no verifiable named export scheduleFixture');
+
+		createFixture(dir, versions[1]);
+		writeFileSync(path.join(fixturePackage, 'runtime.js'), 'export function previewFixture() {}');
+		expect(() => generate(dir, selection)).toThrow('no verifiable named export scheduleFixture');
+
+		createFixture(dir, versions[1]);
 		writeFileSync(
 			path.join(fixturePackage, 'index.d.ts'),
 			`

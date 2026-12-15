@@ -39,6 +39,10 @@ export function createFixture(root, { version, slug, retiredSlugs, declarations 
 	});
 	writeFileSync(
 		path.join(directory, 'index.js'),
+		`export { ${declarations.map(([symbol]) => symbol).join(', ')} } from './runtime.js';\n`
+	);
+	writeFileSync(
+		path.join(directory, 'runtime.js'),
 		declarations.map(([symbol]) => `export function ${symbol}() {}\n`).join('') +
 			'throw new Error("Reference fixtures must never execute package code");\n'
 	);

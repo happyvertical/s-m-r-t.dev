@@ -49,6 +49,37 @@ function resolveRuntime(project, importPath) {
 	fail(`Node runtime export is not a file for ${importPath}`);
 }
 
+function verifyRuntimeSymbol(runtime, directory, packageType, importPath, symbol) {
+	if (!(runtime.endsWith('.mjs') || (runtime.endsWith('.js') && packageType === 'module'))) {
+		fail(`named Node ESM exports cannot be verified for ${importPath}`);
+	}
+	// Bind the shipped JavaScript and its local re-exports without executing it
+	// or treating a matching declaration as proof of a runtime value.
+	const options = {
+		allowJs: true,
+		noLib: true,
+		noDtsResolution: true,
+		module: ts.ModuleKind.NodeNext,
+		maxNodeModuleJsDepth: Number.POSITIVE_INFINITY,
+		types: []
+	};
+	const host = ts.createCompilerHost(options);
+	const fileExists = host.fileExists.bind(host);
+	host.fileExists = (file) => file.startsWith(directory + path.sep) && fileExists(file);
+	const program = ts.createProgram([runtime], options, host);
+	const source = program.getSourceFile(runtime);
+	const checker = program.getTypeChecker();
+	const moduleSymbol = source && checker.getSymbolAtLocation(source);
+	const exported =
+		moduleSymbol && checker.getExportsOfModule(moduleSymbol).find((item) => item.name === symbol);
+	const target =
+		exported &&
+		(exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported);
+	if (!target?.valueDeclaration || program.getSyntacticDiagnostics().length) {
+		fail(`Node entry for ${importPath} has no verifiable named export ${symbol}`);
+	}
+}
+
 function readBinding(project, lock, binding) {
 	const { importPath, symbol, member } = binding;
 	const name = importPath.split('/').slice(0, 2).join('/');
@@ -132,6 +163,7 @@ function readBinding(project, lock, binding) {
 	if (packageMetadata.name !== name || packageMetadata.version !== version) {
 		fail(`declaration is not from the locked ${name}@${version} package`);
 	}
+	verifyRuntimeSymbol(runtime, dir, packageMetadata.type, importPath, symbol);
 	const artifact = `https://npm.happyvertical.com/${name}/-/${name.split('/').at(-1)}-${version}.tgz`;
 	const sourcePath = path.relative(dir, api.valueDeclaration.getSourceFile().fileName);
 	if (path.isAbsolute(sourcePath) || sourcePath.startsWith('..' + path.sep))
