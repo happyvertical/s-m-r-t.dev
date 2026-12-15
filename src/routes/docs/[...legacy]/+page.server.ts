@@ -7,6 +7,7 @@ import type { PageServerLoad } from './$types';
 // target is the final `/docs/…` page — never a pre-move URL that would 301 again.
 // What left the table and why is in the RESTORE note in legacy-routes.test.ts.
 const destinations: Record<string, string> = {
+	'agent-tooling': '/docs/tooling/developer-discovery',
 	'how-it-works': '/docs/framework',
 	objects: '/docs/foundations/objects-and-collections',
 	// The page's name before #399; `capabilityTarget` follows docMoves to where it lives now.

@@ -95,7 +95,13 @@ jobs:
         run: |
           pnpm run check:links
           pnpm run check:agent-docs
+          pnpm run check:reference-output
           node scripts/check-agent-metadata.mjs
+
+      - name: Build two offline reference fixtures
+        if: github.event_name == 'pull_request'
+        working-directory: s-m-r-t.dev
+        run: pnpm run test:reference-build
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7

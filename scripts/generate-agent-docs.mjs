@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { SITE_ORIGIN as origin } from '../src/lib/site.js';
 
+const referenceFeed = new URL('../src/lib/data/release-reference.generated.json', import.meta.url);
 const sourcePath = fileURLToPath(new URL('./agent-docs/source.txt', import.meta.url));
 const escape = (value) => value.replace(/([\\`*_[\]<>|])/g, '\\$1');
 const clean = (value) => value.replace(/\s+/g, ' ').trim();
@@ -182,6 +183,9 @@ export async function generate(directory = 'build', check = false, source = sour
 		if (!page) throw new Error(`Missing curated page: ${route}`);
 		return page;
 	});
+	const { slug } = JSON.parse(await readFile(referenceFeed, 'utf8'));
+	const reference = pages.find((page) => page.route === `/docs/reference/${slug}`);
+	if (reference) selected.push(reference);
 	const sections = new Map(
 		[
 			'Stack overview',
