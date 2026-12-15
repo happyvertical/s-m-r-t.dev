@@ -137,6 +137,39 @@ test('links the selected export despite unrelated or type-suppressed wildcard co
 		expect(() => generate(dir, selection)).toThrow(/Ambiguous import "scheduleFixture"/);
 	}));
 
+test('links package self-reference subpaths when checking wildcard ambiguity', () =>
+	fixture((dir) => {
+		const name = '@happyvertical/smrt-messages';
+		const fixturePackage = path.join(dir, 'node_modules', name);
+		const selection = createFixture(dir, versions[1]);
+		writeFileSync(
+			path.join(fixturePackage, 'package.json'),
+			JSON.stringify({
+				name,
+				version: versions[1].version,
+				type: 'module',
+				exports: {
+					'.': { types: './index.d.ts', import: './index.js' },
+					'./internal': { import: './collision.js' }
+				}
+			})
+		);
+		writeFileSync(
+			path.join(fixturePackage, 'index.js'),
+			`export * from './runtime.js'; export * from '${name}/internal';`
+		);
+		writeFileSync(path.join(fixturePackage, 'collision.js'), 'export function helper() {}');
+		expect(generate(dir, selection).bindings.map(({ label }) => label)).toEqual([
+			'scheduleFixture',
+			'previewFixture'
+		]);
+		writeFileSync(
+			path.join(fixturePackage, 'collision.js'),
+			'export function scheduleFixture() {}'
+		);
+		expect(() => generate(dir, selection)).toThrow(/Ambiguous import "scheduleFixture"/);
+	}));
+
 test('surfaces an overdue release and rejects a malformed registry result', () => {
 	const published = '2026-12-11T00:00:00.000Z';
 	const packument = {

@@ -50,8 +50,8 @@ function resolveRuntime(project, importPath) {
 	fail(`Node runtime export is not a file for ${importPath}`);
 }
 
-function verifyRuntimeSymbol(runtime, directory, packageType, importPath, symbol) {
-	if (!(runtime.endsWith('.mjs') || (runtime.endsWith('.js') && packageType === 'module'))) {
+function verifyRuntimeSymbol(runtime, directory, metadata, importPath, symbol) {
+	if (!(runtime.endsWith('.mjs') || (runtime.endsWith('.js') && metadata.type === 'module'))) {
 		fail(`named Node ESM exports cannot be verified for ${importPath}`);
 	}
 	// Bind the shipped JavaScript and its local re-exports without executing it
@@ -88,8 +88,14 @@ function verifyRuntimeSymbol(runtime, directory, packageType, importPath, symbol
 			)
 		);
 	if (wildcard) {
-		// Link only the requested name. Other wildcard collisions may coexist
-		// with a valid binding, and producer TS directives cannot hide it.
+		// Link the selected name through relative paths and package self-references.
+		// Third-party dependencies remain outside the pinned package evidence.
+		const dependencies = {
+			...metadata.dependencies,
+			...metadata.peerDependencies,
+			...metadata.optionalDependencies
+		};
+		delete dependencies[metadata.name];
 		try {
 			buildSync({
 				stdin: {
@@ -99,7 +105,8 @@ function verifyRuntimeSymbol(runtime, directory, packageType, importPath, symbol
 				bundle: true,
 				format: 'esm',
 				platform: 'node',
-				packages: 'external',
+				external: Object.keys(dependencies),
+				conditions: [],
 				write: false,
 				logLevel: 'silent'
 			});
@@ -194,7 +201,7 @@ function readBinding(project, lock, binding) {
 	if (packageMetadata.name !== name || packageMetadata.version !== version) {
 		fail(`declaration is not from the locked ${name}@${version} package`);
 	}
-	verifyRuntimeSymbol(runtime, dir, packageMetadata.type, importPath, symbol);
+	verifyRuntimeSymbol(runtime, dir, packageMetadata, importPath, symbol);
 	const artifact = `https://npm.happyvertical.com/${name}/-/${name.split('/').at(-1)}-${version}.tgz`;
 	const sourcePath = path.relative(dir, api.valueDeclaration.getSourceFile().fileName);
 	if (path.isAbsolute(sourcePath) || sourcePath.startsWith('..' + path.sep))
