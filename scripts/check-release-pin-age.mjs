@@ -44,7 +44,11 @@ async function main() {
 	const feed = JSON.parse(
 		await readFile(new URL('src/lib/data/release-reference.generated.json', root), 'utf8')
 	);
+	const sdk = JSON.parse(
+		await readFile(new URL('src/lib/data/sdk-reference.generated.json', root), 'utf8')
+	);
 	const packages = new Map(feed.bindings.map(({ name, version }) => [name, version]));
+	packages.set(sdk.release, sdk.version);
 	console.log('### Release reference pin age (advisory)');
 	console.log('| Package | Released | Locked | Update age | Owner | Next action |');
 	console.log('| --- | --- | --- | --- | --- | --- |');

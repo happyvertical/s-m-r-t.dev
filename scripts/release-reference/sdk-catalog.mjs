@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 
+export const sdkCatalogPackage = '@happyvertical/sdk-mcp';
+
 function canonical(value) {
 	if (Array.isArray(value)) return value.map(canonical);
 	if (value && typeof value === 'object') {
@@ -22,7 +24,7 @@ export function sdkCatalogBinding(catalog, version, id) {
 			.digest('hex');
 	if (digest !== expected) throw new Error('SDK reference catalog digest mismatch');
 	if (
-		catalog.release?.packageName !== '@happyvertical/sdk-mcp' ||
+		catalog.release?.packageName !== sdkCatalogPackage ||
 		catalog.release?.version !== version ||
 		!/^[a-f\d]{40}$/.test(catalog.release?.revision)
 	) {
@@ -56,5 +58,36 @@ export function sdkCatalogBinding(catalog, version, id) {
 		example: capability.example,
 		docsUrl: pkg.docsUrl,
 		revision: catalog.release.revision
+	};
+}
+
+export function sdkWorkbookReference(catalog, version, integrity) {
+	const { binding, example, docsUrl, revision } = sdkCatalogBinding(
+		catalog,
+		version,
+		'spreadsheet.read-xlsx'
+	);
+	const source = `https://github.com/happyvertical/sdk/blob/${revision}/`;
+	if (
+		binding.memberAccess !== 'awaited-factory-result' ||
+		!binding.member ||
+		!example?.id ||
+		!example.url?.startsWith(source) ||
+		!docsUrl?.startsWith(source)
+	) {
+		throw new Error(
+			'SDK workbook reference requires a factory member and release-pinned demo evidence'
+		);
+	}
+	return {
+		slug: 'sdk-xlsx-workbook',
+		release: sdkCatalogPackage,
+		version,
+		digest: catalog.digest,
+		integrity,
+		revision,
+		binding,
+		example,
+		docsUrl
 	};
 }

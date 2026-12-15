@@ -86,12 +86,12 @@ advisory. The daily release pin age report asks site maintainers to investigate
 compatibility and the Renovate update after a newer stable release has been
 available for 72 hours.
 
-This first reference covers selected invoice email bindings. Wider discovery
-depends on the published
-[SDK capability catalog](https://github.com/happyvertical/sdk/issues/1509)
-and [smrt release evidence](https://github.com/happyvertical/smrt/issues/4914).
-Switch inputs after compatible artifacts are published and verified from a
-frozen install. The current project’s dependency tree and the connected host’s
+The invoice reference covers selected bindings from the site's installed
+releases. The SDK workbook reference reads the exact pinned public JSON export
+of `@happyvertical/sdk-mcp` and checks its digest and release-pinned evidence.
+The [smrt release evidence](https://github.com/happyvertical/smrt/issues/4914)
+will supply the application-import reference after a compatible artifact is
+published and verified from a frozen install. The current project’s dependency tree and the connected host’s
 permissions remain the sources for project and runtime availability.
 
 A failed reference or artifact check stops the build before deployment, leaving

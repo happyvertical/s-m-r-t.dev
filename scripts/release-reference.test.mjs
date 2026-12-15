@@ -198,12 +198,19 @@ test('surfaces an overdue release and rejects a malformed registry result', () =
 });
 
 test('accepts the producer catalog fixture and fails closed on incompatible inputs', async () => {
-	const { sdkCatalogBinding } = await import('./release-reference/sdk-catalog.mjs');
+	const { sdkCatalogBinding, sdkWorkbookReference } =
+		await import('./release-reference/sdk-catalog.mjs');
 	const { default: catalog } = await import(
 		'./release-reference/sdk-capability-catalog-v1.fixture.json',
 		{ with: { type: 'json' } }
 	);
 	const version = catalog.release.version;
+	expect(sdkWorkbookReference(catalog, version, 'sha512-fixture')).toMatchObject({
+		slug: 'sdk-xlsx-workbook',
+		version,
+		digest: catalog.digest,
+		example: { id: 'xlsx-workbook-roundtrip' }
+	});
 	expect(sdkCatalogBinding(catalog, version, 'spreadsheet.read-xlsx')).toMatchObject({
 		binding: {
 			importPath: '@happyvertical/spreadsheets',

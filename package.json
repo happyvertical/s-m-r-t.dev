@@ -36,6 +36,7 @@
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@happyvertical/email": "0.116.8",
+		"@happyvertical/sdk-mcp": "0.124.2",
 		"@happyvertical/smrt-cli": "0.70.2",
 		"@sveltejs/adapter-auto": "^7.0.1",
 		"@sveltejs/adapter-static": "^3.0.10",
