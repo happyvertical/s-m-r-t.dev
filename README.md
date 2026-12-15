@@ -73,9 +73,8 @@ configuration in `infra/`. See [infra/README.md](infra/README.md).
 ### Release reference
 
 The invoice-email reference is built from exact, lockfile-integrity-pinned
-smrt and SDK packages. The site reads the public declaration export maps at
-build time and compiles the displayed examples without loading package runtime
-code. The generated data feeds the reference route, package-page links, site
+smrt and SDK packages. The site verifies Node can resolve the public runtime exports and typechecks the
+displayed examples and their declarations without loading package runtime code. The generated data feeds the reference route, package-page links, site
 search, sitemap, and the HTML-based agent exports.
 
 When reviewing a pin update, run `pnpm run generate:release-reference`, inspect

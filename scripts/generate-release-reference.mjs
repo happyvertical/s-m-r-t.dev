@@ -1,5 +1,6 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
+import { readFileSync, mkdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import ts from 'typescript';
@@ -11,8 +12,8 @@ const options = {
 	target: ts.ScriptTarget.ESNext,
 	module: ts.ModuleKind.NodeNext,
 	strict: true,
-	skipLibCheck: true,
-	types: [],
+	types: ['node'],
+	typeRoots: [path.join(root, 'node_modules/@types')],
 	noEmit: true
 };
 
@@ -25,6 +26,27 @@ function integrity(lock, name, version) {
 	const found = entry >= 0 && lock.split('\n')[entry + 1]?.match(/integrity: (sha512-[\w+/=]+)/);
 	if (!found) fail(`${name}@${version} is missing lockfile integrity`);
 	return found[1];
+}
+
+function resolveRuntime(project, importPath) {
+	try {
+		const url = execFileSync(
+			process.execPath,
+			[
+				'--input-type=module',
+				'--eval',
+				'process.stdout.write(import.meta.resolve(process.argv[1]));',
+				'--',
+				importPath
+			],
+			{ cwd: project, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }
+		);
+		const file = fileURLToPath(url);
+		if (statSync(file).isFile()) return ts.sys.realpath(file);
+	} catch {
+		fail(`Node runtime export missing or inaccessible for ${importPath}`);
+	}
+	fail(`Node runtime export is not a file for ${importPath}`);
 }
 
 function readBinding(project, lock, binding) {
@@ -102,12 +124,18 @@ function readBinding(project, lock, binding) {
 		dir = parent;
 	}
 	const packageMetadata = json(path.join(dir, 'package.json'));
+	const runtime = resolveRuntime(project, importPath);
+	const runtimePath = path.relative(dir, runtime);
+	if (path.isAbsolute(runtimePath) || runtimePath.startsWith('..' + path.sep)) {
+		fail(`Node runtime export for ${importPath} is outside ${name}`);
+	}
 	if (packageMetadata.name !== name || packageMetadata.version !== version) {
 		fail(`declaration is not from the locked ${name}@${version} package`);
 	}
 	const artifact = `https://npm.happyvertical.com/${name}/-/${name.split('/').at(-1)}-${version}.tgz`;
 	const sourcePath = path.relative(dir, api.valueDeclaration.getSourceFile().fileName);
-	if (sourcePath.startsWith('../')) fail(`declaration for ${label} is outside ${name}`);
+	if (path.isAbsolute(sourcePath) || sourcePath.startsWith('..' + path.sep))
+		fail(`declaration for ${label} is outside ${name}`);
 	const description = [api, target]
 		.map((item) => ts.displayPartsToString(item.getDocumentationComment(checker)))
 		.find(Boolean);

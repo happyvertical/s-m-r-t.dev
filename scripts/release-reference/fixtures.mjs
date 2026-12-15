@@ -35,8 +35,13 @@ export function createFixture(root, { version, slug, retiredSlugs, declarations 
 		name,
 		version,
 		type: 'module',
-		exports: { '.': { types: './index.d.ts' } }
+		exports: { '.': { types: './index.d.ts', import: './index.js' } }
 	});
+	writeFileSync(
+		path.join(directory, 'index.js'),
+		declarations.map(([symbol]) => `export function ${symbol}() {}\n`).join('') +
+			'throw new Error("Reference fixtures must never execute package code");\n'
+	);
 	writeFileSync(
 		path.join(directory, 'index.d.ts'),
 		declarations

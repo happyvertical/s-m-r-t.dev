@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { expect, test } from 'vitest';
@@ -71,6 +71,38 @@ test('fails for a removed export, broken example, mixed release and stale or mis
 			})
 		);
 		expect(() => generate(dir, selection)).toThrow('expected exact pin');
+	}));
+
+test('rejects declarations without the Node runtime export or referenced types', () =>
+	fixture((dir) => {
+		const name = '@happyvertical/smrt-messages';
+		const fixturePackage = path.join(dir, 'node_modules', name);
+		const selection = createFixture(dir, versions[1]);
+		writeFileSync(
+			path.join(fixturePackage, 'package.json'),
+			JSON.stringify({
+				name,
+				version: versions[1].version,
+				type: 'module',
+				exports: { '.': { types: './index.d.ts' } }
+			})
+		);
+		expect(() => generate(dir, selection)).toThrow('Node runtime export missing');
+
+		createFixture(dir, versions[1]);
+		unlinkSync(path.join(fixturePackage, 'index.js'));
+		expect(() => generate(dir, selection)).toThrow('Node runtime export missing');
+
+		createFixture(dir, versions[1]);
+		writeFileSync(
+			path.join(fixturePackage, 'index.d.ts'),
+			`
+import type { BrokenOptions } from './missing.js';
+/** Fixture with an unresolved dependency. */
+export declare function scheduleFixture(after: BrokenOptions): boolean;
+`
+		);
+		expect(() => generate(dir, selection)).toThrow("Cannot find module './missing.js'");
 	}));
 
 test('surfaces an overdue release and rejects a malformed registry result', () => {
