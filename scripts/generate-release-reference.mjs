@@ -57,6 +57,7 @@ function verifyRuntimeSymbol(runtime, directory, packageType, importPath, symbol
 	// or treating a matching declaration as proof of a runtime value.
 	const options = {
 		allowJs: true,
+		checkJs: true,
 		noLib: true,
 		noDtsResolution: true,
 		module: ts.ModuleKind.NodeNext,
@@ -77,6 +78,16 @@ function verifyRuntimeSymbol(runtime, directory, packageType, importPath, symbol
 		(exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported);
 	if (!target?.valueDeclaration || program.getSyntacticDiagnostics().length) {
 		fail(`Node entry for ${importPath} has no verifiable named export ${symbol}`);
+	}
+	for (const file of program.getSourceFiles()) {
+		const wildcard = file.statements.some(
+			(statement) =>
+				ts.isExportDeclaration(statement) && !statement.exportClause && statement.moduleSpecifier
+		);
+		// TS2308 denotes the conflicting wildcard binding that Node rejects.
+		if (wildcard && program.getSemanticDiagnostics(file).some(({ code }) => code === 2308)) {
+			fail(`Node entry for ${importPath} has conflicting wildcard exports`);
+		}
 	}
 }
 

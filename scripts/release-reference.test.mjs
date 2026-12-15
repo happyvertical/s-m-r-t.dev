@@ -103,6 +103,17 @@ test('rejects declarations without the Node runtime export or referenced types',
 
 		createFixture(dir, versions[1]);
 		writeFileSync(
+			path.join(fixturePackage, 'index.js'),
+			"export * from './runtime.js'; export * from './collision.js';"
+		);
+		writeFileSync(
+			path.join(fixturePackage, 'collision.js'),
+			'export function scheduleFixture() {}'
+		);
+		expect(() => generate(dir, selection)).toThrow('conflicting wildcard exports');
+
+		createFixture(dir, versions[1]);
+		writeFileSync(
 			path.join(fixturePackage, 'index.d.ts'),
 			`
 import type { BrokenOptions } from './missing.js';
