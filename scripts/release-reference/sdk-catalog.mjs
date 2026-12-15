@@ -14,15 +14,20 @@ function canonical(value) {
 	return value;
 }
 
-export function sdkCatalogBinding(catalog, version, id) {
-	if (catalog?.schemaVersion !== 1) throw new Error('Unsupported SDK reference catalog schema');
-	const { digest, ...payload } = catalog;
-	const expected =
+export function sdkCatalogDigest(payload) {
+	return (
 		'sha256:' +
 		createHash('sha256')
 			.update(JSON.stringify(canonical(payload)))
-			.digest('hex');
-	if (digest !== expected) throw new Error('SDK reference catalog digest mismatch');
+			.digest('hex')
+	);
+}
+
+export function sdkCatalogBinding(catalog, version, id) {
+	if (catalog?.schemaVersion !== 1) throw new Error('Unsupported SDK reference catalog schema');
+	const { digest, ...payload } = catalog;
+	if (digest !== sdkCatalogDigest(payload))
+		throw new Error('SDK reference catalog digest mismatch');
 	if (
 		catalog.release?.packageName !== sdkCatalogPackage ||
 		catalog.release?.version !== version ||
@@ -61,19 +66,29 @@ export function sdkCatalogBinding(catalog, version, id) {
 	};
 }
 
+function isPinnedSdkSource(value, revision) {
+	if (typeof value !== 'string' || !URL.canParse(value)) return false;
+	const url = new URL(value);
+	return (
+		url.origin === 'https://github.com' &&
+		!url.username &&
+		!url.password &&
+		url.pathname.startsWith(`/happyvertical/sdk/blob/${revision}/`)
+	);
+}
+
 export function sdkWorkbookReference(catalog, version, integrity) {
 	const { binding, example, docsUrl, revision } = sdkCatalogBinding(
 		catalog,
 		version,
 		'spreadsheet.read-xlsx'
 	);
-	const source = `https://github.com/happyvertical/sdk/blob/${revision}/`;
 	if (
 		binding.memberAccess !== 'awaited-factory-result' ||
 		!binding.member ||
 		!example?.id ||
-		!example.url?.startsWith(source) ||
-		!docsUrl?.startsWith(source)
+		!isPinnedSdkSource(example.url, revision) ||
+		!isPinnedSdkSource(docsUrl, revision)
 	) {
 		throw new Error(
 			'SDK workbook reference requires a factory member and release-pinned demo evidence'

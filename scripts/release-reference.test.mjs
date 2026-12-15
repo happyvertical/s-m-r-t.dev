@@ -230,3 +230,32 @@ test('accepts the producer catalog fixture and fails closed on incompatible inpu
 	);
 	expect(() => sdkCatalogBinding(catalog, version, 'unknown')).toThrow('does not verify intent');
 });
+
+test('rejects SDK source links whose normalized path leaves the pinned revision', async () => {
+	const { sdkCatalogDigest, sdkWorkbookReference } =
+		await import('./release-reference/sdk-catalog.mjs');
+	const { default: catalog } = await import(
+		'./release-reference/sdk-capability-catalog-v1.fixture.json',
+		{
+			with: { type: 'json' }
+		}
+	);
+	const { version, revision } = catalog.release;
+	const root = `https://github.com/happyvertical/sdk/blob/${revision}/`;
+
+	for (const link of ['package guidance', 'round-trip example']) {
+		const payload = structuredClone(catalog);
+		delete payload.digest;
+		const workbook = payload.capabilities.find(({ id }) => id === 'spreadsheet.read-xlsx');
+		if (link === 'package guidance') {
+			payload.packages.find(({ name }) => name === workbook.binding.packageName).docsUrl =
+				root + '../main/packages/spreadsheets/AGENT.md';
+		} else {
+			workbook.example.url = root + '%2e%2e/main/packages/spreadsheets/src/spreadsheets.test.ts';
+		}
+		const altered = { ...payload, digest: sdkCatalogDigest(payload) };
+		expect(() => sdkWorkbookReference(altered, version, 'sha512-fixture'), link).toThrow(
+			'release-pinned demo evidence'
+		);
+	}
+});
