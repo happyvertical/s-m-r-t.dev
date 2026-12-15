@@ -103,17 +103,6 @@ test('rejects declarations without the Node runtime export or referenced types',
 
 		createFixture(dir, versions[1]);
 		writeFileSync(
-			path.join(fixturePackage, 'index.js'),
-			"export * from './runtime.js'; export * from './collision.js';"
-		);
-		writeFileSync(
-			path.join(fixturePackage, 'collision.js'),
-			'export function scheduleFixture() {}'
-		);
-		expect(() => generate(dir, selection)).toThrow('conflicting wildcard exports');
-
-		createFixture(dir, versions[1]);
-		writeFileSync(
 			path.join(fixturePackage, 'index.d.ts'),
 			`
 import type { BrokenOptions } from './missing.js';
@@ -122,6 +111,30 @@ export declare function scheduleFixture(after: BrokenOptions): boolean;
 `
 		);
 		expect(() => generate(dir, selection)).toThrow("Cannot find module './missing.js'");
+	}));
+
+test('links the selected export despite unrelated or type-suppressed wildcard conflicts', () =>
+	fixture((dir) => {
+		const fixturePackage = path.join(dir, 'node_modules', '@happyvertical/smrt-messages');
+		const selection = createFixture(dir, versions[1]);
+		writeFileSync(
+			path.join(fixturePackage, 'index.js'),
+			"// @ts-nocheck\nexport * from './runtime.js'; export * from './collision.js';"
+		);
+		writeFileSync(
+			path.join(fixturePackage, 'runtime.js'),
+			'export function scheduleFixture() {} export function previewFixture() {} export function helper() {}'
+		);
+		writeFileSync(path.join(fixturePackage, 'collision.js'), 'export function helper() {}');
+		expect(generate(dir, selection).bindings.map(({ label }) => label)).toEqual([
+			'scheduleFixture',
+			'previewFixture'
+		]);
+		writeFileSync(
+			path.join(fixturePackage, 'collision.js'),
+			'export function helper() {} export function scheduleFixture() {}'
+		);
+		expect(() => generate(dir, selection)).toThrow(/Ambiguous import "scheduleFixture"/);
 	}));
 
 test('surfaces an overdue release and rejects a malformed registry result', () => {

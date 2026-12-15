@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, mkdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { buildSync } from 'esbuild';
 import ts from 'typescript';
 import { invoiceEmail } from './release-reference/selection.mjs';
 
@@ -57,7 +58,6 @@ function verifyRuntimeSymbol(runtime, directory, packageType, importPath, symbol
 	// or treating a matching declaration as proof of a runtime value.
 	const options = {
 		allowJs: true,
-		checkJs: true,
 		noLib: true,
 		noDtsResolution: true,
 		module: ts.ModuleKind.NodeNext,
@@ -79,14 +79,34 @@ function verifyRuntimeSymbol(runtime, directory, packageType, importPath, symbol
 	if (!target?.valueDeclaration || program.getSyntacticDiagnostics().length) {
 		fail(`Node entry for ${importPath} has no verifiable named export ${symbol}`);
 	}
-	for (const file of program.getSourceFiles()) {
-		const wildcard = file.statements.some(
-			(statement) =>
-				ts.isExportDeclaration(statement) && !statement.exportClause && statement.moduleSpecifier
+	const wildcard = program
+		.getSourceFiles()
+		.some((file) =>
+			file.statements.some(
+				(statement) =>
+					ts.isExportDeclaration(statement) && !statement.exportClause && statement.moduleSpecifier
+			)
 		);
-		// TS2308 denotes the conflicting wildcard binding that Node rejects.
-		if (wildcard && program.getSemanticDiagnostics(file).some(({ code }) => code === 2308)) {
-			fail(`Node entry for ${importPath} has conflicting wildcard exports`);
+	if (wildcard) {
+		// Link only the requested name. Other wildcard collisions may coexist
+		// with a valid binding, and producer TS directives cannot hide it.
+		try {
+			buildSync({
+				stdin: {
+					contents: `import { ${JSON.stringify(symbol)} as binding } from ${JSON.stringify(runtime)}; export { binding };`,
+					resolveDir: directory
+				},
+				bundle: true,
+				format: 'esm',
+				platform: 'node',
+				packages: 'external',
+				write: false,
+				logLevel: 'silent'
+			});
+		} catch (error) {
+			fail(
+				`Node entry for ${importPath} cannot link ${symbol}: ${error.errors?.[0]?.text ?? error.message}`
+			);
 		}
 	}
 }

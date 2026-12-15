@@ -45,6 +45,7 @@
 		"@testing-library/svelte": "^5.4.2",
 		"@types/d3-force": "3.0.10",
 		"@types/node": "26.2.0",
+		"esbuild": "0.28.1",
 		"eslint": "^10.9.1",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.23.0",
