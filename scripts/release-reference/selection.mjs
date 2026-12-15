@@ -39,3 +39,20 @@ export async function recordSuccessfulDelivery(invoice: Invoice) {
 	],
 	retiredSlugs: []
 };
+
+export const smrtWorkbook = {
+	slug: 'smrt-workbook-import',
+	title: 'Import a workbook into a smrt app',
+	intent:
+		'Validate an import plan, load a workbook into an application target, and verify the loaded data.',
+	bindings: [
+		{
+			importPath: '@happyvertical/smrt-spreadsheets/import',
+			symbol: 'runImport',
+			example: `import { runImport, type RunImportOptions } from '@happyvertical/smrt-spreadsheets/import';
+
+export const importWorkbook = (options: RunImportOptions) => runImport(options);`
+		}
+	],
+	retiredSlugs: []
+};

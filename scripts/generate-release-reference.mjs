@@ -1,12 +1,24 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, mkdirSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import {
+	readFileSync,
+	mkdirSync,
+	realpathSync,
+	renameSync,
+	statSync,
+	writeFileSync
+} from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildSync } from 'esbuild';
 import ts from 'typescript';
 import { sdkCatalogPackage, sdkWorkbookReference } from './release-reference/sdk-catalog.mjs';
-import { invoiceEmail } from './release-reference/selection.mjs';
+import { invoiceEmail, smrtWorkbook } from './release-reference/selection.mjs';
+import {
+	smrtCatalogPackage,
+	smrtCatalogPath,
+	smrtWorkbookCatalog
+} from './release-reference/smrt-catalog.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
@@ -28,6 +40,10 @@ function integrity(lock, name, version) {
 	const found = entry >= 0 && lock.split('\n')[entry + 1]?.match(/integrity: (sha512-[\w+/=]+)/);
 	if (!found) fail(`${name}@${version} is missing lockfile integrity`);
 	return found[1];
+}
+
+function archiveUrl(name, version) {
+	return `https://npm.happyvertical.com/${name}/-/${name.split('/').at(-1)}-${version}.tgz`;
 }
 
 function resolveRuntime(project, importPath) {
@@ -203,7 +219,6 @@ function readBinding(project, lock, binding) {
 		fail(`declaration is not from the locked ${name}@${version} package`);
 	}
 	verifyRuntimeSymbol(runtime, dir, packageMetadata, importPath, symbol);
-	const artifact = `https://npm.happyvertical.com/${name}/-/${name.split('/').at(-1)}-${version}.tgz`;
 	const sourcePath = path.relative(dir, api.valueDeclaration.getSourceFile().fileName);
 	if (path.isAbsolute(sourcePath) || sourcePath.startsWith('..' + path.sep))
 		fail(`declaration for ${label} is outside ${name}`);
@@ -216,7 +231,7 @@ function readBinding(project, lock, binding) {
 		name,
 		version,
 		importPath,
-		artifact,
+		artifact: archiveUrl(name, version),
 		sourcePath,
 		description,
 		integrity: integrity(lock, name, version),
@@ -245,6 +260,30 @@ export function generate(project = root, selection = invoiceEmail) {
 		intent,
 		retiredSlugs,
 		bindings: bindings.map((binding) => readBinding(project, lock, binding))
+	};
+}
+
+export function generateSmrtWorkbookReference(project = root) {
+	const name = smrtCatalogPackage;
+	const site = json(path.join(project, 'package.json'));
+	const version = site.dependencies?.[name] ?? site.devDependencies?.[name];
+	if (!version || version !== site.dependencies?.['@happyvertical/smrt-core']) {
+		fail('smrt catalog and the framework must use the same exact pin');
+	}
+	const lock = readFileSync(path.join(project, 'pnpm-lock.yaml'), 'utf8');
+	const lockedIntegrity = integrity(lock, name, version);
+	const installed = realpathSync(path.join(project, 'node_modules', name));
+	const metadata = json(path.join(installed, 'package.json'));
+	if (metadata.name !== name || metadata.version !== version) {
+		fail(`smrt catalog package does not match exact pin ${version}`);
+	}
+	const catalogFile = realpathSync(path.join(installed, smrtCatalogPath));
+	if (!catalogFile.startsWith(installed + path.sep))
+		fail('smrt catalog is outside the locked package');
+	const catalog = smrtWorkbookCatalog(readFileSync(catalogFile), version);
+	return {
+		...generate(project, smrtWorkbook),
+		catalog: { ...catalog, integrity: lockedIntegrity, artifact: archiveUrl(name, version) }
 	};
 }
 
