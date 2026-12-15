@@ -1,0 +1,116 @@
+// @vitest-environment node
+
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { expect, test } from 'vitest';
+import { generate, writeReference } from './generate-release-reference.mjs';
+import { createFixture, versions } from './release-reference/fixtures.mjs';
+import { pinStatus } from './check-release-pin-age.mjs';
+
+function fixture(run) {
+	const dir = mkdtempSync(path.join(tmpdir(), 'smrt-reference-input-'));
+	try {
+		run(dir);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+}
+
+test('projects added, changed and removed public declarations from two releases', () =>
+	fixture((dir) => {
+		const first = generate(dir, createFixture(dir, versions[0]));
+		const second = generate(dir, createFixture(dir, versions[1]));
+		expect(first.bindings.map(({ label }) => label)).toEqual([
+			'dispatchFixture',
+			'scheduleFixture'
+		]);
+		expect(second.bindings.map(({ label }) => label)).toEqual([
+			'scheduleFixture',
+			'previewFixture'
+		]);
+		expect(first.bindings[1].signatures[0]).toContain('after: string');
+		expect(second.bindings[0].signatures[0]).toContain('after: number');
+		expect(second.retiredSlugs).toEqual([first.slug]);
+	}));
+
+test('fails for a removed export, broken example, mixed release and stale or missing output', () =>
+	fixture((dir) => {
+		const selection = createFixture(dir, versions[1]);
+		const [binding] = selection.bindings;
+		expect(() =>
+			generate(dir, { ...selection, bindings: [{ ...binding, symbol: 'dispatchFixture' }] })
+		).toThrow('no longer exports');
+		expect(() =>
+			generate(dir, {
+				...selection,
+				bindings: [
+					{
+						...binding,
+						example:
+							"import { scheduleFixture } from '@happyvertical/smrt-messages'; scheduleFixture('invalid');"
+					}
+				]
+			})
+		).toThrow('example failed typechecking');
+		const feed = generate(dir, selection);
+		const output = path.join(dir, 'feed.json');
+		expect(() => writeReference(output, feed, true)).toThrow('missing or stale');
+		writeReference(output, feed);
+		expect(() => writeReference(output, feed, true)).not.toThrow();
+		expect(() => writeReference(output, { ...feed, slug: 'other' }, true)).toThrow(
+			'missing or stale'
+		);
+		writeFileSync(
+			path.join(dir, 'package.json'),
+			JSON.stringify({
+				dependencies: {
+					'@happyvertical/smrt-messages': '1.0.0',
+					'@happyvertical/smrt-core': '1.0.0'
+				}
+			})
+		);
+		expect(() => generate(dir, selection)).toThrow('expected exact pin');
+	}));
+
+test('surfaces an overdue release and rejects a malformed registry result', () => {
+	const published = '2026-12-11T00:00:00.000Z';
+	const packument = {
+		'dist-tags': { latest: '1.2.0' },
+		time: { '1.1.0': published, '1.2.0': '2026-12-14T00:00:00Z' }
+	};
+	expect(pinStatus('package', '1.0.0', packument, Date.parse('2026-12-14T01:00:00Z'))).toContain(
+		'73h | Site maintainers | Investigate'
+	);
+	expect(pinStatus('package', '1.2.0', packument, Date.parse('2026-12-14T01:00:00Z'))).toContain(
+		'Current'
+	);
+	expect(() => pinStatus('package', '1.0.0', {})).toThrow('No dated latest release');
+});
+
+test('accepts the producer catalog fixture and fails closed on incompatible inputs', async () => {
+	const { sdkCatalogBinding } = await import('./release-reference/sdk-catalog.mjs');
+	const { default: catalog } = await import(
+		'./release-reference/sdk-capability-catalog-v1.fixture.json',
+		{ with: { type: 'json' } }
+	);
+	const version = catalog.release.version;
+	expect(sdkCatalogBinding(catalog, version, 'spreadsheet.read-xlsx')).toMatchObject({
+		binding: {
+			importPath: '@happyvertical/spreadsheets',
+			symbol: 'getSpreadsheets',
+			member: 'read',
+			memberAccess: 'awaited-factory-result'
+		}
+	});
+	expect(() =>
+		sdkCatalogBinding({ ...catalog, schemaVersion: 2 }, version, 'spreadsheet.read-xlsx')
+	).toThrow('Unsupported');
+	expect(() =>
+		sdkCatalogBinding({ ...catalog, packages: [] }, version, 'spreadsheet.read-xlsx')
+	).toThrow('digest mismatch');
+	expect(() => sdkCatalogBinding(catalog, '1.0.0', 'spreadsheet.read-xlsx')).toThrow(
+		'does not match the pin'
+	);
+	expect(() => sdkCatalogBinding(catalog, version, 'unknown')).toThrow('does not verify intent');
+});

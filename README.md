@@ -69,3 +69,33 @@ configuration in `infra/`. See [infra/README.md](infra/README.md).
   it before you change any copy.
 - [AGENTS.md](AGENTS.md) holds the contribution rules: how content is authored,
   the dependency policy, and what must stay green.
+
+### Release reference
+
+The invoice-email reference is built from exact, lockfile-integrity-pinned
+smrt and SDK packages. The site reads the public declaration export maps at
+build time and compiles the displayed examples without loading package runtime
+code. The generated data feeds the reference route, package-page links, site
+search, sitemap, and the HTML-based agent exports.
+
+When reviewing a pin update, run `pnpm run generate:release-reference`, inspect
+the generated diff, and commit it with the lockfile. The build fails when the
+feed is missing, stale, or incompatible. `pnpm run test:reference-build` renders
+two offline fixture releases to check additions, signature changes, URL
+retirement, and removal across surfaces. The existing prose-hash audit remains
+advisory. The daily release pin age report asks site maintainers to investigate
+compatibility and the Renovate update after a newer stable release has been
+available for 72 hours.
+
+This first reference covers selected invoice email bindings. Wider discovery
+depends on the published
+[SDK capability catalog](https://github.com/happyvertical/sdk/issues/1509)
+and [smrt release evidence](https://github.com/happyvertical/smrt/issues/4914).
+Switch inputs after compatible artifacts are published and verified from a
+frozen install. The current project’s dependency tree and the connected host’s
+permissions remain the sources for project and runtime availability.
+
+A failed reference or artifact check stops the build before deployment, leaving
+the previous site live. If a pin passes build checks but a deployed regression
+appears, revert the pin update and its generated feed together. Build the
+reverted lockfile and use the existing deployment workflow after checks pass.

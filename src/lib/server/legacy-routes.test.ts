@@ -54,7 +54,7 @@ const RESTORE_DONT_RENUMBER =
  *   so no legacy URL chains through a pre-move path.
  *
  * So 18 → 13 is not a lost URL: all 18 still answer, as the pre-move test at
- * the bottom of this file checks. If 13 drops, restore the entry.
+ * the bottom of this file checks. The developer tooling redirect adds a fourteenth entry. Restore missing entries.
  */
 const DOCS_LEGACY_COLLISION_NOTE = RESTORE_DONT_RENUMBER + ' See the #365 note above the count.';
 
@@ -81,10 +81,11 @@ describe('legacy static routes', () => {
 	it('prerenders every removed documentation page', async () => {
 		const paths = (await docsEntries()).map(({ legacy }) => legacy);
 
-		expect(paths, DOCS_LEGACY_COLLISION_NOTE).toHaveLength(13);
+		expect(paths, DOCS_LEGACY_COLLISION_NOTE).toHaveLength(14);
 		expect(new Set(paths).size).toBe(paths.length);
 		expect(paths).toEqual(
 			expect.arrayContaining([
+				'agent-tooling',
 				'components/feedback/confirm-dialog',
 				'components/feedback/progress-bar'
 			])

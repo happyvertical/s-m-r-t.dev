@@ -1,4 +1,5 @@
 import type { Guide } from '$lib/data/guides';
+import { releaseReferencePath } from '$lib/release-reference';
 
 /**
  * Released smrt version every claim in this section was verified against.
@@ -76,6 +77,40 @@ export const toolingSurfaceBoundaries = [
 ] as const;
 
 export const toolingGuides: Guide[] = [
+	{
+		slug: 'developer-discovery',
+		navTitle: 'Developer discovery',
+		title: 'Discover developer APIs by intent',
+		eyebrow: 'Developer tooling',
+		lede: 'Find the framework operation and the SDK adapter for a task before you install either package.',
+		plainEnglish:
+			'Use the release reference to find an import. Then check the project for that version and its running host for the tools available to the current principal.',
+		packages: ['smrt-dev-mcp', 'smrt-cli'],
+		sections: [
+			{
+				title: 'Find the released operation',
+				intro:
+					'Start with the task in site search. For invoice email, open the release reference. Use the persona messaging service to send through a configured route, the SDK email client to inspect the underlying transport, and the Commerce invoice operation to record successful delivery.',
+				links: [{ label: 'Invoice email release reference', href: releaseReferencePath }]
+			},
+			{
+				title: 'Verify the project binding',
+				intro:
+					'From the app directory, use pnpm why for the owning package. Read the installed package exports and declarations, then typecheck the import in the app. An app with no matching dependency can still use the release reference to choose which package to install.',
+				lang: 'bash',
+				code: 'pnpm why @happyvertical/smrt-messages\npnpm why @happyvertical/email\npnpm why @happyvertical/smrt-commerce'
+			},
+			{
+				title: 'Check current tool permissions',
+				intro:
+					'If an agent will call an app tool, connect to the app MCP host with that agent’s credentials and inspect its tools/list response. Verify the required action and tenant scope in the app. A package export and a tool exposed to a principal are separate checks.',
+				links: [
+					{ label: 'Development MCP', href: '/docs/tooling/dev-mcp' },
+					{ label: 'Application MCP', href: '/docs/tooling/app-mcp' }
+				]
+			}
+		]
+	},
 	{
 		slug: 'development-workflow',
 		navTitle: 'CLI and local workflow',

@@ -1,5 +1,6 @@
 import { movedHref } from '$lib/data/doc-moves';
 import type { Guide } from '$lib/data/guides';
+import { releaseReferenceGuide } from '$lib/release-reference';
 import { SMRT_VERSION } from '$lib/version';
 
 /**
@@ -16,6 +17,7 @@ const SMRT_TREE = `https://github.com/happyvertical/smrt/blob/v${REFERENCE_PINNE
 const INSTALLED_TREE = `https://github.com/happyvertical/smrt/blob/v${SMRT_VERSION}`;
 
 export const referenceGuides: Guide[] = [
+	releaseReferenceGuide,
 	{
 		slug: 'saadl',
 		navTitle: 'What is a SAADL?',

@@ -1,0 +1,53 @@
+{
+	"slug": "invoice-email",
+	"title": "Invoice email API",
+	"intent": "Send invoice email, use the SDK email transport, and record successful delivery.",
+	"retiredSlugs": [],
+	"bindings": [
+		{
+			"label": "PersonaMessagingService.send",
+			"name": "@happyvertical/smrt-messages",
+			"version": "0.70.2",
+			"importPath": "@happyvertical/smrt-messages",
+			"artifact": "https://npm.happyvertical.com/@happyvertical/smrt-messages/-/smrt-messages-0.70.2.tgz",
+			"sourcePath": "dist/services/PersonaMessagingService.d.ts",
+			"description": "Resolves a persona-owned route and delivers a persisted outbound message.",
+			"integrity": "sha512-9TgUFyQZJtV5L7mK9fTUTWTSYLt+njfUN72RChEtsfYQV/5hoRvlBV35Nn+bdfKRIYrlm4AxWzKio0DHmc9ueA==",
+			"declarationDigest": "7cfde573da097872968ee72c63d7f6f19c12421ab335eb29845f899dcda847df",
+			"signatures": [
+				"send(input: SendPersonaMessageOptions): Promise<PersonaMessageSendResult>"
+			],
+			"example": "import type { PersonaMessagingService } from '@happyvertical/smrt-messages';\n\nexport function deliverInvoiceEmail(\n  service: PersonaMessagingService,\n  input: Parameters<PersonaMessagingService['send']>[0]\n) {\n  return service.send(input);\n}"
+		},
+		{
+			"label": "getEmailClient",
+			"name": "@happyvertical/email",
+			"version": "0.116.8",
+			"importPath": "@happyvertical/email",
+			"artifact": "https://npm.happyvertical.com/@happyvertical/email/-/email-0.116.8.tgz",
+			"sourcePath": "dist/shared/factory.d.ts",
+			"description": "Create an email client adapter instance",
+			"integrity": "sha512-wZv0ygGxQAbDK8EpPi/V/eVSyYgv6g5Uj1r8OpDOq2r6th8AE9wWkvUc0uddrumW4aSRJxPUWrhwfgGX8tSoaw==",
+			"declarationDigest": "476b3ef6ae511c6f1eb4c45f53a25de6158d3063aeef9648db588e9d930d06b6",
+			"signatures": [
+				"getEmailClient(options: GetEmailClientOptions): Promise<EmailClient>"
+			],
+			"example": "import { getEmailClient } from '@happyvertical/email';\n\nexport const createTransport = (options: Parameters<typeof getEmailClient>[0]) =>\n  getEmailClient(options);"
+		},
+		{
+			"label": "Invoice.markSent",
+			"name": "@happyvertical/smrt-commerce",
+			"version": "0.70.2",
+			"importPath": "@happyvertical/smrt-commerce",
+			"artifact": "https://npm.happyvertical.com/@happyvertical/smrt-commerce/-/smrt-commerce-0.70.2.tgz",
+			"sourcePath": "dist/models/Invoice.d.ts",
+			"description": "Mark invoice as sent",
+			"integrity": "sha512-wbhoBSQ+jy/gaLWhZe/24JqyelVdSUsH9uP5AWHYUyw9O6gh2Fc5i75Zvj1+KG9mcyXQDmD1lvG25R0pEo4u3w==",
+			"declarationDigest": "8cb629b15e3fff65753f8d8a8b381f36b21585e6fbf1223382288df8ea994716",
+			"signatures": [
+				"markSent(): void"
+			],
+			"example": "import type { Invoice } from '@happyvertical/smrt-commerce';\n\nexport async function recordSuccessfulDelivery(invoice: Invoice) {\n  invoice.markSent();\n  await invoice.save();\n}"
+		}
+	]
+}

@@ -6,6 +6,7 @@ const guideText = (slug: string): string => JSON.stringify(getToolingGuide(slug)
 describe('Tooling information architecture', () => {
 	it('keeps every approved Tooling family at a stable route', () => {
 		expect(toolingGuides.map((guide) => guide.slug)).toEqual([
+			'developer-discovery',
 			'development-workflow',
 			'knowledge',
 			'dev-mcp',

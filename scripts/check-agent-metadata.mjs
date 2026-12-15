@@ -90,6 +90,7 @@ async function main() {
 				'/',
 				'/docs/reference/security',
 				'/docs/tooling/app-mcp',
+				'/docs/tooling/developer-discovery',
 				'/docs/capabilities/agent-legible-applications'
 			]
 		: paths;
@@ -98,6 +99,22 @@ async function main() {
 		checkMetadata(await read(file, 'text/html'), path);
 	}
 	checkNotFound(await read('/404.html', 'text/html'));
+	if (origin) {
+		const legacy = await fetch(new URL('/docs/agent-tooling', origin), {
+			signal: AbortSignal.timeout(30000),
+			redirect: 'manual'
+		});
+		const destination = '/docs/tooling/developer-discovery';
+		if (legacy.status === 301 || legacy.status === 308) {
+			assert.equal(new URL(legacy.headers.get('location'), origin).pathname, destination);
+		} else {
+			assert.equal(legacy.status, 200, '/docs/agent-tooling: expected a static redirect');
+			assert(
+				(await legacy.text()).includes(`url=${destination}`),
+				'/docs/agent-tooling: wrong redirect destination'
+			);
+		}
+	}
 	console.log(
 		`agent metadata: ${paths.length} Markdown files, both text indexes, ${samples.length} no-JS HTML pages passed${origin ? ` at ${origin}` : ''}.`
 	);

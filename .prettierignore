@@ -15,3 +15,6 @@ design/mocks/
 
 # Generated from src/lib/themes/site-theme.ts (#401); regenerating keeps it byte-exact.
 src/lib/styles/site-theme.css
+
+# Byte-for-byte generated release reference.
+src/lib/data/release-reference.generated.json
