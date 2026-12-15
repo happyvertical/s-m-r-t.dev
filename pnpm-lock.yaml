@@ -90,6 +90,9 @@ importers:
       '@happyvertical/email':
         specifier: 0.116.8
         version: 0.116.8
+      '@happyvertical/sdk-mcp':
+        specifier: 0.124.2
+        version: 0.124.2(@cfworker/json-schema@4.1.1)(@mlc-ai/web-llm@0.2.86)(ws@8.21.3)(zod@4.3.6)
       '@happyvertical/smrt-cli':
         specifier: 0.70.2
         version: 0.70.2(@aws-sdk/client-sqs@3.1045.0)(@google-cloud/tasks@6.2.1)(@happyvertical/speech@0.116.8(@huggingface/transformers@4.3.1(@types/node@26.2.0)))(@huggingface/transformers@4.3.1(@types/node@26.2.0))(@mlc-ai/web-llm@0.2.86)(@modelcontextprotocol/sdk@1.29.0(@cfworker/json-schema@4.1.1)(zod@4.3.6))(@sveltejs/kit@2.50.1(@opentelemetry/api@1.9.0)(@sveltejs/vite-plugin-svelte@7.3.0(svelte@5.57.1(@typescript-eslint/types@8.69.0))(vite@7.3.8(@types/node@26.2.0)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.1(@typescript-eslint/types@8.69.0))(typescript@5.9.3)(vite@7.3.8(@types/node@26.2.0)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@types/node@26.2.0)(@xenova/transformers@2.17.2)(bull@4.16.5)(bullmq@5.76.6)(pdfjs-dist@6.1.200)(svelte@5.57.1(@typescript-eslint/types@8.69.0))(typescript@5.9.3)(vite@7.3.8(@types/node@26.2.0)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1))(ws@8.21.3)(zod@4.3.6)
@@ -849,6 +852,10 @@ packages:
       '@modelcontextprotocol/sdk':
         optional: true
 
+  '@googleapis/drive@8.16.0':
+    resolution: {integrity: sha512-Xi2mMrUTQ+gsfyouRGd0pfnL+jjg4n4sjKsJruM1y4DknuRfdSBTk5E//WrL0YJ/CqpcBgyd7L8DvaPRtxZD3Q==}
+    engines: {node: '>=12.0.0'}
+
   '@googlemaps/google-maps-services-js@3.4.2':
     resolution: {integrity: sha512-QjxiJSt8woyPaaQIUUDNL1nRfCEXTiv8KfJSNq/YzKEUVXABT75GLG+Zo267UwOcq70n8OsZbaro5VrY962mJg==}
 
@@ -876,6 +883,15 @@ packages:
 
   '@happyvertical/ai@0.116.8':
     resolution: {integrity: sha512-/kv+90LP1x9PU+RVgXUDwhrTTt9ovckuhHan2wL7T9RaDzayqCmzoi6aYco1yyUzzXAXoy1rSpE+4avy1VWweg==}
+    hasBin: true
+    peerDependencies:
+      '@mlc-ai/web-llm': '>=0.2.80'
+    peerDependenciesMeta:
+      '@mlc-ai/web-llm':
+        optional: true
+
+  '@happyvertical/ai@0.124.2':
+    resolution: {integrity: sha512-QUBdzn3X460hjures36erPtJXJ+hGrg2Lc4DNsvQuncAsAn+3UYjramDzbRPJk6mzzjtXndzz433N5QUcN12DA==}
     hasBin: true
     peerDependencies:
       '@mlc-ai/web-llm': '>=0.2.80'
@@ -918,6 +934,10 @@ packages:
 
   '@happyvertical/files@0.116.8':
     resolution: {integrity: sha512-f7rtqNLNyO4YxKaMZUxR3k9EzM8/P7whXPWOho/KljdrmxNz//bsihOkUj16poXQSBvEIfXHATjbEFN5CdIJ6w==}
+    hasBin: true
+
+  '@happyvertical/files@0.124.2':
+    resolution: {integrity: sha512-aflSxEV3u/+GwcnFB9G395hP1JD5yC3HLjKDjQ/9ycmpf/vDfjci6OXI9DPG4m/0rtUIJW7Pcpw59RY3/GJugg==}
     hasBin: true
 
   '@happyvertical/geo@0.116.8':
@@ -1012,6 +1032,10 @@ packages:
 
   '@happyvertical/repos@0.116.8':
     resolution: {integrity: sha512-QKc5R+9zAn+DnDIJfu90MqZCF7SHefcB0ZCoFui9KlNuZcXOVTOUZk/nyJyFkMrf7wHco78dpMHqtIrA9p0IFQ==}
+    hasBin: true
+
+  '@happyvertical/sdk-mcp@0.124.2':
+    resolution: {integrity: sha512-03dRdAXJNMLVTn3SA67oHUDRxc8oK/3P/VOSG1AUUtjkzwXWJ3gRDhtMhFffIAs5CRY+3MfRVgaKao95VghTvA==}
     hasBin: true
 
   '@happyvertical/secrets@0.116.8':
@@ -1363,6 +1387,10 @@ packages:
 
   '@happyvertical/utils@0.116.8':
     resolution: {integrity: sha512-3tGsVDAOlzHSrt2HLSITc1VAIlq3gqqQqLqlaMsnXeR7lX8yb18PCPZXyihLPNXFIm7r4jtUhSFzpvk+uxluEw==}
+    hasBin: true
+
+  '@happyvertical/utils@0.124.2':
+    resolution: {integrity: sha512-cnBLZjhAbeswCHJUN9NDz8Xaob/HKiyMerq67hfTJT2yUFUBoMlM+xLzZ0q9Nx38I4Q2AJcKqhMF6tTfUC/kOg==}
     hasBin: true
 
   '@happyvertical/utils@0.80.6':
@@ -7928,6 +7956,13 @@ snapshots:
       - supports-color
       - utf-8-validate
 
+  '@googleapis/drive@8.16.0':
+    dependencies:
+      googleapis-common: 7.2.0
+    transitivePeerDependencies:
+      - encoding
+      - supports-color
+
   '@googlemaps/google-maps-services-js@3.4.2':
     dependencies:
       '@googlemaps/url-signature': 1.0.40
@@ -7979,6 +8014,23 @@ snapshots:
       '@aws-sdk/client-bedrock-runtime': 3.1034.0
       '@google/genai': 1.50.1(@modelcontextprotocol/sdk@1.29.0(@cfworker/json-schema@4.1.1)(zod@4.3.6))
       '@happyvertical/utils': 0.116.8
+      openai: 6.34.0(ws@8.21.3)(zod@4.3.6)
+    optionalDependencies:
+      '@mlc-ai/web-llm': 0.2.86
+    transitivePeerDependencies:
+      - '@modelcontextprotocol/sdk'
+      - bufferutil
+      - supports-color
+      - utf-8-validate
+      - ws
+      - zod
+
+  '@happyvertical/ai@0.124.2(@mlc-ai/web-llm@0.2.86)(@modelcontextprotocol/sdk@1.29.0(@cfworker/json-schema@4.1.1)(zod@4.3.6))(ws@8.21.3)(zod@4.3.6)':
+    dependencies:
+      '@anthropic-ai/sdk': 0.90.0(zod@4.3.6)
+      '@aws-sdk/client-bedrock-runtime': 3.1034.0
+      '@google/genai': 1.50.1(@modelcontextprotocol/sdk@1.29.0(@cfworker/json-schema@4.1.1)(zod@4.3.6))
+      '@happyvertical/utils': 0.124.2
       openai: 6.34.0(ws@8.21.3)(zod@4.3.6)
     optionalDependencies:
       '@mlc-ai/web-llm': 0.2.86
@@ -8099,6 +8151,16 @@ snapshots:
       '@happyvertical/utils': 0.116.8
       google-auth-library: 9.15.1
       googleapis: 144.0.0
+    transitivePeerDependencies:
+      - encoding
+      - supports-color
+
+  '@happyvertical/files@0.124.2':
+    dependencies:
+      '@aws-sdk/client-s3': 3.1116.0
+      '@googleapis/drive': 8.16.0
+      '@happyvertical/utils': 0.124.2
+      google-auth-library: 9.15.1
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -8274,6 +8336,24 @@ snapshots:
       nostr-tools: 2.24.3(typescript@5.9.3)
     transitivePeerDependencies:
       - typescript
+
+  '@happyvertical/sdk-mcp@0.124.2(@cfworker/json-schema@4.1.1)(@mlc-ai/web-llm@0.2.86)(ws@8.21.3)(zod@4.3.6)':
+    dependencies:
+      '@happyvertical/ai': 0.124.2(@mlc-ai/web-llm@0.2.86)(@modelcontextprotocol/sdk@1.29.0(@cfworker/json-schema@4.1.1)(zod@4.3.6))(ws@8.21.3)(zod@4.3.6)
+      '@happyvertical/files': 0.124.2
+      '@happyvertical/utils': 0.124.2
+      '@modelcontextprotocol/sdk': 1.29.0(@cfworker/json-schema@4.1.1)(zod@4.3.6)
+      ignore: 7.0.5
+      typescript: 5.9.3
+    transitivePeerDependencies:
+      - '@cfworker/json-schema'
+      - '@mlc-ai/web-llm'
+      - bufferutil
+      - encoding
+      - supports-color
+      - utf-8-validate
+      - ws
+      - zod
 
   '@happyvertical/secrets@0.116.8':
     dependencies:
@@ -9766,6 +9846,14 @@ snapshots:
       pluralize: 8.0.0
       uuid: 13.0.2
 
+  '@happyvertical/utils@0.124.2':
+    dependencies:
+      '@paralleldrive/cuid2': 3.3.0
+      '@types/pluralize': 0.0.33
+      date-fns: 4.4.0
+      pluralize: 8.0.0
+      uuid: 13.0.2
+
   '@happyvertical/utils@0.80.6':
     dependencies:
       '@paralleldrive/cuid2': 3.3.0
@@ -10352,7 +10440,6 @@ snapshots:
       '@cfworker/json-schema': 4.1.1
     transitivePeerDependencies:
       - supports-color
-    optional: true
 
   '@modelcontextprotocol/server@2.3.1':
     dependencies:
@@ -11645,7 +11732,6 @@ snapshots:
   ajv-formats@3.0.1(ajv@8.20.0):
     optionalDependencies:
       ajv: 8.20.0
-    optional: true
 
   ajv@6.15.0:
     dependencies:
@@ -12551,13 +12637,11 @@ snapshots:
       - bare-abort-controller
     optional: true
 
-  eventsource-parser@3.1.0:
-    optional: true
+  eventsource-parser@3.1.0: {}
 
   eventsource@3.0.7:
     dependencies:
       eventsource-parser: 3.1.0
-    optional: true
 
   exif-parser@0.1.12:
     optional: true
@@ -12571,7 +12655,6 @@ snapshots:
     dependencies:
       express: 5.2.1
       ip-address: 10.5.0
-    optional: true
 
   express@5.2.1:
     dependencies:
@@ -13481,8 +13564,7 @@ snapshots:
 
   json-schema-traverse@1.0.0: {}
 
-  json-schema-typed@8.0.2:
-    optional: true
+  json-schema-typed@8.0.2: {}
 
   json-stable-stringify-without-jsonify@1.0.1: {}
 
@@ -14248,8 +14330,7 @@ snapshots:
       pngjs: 6.0.0
     optional: true
 
-  pkce-challenge@5.0.1:
-    optional: true
+  pkce-challenge@5.0.1: {}
 
   pkg-dir@4.2.0:
     dependencies:
@@ -15560,7 +15641,6 @@ snapshots:
   zod-to-json-schema@3.25.2(zod@4.3.6):
     dependencies:
       zod: 4.3.6
-    optional: true
 
   zod@3.25.76: {}
 

@@ -64,6 +64,26 @@ export async function checkReferenceOutput(directory, feed) {
 	}
 }
 
+async function checkSdkOutput(directory, sdk) {
+	const read = (file) => readFile(resolve(directory, file), 'utf8');
+	const reference = `docs/reference/${sdk.slug}`;
+	const url = `${SITE_ORIGIN}/${reference}`;
+	const [html, markdown, sitemap, llms, full] = await Promise.all([
+		read(`${reference}.html`),
+		read(`${reference}.md`),
+		read('sitemap.xml'),
+		read('llms.txt'),
+		read('llms-full.txt')
+	]);
+	for (const detail of [sdk.binding.importPath, sdk.binding.symbol, sdk.digest, sdk.example.url]) {
+		assert(html.includes(detail), `${reference}: missing SDK catalog evidence ${detail}`);
+	}
+	assert(markdown.startsWith(`<!-- Source: ${url} -->`), `${reference}: missing page Markdown`);
+	assert(full.includes(markdown.trim()), `${reference}: llms-full.txt omitted SDK reference`);
+	assert(llms.includes(`](${url})`), `${reference}: absent from llms.txt`);
+	assert(sitemap.includes(`<loc>${url}</loc>`), `${reference}: absent from sitemap`);
+}
+
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
 	const feed = JSON.parse(
 		await readFile(
@@ -71,6 +91,10 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
 			'utf8'
 		)
 	);
+	const sdk = JSON.parse(
+		await readFile(new URL('../src/lib/data/sdk-reference.generated.json', import.meta.url), 'utf8')
+	);
 	await checkReferenceOutput('build', feed);
+	await checkSdkOutput('build', sdk);
 	console.log('Release reference HTML, redirects, sitemap, and agent exports verified.');
 }

@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 
+export const sdkCatalogPackage = '@happyvertical/sdk-mcp';
+
 function canonical(value) {
 	if (Array.isArray(value)) return value.map(canonical);
 	if (value && typeof value === 'object') {
@@ -12,17 +14,22 @@ function canonical(value) {
 	return value;
 }
 
-export function sdkCatalogBinding(catalog, version, id) {
-	if (catalog?.schemaVersion !== 1) throw new Error('Unsupported SDK reference catalog schema');
-	const { digest, ...payload } = catalog;
-	const expected =
+export function sdkCatalogDigest(payload) {
+	return (
 		'sha256:' +
 		createHash('sha256')
 			.update(JSON.stringify(canonical(payload)))
-			.digest('hex');
-	if (digest !== expected) throw new Error('SDK reference catalog digest mismatch');
+			.digest('hex')
+	);
+}
+
+export function sdkCatalogBinding(catalog, version, id) {
+	if (catalog?.schemaVersion !== 1) throw new Error('Unsupported SDK reference catalog schema');
+	const { digest, ...payload } = catalog;
+	if (digest !== sdkCatalogDigest(payload))
+		throw new Error('SDK reference catalog digest mismatch');
 	if (
-		catalog.release?.packageName !== '@happyvertical/sdk-mcp' ||
+		catalog.release?.packageName !== sdkCatalogPackage ||
 		catalog.release?.version !== version ||
 		!/^[a-f\d]{40}$/.test(catalog.release?.revision)
 	) {
@@ -56,5 +63,46 @@ export function sdkCatalogBinding(catalog, version, id) {
 		example: capability.example,
 		docsUrl: pkg.docsUrl,
 		revision: catalog.release.revision
+	};
+}
+
+function isPinnedSdkSource(value, revision) {
+	if (typeof value !== 'string' || !URL.canParse(value)) return false;
+	const url = new URL(value);
+	return (
+		url.origin === 'https://github.com' &&
+		!url.username &&
+		!url.password &&
+		url.pathname.startsWith(`/happyvertical/sdk/blob/${revision}/`)
+	);
+}
+
+export function sdkWorkbookReference(catalog, version, integrity) {
+	const { binding, example, docsUrl, revision } = sdkCatalogBinding(
+		catalog,
+		version,
+		'spreadsheet.read-xlsx'
+	);
+	if (
+		binding.memberAccess !== 'awaited-factory-result' ||
+		!binding.member ||
+		!example?.id ||
+		!isPinnedSdkSource(example.url, revision) ||
+		!isPinnedSdkSource(docsUrl, revision)
+	) {
+		throw new Error(
+			'SDK workbook reference requires a factory member and release-pinned demo evidence'
+		);
+	}
+	return {
+		slug: 'sdk-xlsx-workbook',
+		release: sdkCatalogPackage,
+		version,
+		digest: catalog.digest,
+		integrity,
+		revision,
+		binding,
+		example,
+		docsUrl
 	};
 }

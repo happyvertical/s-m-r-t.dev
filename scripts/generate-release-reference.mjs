@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildSync } from 'esbuild';
 import ts from 'typescript';
+import { sdkCatalogPackage, sdkWorkbookReference } from './release-reference/sdk-catalog.mjs';
 import { invoiceEmail } from './release-reference/selection.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -247,6 +248,21 @@ export function generate(project = root, selection = invoiceEmail) {
 	};
 }
 
+function generateSdkReference(project) {
+	const name = sdkCatalogPackage;
+	const version = json(path.join(project, 'package.json')).devDependencies[name];
+	const installed = ts.sys.realpath(path.join(project, 'node_modules', name));
+	const metadata = json(path.join(installed, 'package.json'));
+	if (!version || metadata.name !== name || metadata.version !== version) {
+		fail(`SDK catalog package does not match exact pin ${version}`);
+	}
+	const catalog = resolveRuntime(project, `${name}/capability-catalog.json`);
+	if (!catalog.startsWith(installed + path.sep))
+		fail('SDK catalog export is outside the locked package');
+	const lock = readFileSync(path.join(project, 'pnpm-lock.yaml'), 'utf8');
+	return sdkWorkbookReference(json(catalog), version, integrity(lock, name, version));
+}
+
 export function writeReference(output, feed, check = false) {
 	const expected = JSON.stringify(feed, null, '\t') + '\n';
 	if (check) {
@@ -268,11 +284,11 @@ export function writeReference(output, feed, check = false) {
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
 	try {
-		writeReference(
-			path.join(root, 'src/lib/data/release-reference.generated.json'),
-			generate(),
-			process.argv.includes('--check')
-		);
+		const data = path.join(root, 'src/lib/data');
+		const check = process.argv.includes('--check');
+		const sdk = generateSdkReference(root);
+		writeReference(path.join(data, 'release-reference.generated.json'), generate(), check);
+		writeReference(path.join(data, 'sdk-reference.generated.json'), sdk, check);
 	} catch (error) {
 		console.error(error.message);
 		process.exitCode = 1;

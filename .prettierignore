@@ -18,3 +18,4 @@ src/lib/styles/site-theme.css
 
 # Byte-for-byte generated release reference.
 src/lib/data/release-reference.generated.json
+src/lib/data/sdk-reference.generated.json
