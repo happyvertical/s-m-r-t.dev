@@ -1755,7 +1755,7 @@ export const packages: SmrtPackage[] = [
 				},
 				{
 					title: 'Four scopes, each a grant under a tenant permission',
-					body: 'The scopes are read, triage, draft, and send. Read opens emails, folders, and attachments on an owned account. Triage updates read and flag marks on queued or sent mail. Draft covers saving or deleting unsent messages and attachments, while deleting received mail stays open. Send authorizes Message.send plus editing or deleting sent rows; stored sent rows never leave sent. Grants pair a smrt-users ResourceGrant with the tenant permission, and principal ceilings bind unowned accounts.'
+					body: 'The scopes are read, triage, draft, and send. Read opens emails, folders, and attachments on an owned account. Local read and flag edits on stored received, queued, or sent mail require triage, while EmailAccount.triage needs read and triage. Draft covers saving or deleting unsent messages and attachments, while deleting received mail stays open. Send authorizes Message.send plus editing or deleting sent rows; stored sent rows never leave sent. Grants pair a smrt-users ResourceGrant with the tenant permission, and principal ceilings bind owned and unowned accounts.'
 				},
 				{
 					title: 'Without configuration, owned mail stays closed',
@@ -2986,7 +2986,7 @@ export const packages: SmrtPackage[] = [
 				},
 				{
 					title: 'First import into an empty target',
-					body: 'runImport refuses a target that already holds a planned table. It reserves verification work under WorkBudget before touching the target. If checkPlan fails, nothing is written, so fix the plan and retry on the same target. Discard the draft target only when post-load proof fails.'
+					body: 'runImport refuses a target that already holds a planned table. It reserves verification work under WorkBudget before touching the target. If checkPlan fails, nothing is written, so fix the plan and retry on the same target. Discard the draft target if loading or post-load proof fails.'
 				},
 				{
 					title: 'Entries',

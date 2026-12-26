@@ -89,7 +89,7 @@ available for 72 hours.
 The invoice reference covers selected bindings from the site's installed
 releases. The SDK workbook reference reads the exact pinned public JSON export
 of `@happyvertical/sdk-mcp` and checks its digest and release-pinned evidence.
-The [smrt workbook import reference](/docs/reference/smrt-workbook-import) verifies
+The [smrt workbook import reference](https://smrt.happyvertical.com/docs/reference/smrt-workbook-import) verifies
 the exact pinned release catalog from `@happyvertical/smrt-cli` against
 `@happyvertical/smrt-spreadsheets/import`. The current project’s dependency tree and the connected host’s
 permissions remain the sources for project and runtime availability.
