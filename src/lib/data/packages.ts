@@ -1755,7 +1755,7 @@ export const packages: SmrtPackage[] = [
 				},
 				{
 					title: 'Four scopes, each a grant under a tenant permission',
-					body: 'The scopes are read, triage, draft, and send. The read scope opens the emails, folders, and attachments of an owned account. Triage write-back needs read and triage together, and Message.send needs send. Message and Attachment save and delete enforce draft on non-sent rows and attachments, while sent rows stay locked. A grant is a smrt-users ResourceGrant row, and the grantee also needs the matching tenant permission. Principal ceilings apply to every account, including unowned accounts.'
+					body: 'The scopes are read, triage, draft, and send. Read opens emails, folders, and attachments on an owned account. Triage updates read and flag marks on queued or sent mail. Draft covers saving or deleting unsent messages and attachments, while deleting received mail stays open. Send authorizes Message.send plus editing or deleting sent rows; stored sent rows never leave sent. Grants pair a smrt-users ResourceGrant with the tenant permission, and principal ceilings bind unowned accounts.'
 				},
 				{
 					title: 'Without configuration, owned mail stays closed',
@@ -2135,7 +2135,7 @@ export const packages: SmrtPackage[] = [
 				},
 				{
 					title: 'Work items and project boards',
-					body: 'WorkItem is the primary model with Issue as a compatibility alias, and PullRequest is a separate record. WorkItem requires a tenant UUID and accepts optional projectId and repositoryId, using getForMutation for claims. ProjectBoard holds tracker metadata while Project holds projectTypeKey presets.'
+					body: 'WorkItem is the primary model with Issue as a compatibility alias, and PullRequest is a separate record. WorkItem requires a tenant UUID and accepts optional projectId and repositoryId, using getForMutation for claims. ProjectBoard holds tracker metadata while Project holds projectTypeKey presets. Existing databases run smrt db:migrate, then migrateWorkItems(db) and migrateProjectBoards(db) before restarting writers. See WORK_ITEMS_MIGRATION.md and README.md in @happyvertical/smrt-projects for upgrade and rollback steps.'
 				},
 				{
 					title: 'Questions and waiting governance',
@@ -2986,7 +2986,7 @@ export const packages: SmrtPackage[] = [
 				},
 				{
 					title: 'First import into an empty target',
-					body: 'runImport refuses a target that already holds a planned table. It reserves verification work under WorkBudget before mutating the target and checks loaded counts, totals, and calculated numeric values. If checkPlan or proof fails, the caller discards the draft target.'
+					body: 'runImport refuses a target that already holds a planned table. It reserves verification work under WorkBudget before touching the target. If checkPlan fails, nothing is written, so fix the plan and retry on the same target. Discard the draft target only when post-load proof fails.'
 				},
 				{
 					title: 'Entries',
