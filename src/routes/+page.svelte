@@ -153,10 +153,10 @@
 				<li class="problem-card">
 					<h3>Every AI call disappears into logs you can't learn from</h3>
 					<p>
-						Stop scattering hardcoded prompts and losing track of spend. Calls through tracked AI
-						clients record usage, multi-step runs, prompt overrides, and costs in your database, and
-						<code>recordAiEvaluation()</code> saves quality scores so you can compare models, cap spend,
-						and prepare data for model tuning.
+						Stop scattering hardcoded prompts and losing track of spend. Tracked AI clients record
+						call usage and costs in your database, tracked run lifecycles link multi-step jobs,
+						<code>smrt-prompts</code> layers versioned overrides, and
+						<code>recordAiEvaluation()</code> saves quality scores for model tuning.
 					</p>
 				</li>
 				<li class="problem-card">
@@ -435,6 +435,7 @@ import { HarnessOrchestrator } from '@happyvertical/smrt-harness';
 
 const turn = await runHeadlessToolTurn({
   ai,
+  db,
   messages: [{ role: 'user', content: 'Triage urgent billing tickets.' }],
   principal: { runAsUserId: serviceUserId, tenantId, allowedTools: ['triage_case'] },
   tools: [{ ...triageTool, operation: { collection: 'support_cases', action: 'triage' } }]
@@ -460,7 +461,7 @@ export const POST = mountMcpAppRoute({
   runtime,
   models: [SupportCase],
   requiredScopes: ['support_cases.read', 'support_cases.triage'],
-  effects: ['read', 'write']
+  effects: ['read', 'write', 'destructive']
 });`}</code
 							></pre>
 					</div>
@@ -494,15 +495,17 @@ export const POST = mountMcpAppRoute({
 						<pre tabindex="0" role="group" aria-label="Server approval hold and AI spend gate"><code
 								>{`import { ApprovalService, createApprovalMcpGate } from '@happyvertical/smrt-approvals';
 import { createMcpAppServer } from '@happyvertical/smrt-app-mcp';
+import { mountMcpRoute } from '@happyvertical/smrt-app-mcp/sveltekit';
 import { registerHostedInferenceGate } from '@happyvertical/smrt-inference/gate';
 
 const approvals = createApprovalMcpGate({ service: new ApprovalService({ db }) });
-export const mcpServer = createMcpAppServer({
+const mcpServer = createMcpAppServer({
   smrtOptions: () => ({ db }),
   allowedClassNames: ['SupportCase'],
   confirmTools: ['supportcase_triage'],
   approvals // holds confirmed tool calls as pending until a human approves
 });
+export const POST = mountMcpRoute(mcpServer);
 registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + tenant/user spend caps`}</code
 							></pre>
 					</div>

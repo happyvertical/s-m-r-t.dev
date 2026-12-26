@@ -229,9 +229,11 @@
 					<p class="boundary">Principal + tenant + <code>requiredScopes</code></p>
 					<p>
 						<code>mountMcpAppRoute</code>, <code>mountAssistantRoutes</code>, and
-						<code>runHeadlessToolTurn</code> bind every call to a verified principal and tenant,
-						failing closed when any auth or scope binding is missing, and can opt into
-						<code>approvals: createApprovalMcpGate(...)</code> when tools need human sign-off.
+						<code>runHeadlessToolTurn</code> bind calls to a verified principal and tenant, failing
+						closed on missing auth or scope checks—with opt-in
+						<code>createApprovalMcpGate</code> for App MCP, <code>OwnerApprovalAuthority</code> for
+						assistant routes, and explicit <code>allowedTools</code> plus live RBAC checks in headless
+						workers.
 					</p>
 					<a href="/docs/tooling/app-mcp">App MCP guide →</a>
 				</li>
