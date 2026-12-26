@@ -119,9 +119,10 @@
 				<strong>UI</strong>
 				<span>See the controls and shell that make application state and authority visible.</span>
 			</a>
-			<a href="/features">
-				<strong>Features</strong>
-				<span>Find prebuilt application parts that sit on the same framework foundation.</span>
+			<a href="/domains">
+				<strong>Domains</strong>
+				<span>Explore platform layers and optional capability modules built on one foundation.</span
+				>
 			</a>
 			<a href="/docs/tooling">
 				<strong>Tooling</strong>

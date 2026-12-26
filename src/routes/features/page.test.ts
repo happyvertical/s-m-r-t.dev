@@ -1,46 +1,46 @@
-import { cleanup, render } from '@testing-library/svelte';
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { features, featureSections } from '$lib/data/features';
-import Landing from './+page.svelte';
-import { entries as sectionEntries, load as sectionLoad } from './[section]/+page';
-import { entries as featureEntries, load as featureLoad } from './[section]/[feature]/+page';
+import { load as landingLoad } from './+page.server';
+import { entries as sectionEntries, load as sectionLoad } from './[section]/+page.server';
+import { entries as featureEntries, load as featureLoad } from './[section]/[feature]/+page.server';
 
-afterEach(cleanup);
+const redirectTarget = (fn: () => unknown) => {
+	try {
+		fn();
+	} catch (response) {
+		return response as { status: number; location: string };
+	}
+	throw new Error('expected a redirect');
+};
 
-describe('/features routes', () => {
-	it('prerenders every section and every feature', () => {
-		const isLegacy = (entry: Record<string, string>) =>
-			!featureSections.some((section) => section.id === entry.section) ||
-			(entry.feature !== undefined && !features.some((feature) => feature.id === entry.feature));
-		const sections = sectionEntries() as Record<string, string>[];
-		const pages = featureEntries() as Record<string, string>[];
-		expect(sections.filter((entry) => !isLegacy(entry))).toEqual(
-			featureSections.map((section) => ({ section: section.id }))
-		);
-		expect(pages.filter((entry) => !isLegacy(entry))).toHaveLength(features.length);
-		// Live entries render; the retired #375 ones are 301s.
-		for (const entry of sections.filter((entry) => !isLegacy(entry))) {
-			expect(() => sectionLoad({ params: entry } as never)).not.toThrow();
-		}
-		for (const entry of pages.filter((entry) => !isLegacy(entry))) {
-			expect(() => featureLoad({ params: entry } as never)).not.toThrow();
-		}
-		for (const entry of [...sections, ...pages].filter(isLegacy)) {
-			const load = entry.feature ? featureLoad : sectionLoad;
-			expect(() => load({ params: entry } as never)).toThrow();
-		}
+describe('/features legacy redirect routes', () => {
+	it('redirects /features to /domains in one hop', () => {
+		expect(redirectTarget(() => landingLoad({} as never))).toMatchObject({
+			status: 301,
+			location: '/domains'
+		});
 	});
 
-	it('404s a feature under the wrong section', () => {
-		expect(() =>
-			featureLoad({ params: { section: 'plan', feature: 'agents' } } as never)
-		).toThrow();
-		expect(() => sectionLoad({ params: { section: 'nope' } } as never)).toThrow();
-	});
-
-	it('lands on the nine groups', () => {
-		const { container } = render(Landing);
-		const links = [...container.querySelectorAll('.tile a')].map((a) => a.getAttribute('href'));
-		expect(links).toEqual(featureSections.map((section) => `/features/${section.id}`));
+	it('prerenders a 301 for every section and every feature', () => {
+		const sections = sectionEntries();
+		const pages = featureEntries();
+		for (const section of featureSections) {
+			expect(sections).toContainEqual({ section: section.id });
+			const res = redirectTarget(() => sectionLoad({ params: { section: section.id } } as never));
+			expect(res.status).toBe(301);
+			expect(res.location).toMatch(/^\/domains\//);
+		}
+		for (const item of features) {
+			expect(pages).toContainEqual({ section: item.section, feature: item.id });
+			const res = redirectTarget(() =>
+				featureLoad({ params: { section: item.section, feature: item.id } } as never)
+			);
+			expect(res.status).toBe(301);
+			if (`${item.section}/${item.id}` === 'grow/affiliates') {
+				expect(res.location).toBe('/docs/reference/packages/smrt-sales');
+			} else {
+				expect(res.location).toMatch(/^\/domains\//);
+			}
+		}
 	});
 });

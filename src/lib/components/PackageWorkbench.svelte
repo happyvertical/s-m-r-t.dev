@@ -552,9 +552,9 @@
 			<h2 id="related-content-title">Related stories and guides</h2>
 		</div>
 		<div class="related-links">
-			<a href="/features">
-				<strong>Features</strong>
-				<span>See the application outcomes that packages provide.</span>
+			<a href="/domains">
+				<strong>Domains</strong>
+				<span>Explore the horizontal platform domains and capability layers.</span>
 			</a>
 			{#each relatedGuides as guide (guide.slug)}
 				<a href={`/docs/guides/${guide.slug}`}>

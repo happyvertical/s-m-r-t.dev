@@ -1,37 +1,59 @@
 /**
- * Where every `/features/<section>/<feature>` and `/features/<section>` URL
- * the site served before the #375 regrouping goes now. The nine old sections
- * and forty-nine features are frozen here because `features.ts` no longer holds
- * them; the routes prerender one 301 per entry, and `legacy-routes.test.ts`
- * counts them and checks every target is a live page, never another redirect.
- *
- * A feature that stayed on the map goes to its new page; one that left it goes
- * to the Docs page that already documents it.
+ * Legacy `/features/<section>` and `/features/<section>/<feature>` redirect
+ * tables, updated to target the canonical `/domains/*` and `/docs/*` pages in
+ * one hop (zero redirect chains).
  */
 
 import { movedHref } from '$lib/data/doc-moves';
+import type { FeatureSectionId } from '$lib/data/features';
 
-/** Old section id → its new group, or the Docs page when no group fits. */
-export const legacySectionTargets: Record<string, string> = {
-	agents: '/features/assistant',
-	basics: '/docs/foundations',
-	screens: '/docs/ui',
-	content: '/features/publish',
-	messaging: '/features/talk',
-	commerce: '/features/sell',
-	operations: '/features/plan',
-	marketing: '/features/grow',
-	world: '/features/plan'
+/** The 9 post-#375 `/features/<section>` groups mapped to canonical domain pages. */
+export const featureSectionDomainTargets: Record<FeatureSectionId, string> = {
+	sell: '/domains/operations-modules',
+	buy: '/domains/operations-modules',
+	make: '/domains/operations-modules',
+	team: '/domains/operations-modules',
+	publish: '/domains/content-comms',
+	talk: '/domains/content-comms',
+	grow: '/domains/operations-modules',
+	plan: '/domains/operations-modules',
+	assistant: '/domains/agent-integration'
 };
 
-/** Old `section/feature` → target. */
+/**
+ * Specific `/features/<section>/<feature>` overrides where an individual feature
+ * belongs to a narrower domain or replacement package page.
+ */
+export const featureOverrideTargets: Record<string, string> = {
+	'grow/affiliates': '/docs/reference/packages/smrt-sales',
+	'team/approvals': '/domains/workflows-approvals',
+	'team/roles': '/domains/core-data',
+	'assistant/agents': '/domains/agent-integration',
+	'assistant/tools': '/domains/agent-integration',
+	'assistant/memory': '/domains/ai-inference'
+};
+
+/** Pre-#375 section id → canonical domain or Docs page. */
+export const legacySectionTargets: Record<string, string> = {
+	agents: '/domains/agent-integration',
+	basics: '/docs/foundations',
+	screens: '/docs/ui',
+	content: '/domains/content-comms',
+	messaging: '/domains/content-comms',
+	commerce: '/domains/operations-modules',
+	operations: '/domains/operations-modules',
+	marketing: '/domains/operations-modules',
+	world: '/domains/operations-modules'
+};
+
+/** Pre-#375 `section/feature` → final non-redirect destination. */
 export const legacyFeatureTargets: Record<string, string> = {
-	'agents/tools': '/features/assistant/tools',
+	'agents/tools': '/domains/agent-integration',
 	'agents/blueprint': '/docs/capabilities/agent-legible-applications',
-	'agents/agents': '/features/assistant/agents',
+	'agents/agents': '/domains/agent-integration',
 	'agents/forms': '/docs/capabilities/agent-assisted-forms',
-	'agents/memory': '/features/assistant/memory',
-	'agents/approvals': '/features/team/approvals',
+	'agents/memory': '/domains/ai-inference',
+	'agents/approvals': '/domains/workflows-approvals',
 	'agents/ingestion': '/docs/reference/packages/smrt-ingestion',
 	'agents/jobs': '/docs/reference/packages/smrt-jobs',
 	'agents/webhooks': '/docs/reference/packages/smrt-webhooks',
@@ -42,40 +64,52 @@ export const legacyFeatureTargets: Record<string, string> = {
 	'basics/people': '/docs/foundations/users-and-profiles',
 	'basics/tenants': '/docs/foundations/tenants',
 	'basics/realtime': '/docs/capabilities/live-data',
-	'basics/reports': '/features/grow/reports',
+	'basics/reports': '/domains/operations-modules',
 	'screens/shell': movedHref('applicationShell'),
 	'screens/mobile': '/docs/capabilities/mobile',
-	'content/articles': '/features/publish/articles',
-	'content/assets': '/features/publish/images',
-	'content/images': '/features/publish/images',
-	'content/voice': '/features/publish/voice',
-	'content/video': '/features/publish/video',
-	'content/comments': '/features/publish/comments',
-	'messaging/chat': '/features/talk/chat',
-	'messaging/email': '/features/talk/email',
-	'messaging/slack': '/features/talk/slack',
-	'messaging/social': '/features/publish/social',
-	'commerce/commerce': '/features/sell',
-	'commerce/products': '/features/sell/products',
+	'content/articles': '/domains/content-comms',
+	'content/assets': '/domains/content-comms',
+	'content/images': '/domains/content-comms',
+	'content/voice': '/domains/content-comms',
+	'content/video': '/domains/content-comms',
+	'content/comments': '/domains/content-comms',
+	'messaging/chat': '/domains/content-comms',
+	'messaging/email': '/domains/content-comms',
+	'messaging/slack': '/domains/content-comms',
+	'messaging/social': '/domains/content-comms',
+	'commerce/commerce': '/domains/operations-modules',
+	'commerce/products': '/domains/operations-modules',
 	'commerce/ledgers': '/docs/reference/packages/smrt-ledgers',
-	'commerce/subscriptions': '/features/sell/subscriptions',
-	'operations/inventory': '/features/buy/inventory',
-	'operations/manufacturing': '/features/make/assemblies',
-	'operations/projects': '/features/plan/projects',
-	'operations/support': '/features/talk/support',
-	'operations/timesheets': '/features/team/timesheets',
-	'operations/expenses': '/features/buy/expenses',
-	'operations/hr': '/features/team/employees',
+	'commerce/subscriptions': '/domains/operations-modules',
+	'operations/inventory': '/domains/operations-modules',
+	'operations/manufacturing': '/domains/operations-modules',
+	'operations/projects': '/domains/operations-modules',
+	'operations/support': '/domains/content-comms',
+	'operations/timesheets': '/domains/operations-modules',
+	'operations/expenses': '/domains/operations-modules',
+	'operations/hr': '/domains/operations-modules',
 	// #377: People left the map for Docs, and HR became Employees.
 	'team/people': '/docs/foundations/users-and-profiles',
-	'team/hr': '/features/team/employees',
-	'marketing/campaigns': '/features/grow/campaigns',
-	'marketing/ads': '/features/grow/ads',
-	'marketing/affiliates': '/features/grow/affiliates',
+	'team/hr': '/domains/operations-modules',
+	'marketing/campaigns': '/domains/operations-modules',
+	'marketing/ads': '/domains/operations-modules',
+	'marketing/affiliates': '/docs/reference/packages/smrt-sales',
 	'marketing/sales': '/docs/reference/packages/smrt-sales',
-	'marketing/analytics': '/features/grow/analytics',
+	'marketing/analytics': '/domains/operations-modules',
 	'marketing/properties': '/docs/reference/packages/smrt-properties',
-	'world/events': '/features/plan/events',
-	'world/places': '/features/plan/places',
+	'world/events': '/domains/operations-modules',
+	'world/places': '/domains/operations-modules',
 	'world/tags': '/docs/reference/packages/smrt-tags'
 };
+
+export function featureDomainTarget(section: string, feature?: string): string {
+	if (feature) {
+		const key = `${section}/${feature}`;
+		if (featureOverrideTargets[key]) return featureOverrideTargets[key];
+		if (legacyFeatureTargets[key]) return legacyFeatureTargets[key];
+	}
+	if (section in featureSectionDomainTargets) {
+		return featureSectionDomainTargets[section as FeatureSectionId];
+	}
+	return legacySectionTargets[section] ?? '/domains';
+}

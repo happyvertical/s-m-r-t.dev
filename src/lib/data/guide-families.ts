@@ -43,6 +43,7 @@ function isGuideArray(value: unknown): value is Guide[] {
 				typeof item === 'object' &&
 				item !== null &&
 				typeof (item as Guide).slug === 'string' &&
+				typeof (item as Guide).title === 'string' &&
 				typeof (item as Guide).lede === 'string' &&
 				Array.isArray((item as Guide).sections)
 		)

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
+import { toAnchorId } from '$lib/data/anchors';
 import { agentsTopics } from '$lib/data/agents';
-import { featurePath, features } from '$lib/data/features';
+import { domainPath, domains } from '$lib/data/domains';
 import { frameworkTopics } from '$lib/data/framework';
 import { guidePages } from '$lib/data/guide-families';
 import { interactionContent } from '$lib/data/interaction';
@@ -129,24 +130,28 @@ describe('search index', () => {
 		});
 	});
 
-	describe('features', () => {
-		it('gives every feature a page entry with its package slugs as keywords', () => {
-			for (const item of features) {
+	describe('domains', () => {
+		it('gives every domain a page entry and section entries', () => {
+			for (const domain of domains) {
 				const entry = searchEntries.find(
-					(candidate) => candidate.kind === 'page' && candidate.href === featurePath(item)
+					(candidate) => candidate.kind === 'page' && candidate.href === domainPath(domain.slug)
 				);
-				expect(entry?.label, `missing entry for ${featurePath(item)}`).toBe(item.word);
-				expect(entry?.description).toBe(item.hint);
-				expect(entry?.keywords).toEqual(item.packages);
+				expect(entry?.label, `missing entry for ${domainPath(domain.slug)}`).toBe(domain.navTitle);
+				for (const section of domain.sections) {
+					const sec = searchEntries.find(
+						(candidate) =>
+							candidate.kind === 'section' &&
+							candidate.href === `${domainPath(domain.slug)}#${toAnchorId(section.title)}`
+					);
+					expect(sec?.label, `missing section ${section.title}`).toBe(section.title);
+				}
 			}
 		});
 
-		it('keeps the retired /blocks pages out of the index', () => {
+		it('keeps the retired /blocks, /modules, and /features redirect pages out of the index', () => {
 			expect(searchEntries.some((entry) => entry.href.startsWith('/blocks'))).toBe(false);
-		});
-
-		it('keeps the retired module-cluster entries out of the index', () => {
 			expect(searchEntries.some((entry) => entry.href.startsWith('/modules'))).toBe(false);
+			expect(searchEntries.some((entry) => entry.href.startsWith('/features'))).toBe(false);
 		});
 	});
 });

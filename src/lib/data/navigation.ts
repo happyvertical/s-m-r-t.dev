@@ -8,8 +8,16 @@ import {
 	taskPath,
 	toolingPath
 } from '$lib/data/doc-moves';
-import { BUILD_PATH, DEMO_PATH, TOOLS_PATH, primaryLinks } from '$lib/data/doors';
-import { featurePath, featureSectionPath, featureSections, features } from '$lib/data/features';
+import {
+	BUILD_PATH,
+	DEMO_PATH,
+	DOMAINS_PATH,
+	START_PATH,
+	TOOLS_PATH,
+	WHY_SMRT_PATH,
+	primaryLinks
+} from '$lib/data/doors';
+import { domainPath, domains } from '$lib/data/domains';
 import { packages } from '$lib/data/packages';
 import { referenceGuides } from '$lib/data/reference';
 import { referenceFamilies } from '$lib/data/reference-families';
@@ -100,30 +108,29 @@ const referenceEvidenceItem: NavigationItem = {
 	keywords: ['evidence', 'claims', 'sources', 'audit']
 };
 /**
- * The FEATURES door (#361): one group per section, its index page first and
- * then one entry per feature showcase. Feature pages are generated from
- * `features.ts`, not `Guide[]`, so they are registered here by hand. Like the
- * rest of the front-door pages they are showcases, not documentation: palette only, no docs panel.
+ * The Domains door: one group for the overview page and all seven canonical
+ * platform domain pages.
  */
-export const featureNavigation: NavigationGroup[] = featureSections.map((section) => ({
-	label: section.word,
-	items: [
-		{
-			label: section.word,
-			href: featureSectionPath(section),
-			description: section.hint,
-			keywords: section.packages
-		},
-		...features
-			.filter((item) => item.section === section.id)
-			.map((item) => ({
-				label: item.word,
-				href: featurePath(item),
-				description: item.hint,
-				keywords: item.packages
+export const domainNavigation: NavigationGroup[] = [
+	{
+		label: 'Domains',
+		items: [
+			{
+				label: 'Platform domains overview',
+				href: DOMAINS_PATH,
+				description:
+					'Core platform layers and optional capability modules with explicit readiness badges.',
+				keywords: ['domains', 'platform', 'modules', 'readiness']
+			},
+			...domains.map((domain) => ({
+				label: domain.navTitle,
+				href: domainPath(domain.slug),
+				description: domain.lede,
+				keywords: domain.packageInventory.map((pkg) => pkg.slug)
 			}))
-	]
-}));
+		]
+	}
+];
 
 /** Which section lists each capability page: `capabilityHome` in `doc-moves.ts`. */
 const placementOfSlug = (slug: string) => capabilityHome(slug);
@@ -150,24 +157,31 @@ const whyItem: NavigationItem = {
 		'smrt',
 		's-m-r-t',
 		'why',
-		// Former nav label and its spelling variants: this item was "Why
-		// smrt?" before the homepage rebuild, and these exact-phrase
-		// aliases keep those queries resolving here now that the visible
-		// label is "Home". The hyphenated spelling stays as an alias because
-		// people still search for it.
-		'why smrt',
-		'why s-m-r-t',
 		'agent-native',
 		'agent-legible',
 		'governed',
 		'awareness is not authority',
 		'Software as Agentic Domain Logic',
 		'SAADL',
-		// The visible H1 and the hero's subject, so a visitor who read the page
-		// name or the lede can get back to it from search.
 		'application stack',
 		'agentic software'
 	]
+};
+
+const whySmrtItem: NavigationItem = {
+	label: 'Why smrt',
+	href: WHY_SMRT_PATH,
+	description:
+		'SAADL thesis, stack comparison, three-plane trust boundaries, and the readiness contract.',
+	keywords: ['why smrt', 'why s-m-r-t', 'architecture', 'trust boundaries', 'SAADL']
+};
+
+const startItem: NavigationItem = {
+	label: 'Start',
+	href: START_PATH,
+	description:
+		'Plan in build-a-boilerplate, inspect live controls in the playground, or scaffold locally.',
+	keywords: ['start', 'quickstart', 'smrt-start', 'playground', 'build-a-boilerplate']
 };
 
 /** The map flow (map, selection, warp into build-a-boilerplate), moved from `/`. */
@@ -478,8 +492,16 @@ export function documentationSectionForPathname(pathname: string): Documentation
 }
 
 export function isPrimaryNavigationActive(item: PrimaryNavigationItem, pathname: string): boolean {
-	// build-a-boilerplate is a tool, so Tools stays lit while it is open.
-	if (item.href === TOOLS_PATH && underPath(pathname, BUILD_PATH)) return true;
+	// Start consolidates /start, /demo, /tools, and /build-a-boilerplate.
+	if (
+		item.href === START_PATH &&
+		(underPath(pathname, START_PATH) ||
+			underPath(pathname, DEMO_PATH) ||
+			underPath(pathname, TOOLS_PATH) ||
+			underPath(pathname, BUILD_PATH))
+	) {
+		return true;
+	}
 	return underPath(pathname, item.href);
 }
 
@@ -551,11 +573,12 @@ export const docsNavigation: NavigationGroup[] = [
 
 export const searchItems: NavigationItem[] = [
 	...docsNavigation.flatMap((group) => group.items),
-	// The homepage, the feature showcases and
-	// build-a-boilerplate are not documentation pages, so they are outside
-	// `docsNavigation` (the reading track and the docs panel) and registered
+	// The homepage, Why smrt, Domains, Start, Brand, and
+	// build-a-boilerplate live outside `docsNavigation` and are registered
 	// for the palette here, like the package entries below.
 	whyItem,
+	whySmrtItem,
+	startItem,
 	demoItem,
 	toolsItem,
 	{
@@ -564,7 +587,7 @@ export const searchItems: NavigationItem[] = [
 		description: 'smrt lockups, flame mark, charcoal-gold tokens, typography, and share cards.',
 		keywords: ['brand', 'logo', 'icons', 'colours', 'colors', 'charcoal-gold', 'design pack']
 	},
-	...featureNavigation.flatMap((group) => group.items),
+	...domainNavigation.flatMap((group) => group.items),
 	{
 		label: 'build-a-boilerplate',
 		href: BUILD_PATH,
