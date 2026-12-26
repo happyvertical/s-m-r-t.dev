@@ -35,9 +35,9 @@ export const BRASS = '#d4a017';
 /** Brass darkened until it reads as text on the light surfaces. */
 export const BRASS_INK = '#7a5900';
 
-const DISPLAY_FONT = 'Gabarito, "Avenir Next", "Segoe UI", sans-serif';
-const BODY_FONT = 'Inter, -apple-system, "Segoe UI", Roboto, sans-serif';
-const MONO_FONT = '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace';
+const DISPLAY_FONT = "'Space Grotesk', system-ui, sans-serif";
+const BODY_FONT = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
+const MONO_FONT = "'JetBrains Mono', ui-monospace, Menlo, monospace";
 
 const light: ColorPalette = {
 	primary: PINE,

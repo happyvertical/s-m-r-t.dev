@@ -18,13 +18,6 @@
 	// The three doors below the map (#361), from the one source in `doors.ts`.
 </script>
 
-<svelte:head>
-	<link
-		rel="stylesheet"
-		href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap"
-	/>
-</svelte:head>
-
 <SEO
 	title="Demo"
 	description="A map of what ships with smrt. FEATURES groups it by what a person is trying to do, into nine groups (Sell, Buy, Make, Team, Publish, Talk, Grow, Plan and Assistant), and each feature has a showcase with a live example where the packages ship one. Pick features on the map and send them to build-a-boilerplate, which assembles a working mock-up for a kind of business in the browser and exports the plan as a file."

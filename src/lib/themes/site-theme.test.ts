@@ -133,12 +133,12 @@ describe('site theme', () => {
 		expect(contrast(BRASS, siteTheme.dark.background)).toBeGreaterThanOrEqual(4.5);
 	});
 
-	it('sets Gabarito for display, Inter for body and JetBrains Mono for code', () => {
+	it('sets Space Grotesk for display, Inter for body and JetBrains Mono for code', () => {
 		const vars = generateThemeVariables(siteTheme, false);
 		expect(vars['--smrt-font-family']).toMatch(/^Inter,/);
-		expect(vars['--smrt-font-family-mono']).toMatch(/^"JetBrains Mono",/);
-		expect(vars['--smrt-typography-headline-large-font-family']).toMatch(/^Gabarito,/);
-		expect(vars['--smrt-typography-display-large-font-family']).toMatch(/^Gabarito,/);
+		expect(vars['--smrt-font-family-mono']).toMatch(/^'JetBrains Mono',/);
+		expect(vars['--smrt-typography-headline-large-font-family']).toMatch(/^'Space Grotesk',/);
+		expect(vars['--smrt-typography-display-large-font-family']).toMatch(/^'Space Grotesk',/);
 		expect(vars['--smrt-typography-body-medium-font-family']).toBe('var(--smrt-font-family)');
 	});
 

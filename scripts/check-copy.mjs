@@ -76,6 +76,7 @@ const PROSE_PROPERTIES = new Set([
 	'deprecated',
 	'display',
 	'door',
+	'experimental',
 	'external',
 	'eyebrow',
 	'foundation',

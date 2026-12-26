@@ -68,16 +68,20 @@ describe('shared site theme', () => {
 		expect(variables).not.toMatch(/--site-accent-ink|--site-on-accent/);
 	});
 
-	it('loads the faces the font tokens name', () => {
-		const fonts = read('src/app.html');
-		expect(fonts).toContain('family=Gabarito:wght@700;800');
-		expect(fonts).toContain('family=Inter:');
-		expect(fonts).toContain('family=JetBrains+Mono');
+	it('self-hosts the Design Pack faces without external Google Fonts fetches', () => {
+		const layout = read('src/routes/+layout.svelte');
+		expect(layout).toContain("import '@happyvertical/smrt-ui/themes/styles/fonts.css';");
+
+		const appHtml = read('src/app.html');
+		const demoPage = read('src/routes/demo/+page.svelte');
+		expect(`${appHtml}\n${demoPage}`).not.toMatch(/fonts\.googleapis\.com|fonts\.gstatic\.com/);
 
 		const variables = read('src/lib/styles/variables.css');
-		expect(variables).toMatch(/--site-font-sans: var\(--smrt-font-family, Inter,/);
-		expect(variables).toMatch(/--site-font-display: var\([^)]*Gabarito,/);
-		expect(variables).toMatch(/--site-font-mono: var\([^)]*'JetBrains Mono',/);
+		expect(variables).toMatch(/--site-font-sans: var\(\s*--smrt-font-family,\s*Inter,/);
+		expect(variables).toMatch(/--site-font-display: var\([^)]*'Space Grotesk',/);
+		expect(variables).toMatch(
+			/--site-font-mono: var\(\s*--smrt-font-family-mono,\s*'JetBrains Mono',/
+		);
 		expect(variables).not.toContain("Avenir Next', Avenir");
 		expect(siteTheme.fontFamily).toMatch(/^Inter,/);
 	});

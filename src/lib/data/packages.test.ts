@@ -25,6 +25,20 @@ describe('package status', () => {
 			expect(packageStatusLabels[pkg.status]).toBeTruthy();
 		}
 	});
+
+	it('marks experimental and deprecated packages and states the M8 caveat on smrt-mcp-openai', () => {
+		for (const slug of ['smrt-approvals', 'smrt-ingestion', 'smrt-reactions', 'smrt-vault-relay']) {
+			const pkg = getPackage(slug);
+			expect(pkg?.status, slug).toBe('experimental');
+			expect(pkg?.notice?.variant, slug).toBe('warning');
+		}
+		const affiliates = getPackage('smrt-affiliates');
+		expect(affiliates?.status).toBe('deprecated');
+		expect(affiliates?.notice?.variant).toBe('deprecated');
+
+		const openai = getPackage('smrt-mcp-openai');
+		expect(openai?.notice?.body).toContain('M8');
+	});
 });
 
 describe('retired MCP tier and plane terminology (#197)', () => {

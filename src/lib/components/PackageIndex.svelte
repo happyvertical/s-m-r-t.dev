@@ -105,6 +105,10 @@
 									<code>{pkg.name}</code>{#if pkg.status !== 'private'}<span>v{pkg.version}</span
 										>{/if}{#if pkg.status === 'new'}<em>New</em>{:else if pkg.status === 'stub'}<em
 											class="stub">{packageStatusLabels.stub}</em
+										>{:else if pkg.status === 'experimental'}<em class="experimental"
+											>{packageStatusLabels.experimental}</em
+										>{:else if pkg.status === 'deprecated'}<em class="deprecated"
+											>{packageStatusLabels.deprecated}</em
 										>{/if}
 								</div>
 								<p>{pkg.summary}</p>
@@ -353,10 +357,17 @@
 		font-weight: 750;
 	}
 
-	.package-name em.stub {
+	.package-name em.stub,
+	.package-name em.experimental {
 		background: var(--site-warn-soft);
 		box-shadow: inset 0 0 0 1px var(--site-warn);
 		color: var(--site-warn);
+	}
+
+	.package-name em.deprecated {
+		background: var(--site-neutral-soft);
+		box-shadow: inset 0 0 0 1px var(--site-neutral);
+		color: var(--site-neutral);
 	}
 
 	.package-list a > p {

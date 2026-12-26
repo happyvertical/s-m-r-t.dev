@@ -108,6 +108,12 @@
 				{#if pkg.status === 'new'}<span class="new">New</span>{/if}
 				{#if pkg.status === 'private'}<span>Source distribution</span>{/if}
 				{#if pkg.status === 'stub'}<span class="stub">{packageStatusLabels.stub}</span>{/if}
+				{#if pkg.status === 'experimental'}<span class="experimental"
+						>{packageStatusLabels.experimental}</span
+					>{/if}
+				{#if pkg.status === 'deprecated'}<span class="deprecated"
+						>{packageStatusLabels.deprecated}</span
+					>{/if}
 			</div>
 			<h1>{pkg.name}</h1>
 			<p>{pkg.summary}</p>
@@ -622,10 +628,18 @@
 		background: var(--site-accent-soft);
 	}
 
-	.package-meta span.stub {
+	.package-meta span.stub,
+	.package-meta span.experimental {
 		border-color: var(--site-warn);
 		background: var(--site-warn-soft);
 		color: var(--site-warn);
+		font-weight: 700;
+	}
+
+	.package-meta span.deprecated {
+		border-color: var(--site-neutral);
+		background: var(--site-neutral-soft);
+		color: var(--site-neutral);
 		font-weight: 700;
 	}
 

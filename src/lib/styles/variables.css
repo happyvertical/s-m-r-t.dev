@@ -9,25 +9,24 @@
 	--grid-gap: 24px;
 	--container-width: 1200px;
 	--site-header-height: 3.5rem;
-	/* Loaded in app.html: Gabarito 700/800, Inter, JetBrains Mono. */
-	--site-font-sans: var(--smrt-font-family, Inter, -apple-system, 'Segoe UI', Roboto, sans-serif);
-	--site-font-display: var(
-		--smrt-typography-headline-large-font-family,
-		Gabarito,
-		'Avenir Next',
+	/* Self-hosted via @happyvertical/smrt-ui/themes/styles/fonts.css: Space Grotesk, Inter, JetBrains Mono. */
+	--site-font-sans: var(
+		--smrt-font-family,
+		Inter,
+		system-ui,
+		-apple-system,
 		'Segoe UI',
 		sans-serif
 	);
-	/* The wordmark is the display face at 800, lowercase, set tight. */
-	--site-font-wordmark: var(--site-font-display);
-	--site-font-mono: var(
-		--smrt-font-family-mono,
-		'JetBrains Mono',
-		ui-monospace,
-		'SF Mono',
-		Menlo,
-		monospace
+	--site-font-display: var(
+		--smrt-typography-headline-large-font-family,
+		'Space Grotesk',
+		system-ui,
+		sans-serif
 	);
+	/* The wordmark uses Space Grotesk 700, lowercase, set tight. */
+	--site-font-wordmark: var(--site-font-display);
+	--site-font-mono: var(--smrt-font-family-mono, 'JetBrains Mono', ui-monospace, Menlo, monospace);
 	--site-paper: var(--smrt-color-background, #fafaf7);
 	--site-sunken: var(--smrt-color-surface-container, #f1f2ee);
 	--site-paper-deep: var(--site-sunken);

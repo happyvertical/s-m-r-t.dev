@@ -6,6 +6,7 @@
 	import { initMatomo } from '$lib/analytics/matomo';
 	import '$lib/styles/reset.css';
 	import '$lib/styles/variables.css';
+	import '@happyvertical/smrt-ui/themes/styles/fonts.css';
 	import '@happyvertical/smrt-ui/themes/styles/all.css';
 	import { Provider } from '@happyvertical/smrt-svelte';
 	import { themeScript } from '@happyvertical/smrt-ui/themes';

@@ -69,13 +69,16 @@ export interface SmrtPackage {
  * implemented yet. It is deliberately distinct from `new`: a reader must not
  * mistake "recently added" for "ready to build on".
  */
-export type PackageStatus = 'stable' | 'new' | 'foundation' | 'private' | 'stub';
+export type PackageStatus =
+	'stable' | 'new' | 'foundation' | 'private' | 'stub' | 'experimental' | 'deprecated';
 
 export const packageStatusLabels: Record<Exclude<PackageStatus, 'stable'>, string> = {
 	new: 'New',
 	foundation: 'Foundation',
 	private: 'Source distribution',
-	stub: 'Not implemented'
+	stub: 'Not implemented',
+	experimental: 'Experimental',
+	deprecated: 'Deprecated'
 };
 
 type PackageOptions = Partial<
@@ -2020,6 +2023,12 @@ export const packages: SmrtPackage[] = [
 		// generates no REST, MCP, WebMCP, or CLI surface. The models live in
 		// smrt-sales.
 		{
+			status: 'deprecated',
+			notice: {
+				variant: 'deprecated',
+				title: 'Deprecated compatibility shim',
+				body: 'This package re-exports the smrt-sales commissions module under legacy names. It declares no models and owns no persistence. Use @happyvertical/smrt-sales directly in new applications.'
+			},
 			surfaceNote:
 				'A deprecated compatibility shim that re-exports the smrt-sales commissions module under its legacy names. It declares no models of its own, so it generates no interfaces — those come from @happyvertical/smrt-sales.'
 		}
@@ -2283,7 +2292,12 @@ export const packages: SmrtPackage[] = [
 		'smrt-approvals',
 		'A decision gate: revision-bound, single-use approvals with quorum, expiry, tenant policy, and an append-only event ledger.',
 		{
-			status: 'new',
+			status: 'experimental',
+			notice: {
+				variant: 'warning',
+				title: 'Experimental package',
+				body: 'The upstream catalog marks smrt-approvals experimental. Evaluate its revision-bound gate contract carefully before adopting it in production.'
+			},
 			highlights: [
 				'A package defines an approval kind; a requester opens a request bound to one revision of one subject',
 				'Only human principals of the same tenant holding the kind’s permission decide, once each; agents and services may request and consume',
@@ -2404,8 +2418,8 @@ export const packages: SmrtPackage[] = [
 			status: 'new',
 			notice: {
 				variant: 'note',
-				title: 'No OpenAI host compatibility is claimed yet',
-				body: 'The package tests against a synthetic host. Its README states that this does not prove desktop, web, iOS, or Android support, and that actual host acceptance remains open.'
+				title: 'No OpenAI host compatibility is claimed yet (M8 open)',
+				body: 'The package tests against a synthetic host only. Its README states that actual OpenAI host acceptance remains open for M8, and files and forms remain planned M6 work.'
 			},
 			highlights: [
 				'Ordinary smrt apps do not import this package',
@@ -2562,11 +2576,11 @@ export const packages: SmrtPackage[] = [
 		'smrt-ingestion',
 		'Durable tenant-scoped intake: receipts, evidence, analysis attempts, proposals, and an action journal, with inbox and review components for people.',
 		{
-			status: 'new',
+			status: 'experimental',
 			notice: {
 				variant: 'warning',
-				title: 'Preview-only: automation stays disabled',
-				body: 'The README reports that the published reference workflow did not meet its supported-reference quality gates and did not establish safety. The recipes do not configure a source or provider, expose generic CRUD routes, or enable automatic execution.'
+				title: 'Experimental — automation stays disabled',
+				body: 'The README reports that the published reference workflow did not meet its quality gates and did not establish safety. Recipes do not enable automatic execution.'
 			},
 			components: ['IntakeInbox', 'IntakeReview', 'EvidenceViewer'],
 			componentImport: '@happyvertical/smrt-ingestion/svelte',
@@ -2857,7 +2871,12 @@ export const packages: SmrtPackage[] = [
 		'smrt-reactions',
 		'Tenant-scoped reactions and lightweight polls on any record, with participation limits enforced by a shared service.',
 		{
-			status: 'new',
+			status: 'experimental',
+			notice: {
+				variant: 'warning',
+				title: 'Experimental — SQLite and PostgreSQL only',
+				body: 'The upstream catalog marks smrt-reactions experimental. DuckDB and PGlite are explicitly refused at this milestone.'
+			},
 			highlights: [
 				'Reaction, Poll, and PollVote models with a ParticipationRuntime on the server entry',
 				'A profile votes once per poll, and a vote keeps its evidence unchanged',
@@ -2929,7 +2948,12 @@ export const packages: SmrtPackage[] = [
 		'A blind snapshot relay: a deployable service that stores encrypted snapshots per account, signed by devices and gated by the backup.vault feature.',
 		{
 			kind: 'runtime',
-			status: 'new',
+			status: 'experimental',
+			notice: {
+				variant: 'warning',
+				title: 'Experimental package',
+				body: 'The upstream catalog marks smrt-vault-relay experimental. Deploy it only behind explicit entitlement checks and operator-configured quotas.'
+			},
 			highlights: [
 				'The relay stores opaque ciphertext and holds no key material',
 				'Each device route needs an Ed25519 device signature and the backup.vault entitlement',
