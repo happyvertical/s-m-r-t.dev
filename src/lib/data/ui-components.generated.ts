@@ -691,7 +691,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-agents-svelte',
 		category: 'Agents · Components',
 		importPath: '@happyvertical/smrt-agents/svelte',
-		summary: 'Display schedule status with appropriate styling.',
+		summary: 'Status indicator for schedule states.',
 		summarySynthesized: false,
 		slot: {
 			id: 'schedule-status-badge',
@@ -773,6 +773,12 @@ export const uiComponents: UiComponentReference[] = [
 		},
 		details: [
 			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Time zone used for display; defaults to UTC for stable SSR.'
+			},
+			{
 				name: 'events',
 				code: 'EventRow[]',
 				status: true,
@@ -812,6 +818,12 @@ export const uiComponents: UiComponentReference[] = [
 		},
 		details: [
 			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Time zone used for display; defaults to UTC for stable SSR.'
+			},
+			{
 				name: 'propertyId',
 				code: 'string | null',
 				status: true,
@@ -839,7 +851,7 @@ export const uiComponents: UiComponentReference[] = [
 				name: 'lastSyncAt',
 				code: 'string | null',
 				status: true,
-				description: 'ISO timestamp of the most recent data synchronization.'
+				description: 'ISO timestamp of the most recent sync. An omitted offset means UTC.'
 			},
 			{
 				name: 'siteDomain',
@@ -995,9 +1007,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-assets-svelte',
 		category: 'Assets · Components',
 		importPath: '@happyvertical/smrt-assets/svelte',
-		summary:
-			'Bulk action bar for selected assets. Appears when one or more assets are selected. Shows selection count, default actions (delete), and any custom actions passed by the consumer.',
-		summarySynthesized: false,
+		summary: 'ActionBar is part of the assets · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -1079,8 +1090,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-assets-svelte',
 		category: 'Assets · Components',
 		importPath: '@happyvertical/smrt-assets/svelte',
-		summary:
-			'Detail drawer/modal for a single asset. Shows preview, SEO fields (alt text, title, caption, description), metadata, content references ("Used In"), copy utilities, and actions.',
+		summary: 'Detailed view of a single asset with metadata and preview.',
 		summarySynthesized: false,
 		slot: {
 			id: 'asset-detail',
@@ -1089,6 +1099,12 @@ export const uiComponents: UiComponentReference[] = [
 			category: 'detail'
 		},
 		details: [
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Time zone used for display; defaults to UTC for stable SSR.'
+			},
 			{
 				name: 'asset',
 				code: 'PersistedAsset | null',
@@ -1222,8 +1238,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-assets-svelte',
 		category: 'Assets · Components',
 		importPath: '@happyvertical/smrt-assets/svelte',
-		summary:
-			'Thumbnail grid view for assets. Displays assets as cards in a responsive grid, with selection checkboxes, type-based thumbnails, and missing alt-text warnings for images.',
+		summary: 'Grid view of asset thumbnails with selection.',
 		summarySynthesized: false,
 		slot: {
 			id: 'asset-grid',
@@ -1312,8 +1327,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-assets-svelte',
 		category: 'Assets · Components',
 		importPath: '@happyvertical/smrt-assets/svelte',
-		summary:
-			'Table/list view for assets. Displays assets in a sortable table with selection, thumbnail previews, type badges, and metadata columns.',
+		summary: 'Sortable list view of assets with metadata columns.',
 		summarySynthesized: false,
 		slot: {
 			id: 'asset-list',
@@ -1322,6 +1336,12 @@ export const uiComponents: UiComponentReference[] = [
 			category: 'list'
 		},
 		details: [
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Timezone for stable server/client display; UTC by default.'
+			},
 			{
 				name: 'assets',
 				code: 'PersistedAsset[]',
@@ -1402,7 +1422,7 @@ export const uiComponents: UiComponentReference[] = [
 		category: 'Assets · Components',
 		importPath: '@happyvertical/smrt-assets/svelte',
 		summary:
-			"Main shell component for the Asset Manager. Orchestrates the toolbar, grid/list views, action bar, detail drawer, and create modal. Can operate in 'manage' mode (full CRUD) or 'pick' mode (selection-only for embedding as a picker).",
+			'Combined asset management surface with toolbar, grid/list view, detail, and selection.',
 		summarySynthesized: false,
 		slot: {
 			id: 'asset-manager',
@@ -1411,6 +1431,12 @@ export const uiComponents: UiComponentReference[] = [
 			category: 'admin'
 		},
 		details: [
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Time zone used for date display; defaults to UTC for stable SSR.'
+			},
 			{
 				name: 'tenantId',
 				code: 'string',
@@ -2101,9 +2127,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-assets-svelte',
 		category: 'Assets · Components',
 		importPath: '@happyvertical/smrt-assets/svelte',
-		summary:
-			'Upload/create new assets. Modal with drag-and-drop dropzone, paste support, and metadata fields. When a file is pasted or dragged onto the AssetManager, this modal opens with the file pre-loaded.',
-		summarySynthesized: false,
+		summary: 'CreateAssetModal is part of the assets · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -2163,8 +2188,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-chat-svelte',
 		category: 'Chat · Components',
 		importPath: '@happyvertical/smrt-chat/svelte',
-		summary:
-			'Full agent conversation interface. Shows agent info header, message list with tool call displays, and input bar. Agent messages are styled differently from user messages.',
+		summary: 'Full agent conversation interface.',
 		summarySynthesized: false,
 		slot: {
 			id: 'agent-chat',
@@ -2173,6 +2197,18 @@ export const uiComponents: UiComponentReference[] = [
 			category: 'display'
 		},
 		details: [
+			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description: 'Explicit user format locale; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Explicit user time zone; never inferred from language.'
+			},
 			{
 				name: 'session',
 				code: 'AgentSessionData',
@@ -2299,6 +2335,18 @@ export const uiComponents: UiComponentReference[] = [
 		summarySynthesized: false,
 		slot: null,
 		details: [
+			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description: 'Explicit user format locale; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Explicit user time zone; never inferred from language.'
+			},
 			{
 				name: 'sessions',
 				code: 'AgentSessionData[]',
@@ -2605,7 +2653,21 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'DictationSourceProvider | null',
 				status: false,
 				description:
-					"Speak instead of typing: a speech source (smrt-svelte's `createSttDictationSource()`). With one, the composer shows a microphone button, and pressing and holding the message box starts listening too (it keeps listening after the finger comes up; tap the microphone, send, or press Escape to stop). Heard words go in at the cursor. Without one there is no microphone."
+					"Speak instead of typing: a speech source (smrt-svelte's `createSttDictationSource()`). With one, the composer shows a microphone button, and pressing and holding the message box starts listening too (it keeps listening after the finger comes up; tap the microphone, send, or press Escape to stop). Heard words go in at the cursor, after any selected text. Without one there is no microphone."
+			},
+			{
+				name: 'dictationScope',
+				code: 'string',
+				status: false,
+				description:
+					'What the message box belongs to right now (a conversation, a page, an open panel), as one value. When it changes, dictation is cancelled: the microphone goes off and words spoken before are not written into what comes after.'
+			},
+			{
+				name: 'ondictationstart',
+				code: '() => void',
+				status: false,
+				description:
+					'Called when the person starts dictating, before the microphone opens, so a host can stop reading a reply aloud.'
 			},
 			{
 				name: 'transcribe',
@@ -2671,6 +2733,13 @@ export const uiComponents: UiComponentReference[] = [
 				status: false,
 				description:
 					'Called with the picked/dropped files; resolves to the uploaded attachment refs to stage as removable chips above the input.'
+			},
+			{
+				name: 'ondictationstart',
+				code: '() => void',
+				status: false,
+				description:
+					'Called when the person starts dictating, before the microphone opens, so a host can stop reading a reply aloud.'
 			}
 		],
 		components: [],
@@ -2735,7 +2804,14 @@ export const uiComponents: UiComponentReference[] = [
 				name: 'visible',
 				code: 'boolean',
 				status: false,
-				description: 'Whether the dock is currently visible; polling pauses while false.'
+				description:
+					'Whether the dock is currently visible; polling pauses while false, and dictation is cancelled when it is hidden.'
+			},
+			{
+				name: 'currentHref',
+				code: 'string',
+				status: false,
+				description: 'The page shown beside the dock. Dictation is cancelled when it changes.'
 			},
 			{
 				name: 'presentation',
@@ -2750,6 +2826,13 @@ export const uiComponents: UiComponentReference[] = [
 				status: false,
 				description:
 					'How the dock presents conversations. `multiple` (default) shows the conversation list and lets the person start new ones. `single` is for hosts where the person never needs to know about separate conversations: no list, no toggle, no choose/empty screens. On mount the dock reuses the transport\'s most recent thread, or creates one silently when there is none, and opens straight into the composer (focused while `visible`). A failure shows inline with a retry; a small icon-only "Clear conversation" action starts fresh when the transport can create threads.'
+			},
+			{
+				name: 'openLatest',
+				code: 'boolean',
+				status: false,
+				description:
+					'Go straight to the message box: once shown, the dock opens the most recent conversation, or starts one when there is none. The conversation list stays. Default `false`; `single` always does this.'
 			},
 			{
 				name: 'threadList',
@@ -2903,6 +2986,25 @@ export const uiComponents: UiComponentReference[] = [
 					"Speak instead of typing in the composer (a speech source, e.g. smrt-svelte's `createSttDictationSource()`); see `AssistantComposer`."
 			},
 			{
+				name: 'ondictationstart',
+				code: '() => void',
+				status: false,
+				description: 'The person started dictating; see `AssistantComposer`.'
+			},
+			{
+				name: 'onturnstart',
+				code: '() => void',
+				status: false,
+				description: 'A message sent (or retried) here started a turn.'
+			},
+			{
+				name: 'onreply',
+				code: '(text: string) => void',
+				status: false,
+				description:
+					'The words of each reply to a message sent here, once it is complete, so a host can read it aloud. Markup and code blocks are left out. Never called for earlier messages, or for a stopped or failed reply.'
+			},
+			{
 				name: 'transcribe',
 				code: 'DictationTranscribe | null',
 				status: false,
@@ -2954,6 +3056,30 @@ export const uiComponents: UiComponentReference[] = [
 				status: false,
 				description:
 					'Host route of its AI settings page (#4757). When a send is refused because AI is off or not set up (`ai_unavailable`), the dock shows "AI is off" with a link here instead of an error.'
+			},
+			{
+				name: 'requestedThreadId',
+				code: 'string | null',
+				status: false,
+				description: 'Request opening a specific thread id (e.g. clicked from sidebar navigation).'
+			},
+			{
+				name: 'onthreadopen',
+				code: '(threadId: string) => void',
+				status: false,
+				description: 'Fired after a thread is selected or opened inside the dock.'
+			},
+			{
+				name: 'createThreadOptions',
+				code: 'AssistantCreateThreadOptions | (() => AssistantCreateThreadOptions | undefined)',
+				status: false,
+				description: 'Optional metadata/context applied when creating a new thread from the dock.'
+			},
+			{
+				name: 'defaultThreadTitle',
+				code: 'string',
+				status: false,
+				description: 'Default title used when creating a new thread from the dock.'
 			}
 		],
 		sources: [],
@@ -2999,6 +3125,31 @@ export const uiComponents: UiComponentReference[] = [
 				code: '(required: boolean) => void',
 				status: false,
 				description: 'Reports whether a person must make an explicit decision.'
+			},
+			{
+				name: 'ondictationstart',
+				code: '() => void',
+				status: false,
+				description: 'The person started dictating; see `AssistantComposer`.'
+			},
+			{
+				name: 'onturnstart',
+				code: '() => void',
+				status: false,
+				description: 'A message sent (or retried) here started a turn.'
+			},
+			{
+				name: 'onreply',
+				code: '(text: string) => void',
+				status: false,
+				description:
+					'The words of each reply to a message sent here, once it is complete, so a host can read it aloud. Markup and code blocks are left out. Never called for earlier messages, or for a stopped or failed reply.'
+			},
+			{
+				name: 'onthreadopen',
+				code: '(threadId: string) => void',
+				status: false,
+				description: 'Fired after a thread is selected or opened inside the dock.'
 			}
 		],
 		components: [''],
@@ -3584,8 +3735,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-chat-svelte',
 		category: 'Chat · Components',
 		importPath: '@happyvertical/smrt-chat/svelte',
-		summary: 'A permanently mounted AssistantDock with a compact launcher.',
-		summarySynthesized: false,
+		summary: 'FloatingAssistant is part of the chat · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -3632,7 +3783,14 @@ export const uiComponents: UiComponentReference[] = [
 				name: 'visible',
 				code: 'boolean',
 				status: false,
-				description: 'Whether the dock is currently visible; polling pauses while false.'
+				description:
+					'Whether the dock is currently visible; polling pauses while false, and dictation is cancelled when it is hidden.'
+			},
+			{
+				name: 'currentHref',
+				code: 'string',
+				status: false,
+				description: 'The page shown beside the dock. Dictation is cancelled when it changes.'
 			},
 			{
 				name: 'presentation',
@@ -3647,6 +3805,13 @@ export const uiComponents: UiComponentReference[] = [
 				status: false,
 				description:
 					'How the dock presents conversations. `multiple` (default) shows the conversation list and lets the person start new ones. `single` is for hosts where the person never needs to know about separate conversations: no list, no toggle, no choose/empty screens. On mount the dock reuses the transport\'s most recent thread, or creates one silently when there is none, and opens straight into the composer (focused while `visible`). A failure shows inline with a retry; a small icon-only "Clear conversation" action starts fresh when the transport can create threads.'
+			},
+			{
+				name: 'openLatest',
+				code: 'boolean',
+				status: false,
+				description:
+					'Go straight to the message box: once shown, the dock opens the most recent conversation, or starts one when there is none. The conversation list stays. Default `false`; `single` always does this.'
 			},
 			{
 				name: 'threadList',
@@ -3800,6 +3965,25 @@ export const uiComponents: UiComponentReference[] = [
 					"Speak instead of typing in the composer (a speech source, e.g. smrt-svelte's `createSttDictationSource()`); see `AssistantComposer`."
 			},
 			{
+				name: 'ondictationstart',
+				code: '() => void',
+				status: false,
+				description: 'The person started dictating; see `AssistantComposer`.'
+			},
+			{
+				name: 'onturnstart',
+				code: '() => void',
+				status: false,
+				description: 'A message sent (or retried) here started a turn.'
+			},
+			{
+				name: 'onreply',
+				code: '(text: string) => void',
+				status: false,
+				description:
+					'The words of each reply to a message sent here, once it is complete, so a host can read it aloud. Markup and code blocks are left out. Never called for earlier messages, or for a stopped or failed reply.'
+			},
+			{
 				name: 'transcribe',
 				code: 'DictationTranscribe | null',
 				status: false,
@@ -3851,6 +4035,30 @@ export const uiComponents: UiComponentReference[] = [
 				status: false,
 				description:
 					'Host route of its AI settings page (#4757). When a send is refused because AI is off or not set up (`ai_unavailable`), the dock shows "AI is off" with a link here instead of an error.'
+			},
+			{
+				name: 'requestedThreadId',
+				code: 'string | null',
+				status: false,
+				description: 'Request opening a specific thread id (e.g. clicked from sidebar navigation).'
+			},
+			{
+				name: 'onthreadopen',
+				code: '(threadId: string) => void',
+				status: false,
+				description: 'Fired after a thread is selected or opened inside the dock.'
+			},
+			{
+				name: 'createThreadOptions',
+				code: 'AssistantCreateThreadOptions | (() => AssistantCreateThreadOptions | undefined)',
+				status: false,
+				description: 'Optional metadata/context applied when creating a new thread from the dock.'
+			},
+			{
+				name: 'defaultThreadTitle',
+				code: 'string',
+				status: false,
+				description: 'Default title used when creating a new thread from the dock.'
 			},
 			{
 				name: 'character',
@@ -3932,6 +4140,31 @@ export const uiComponents: UiComponentReference[] = [
 				code: '(required: boolean) => void',
 				status: false,
 				description: 'Reports whether a person must make an explicit decision.'
+			},
+			{
+				name: 'ondictationstart',
+				code: '() => void',
+				status: false,
+				description: 'The person started dictating; see `AssistantComposer`.'
+			},
+			{
+				name: 'onturnstart',
+				code: '() => void',
+				status: false,
+				description: 'A message sent (or retried) here started a turn.'
+			},
+			{
+				name: 'onreply',
+				code: '(text: string) => void',
+				status: false,
+				description:
+					'The words of each reply to a message sent here, once it is complete, so a host can read it aloud. Markup and code blocks are left out. Never called for earlier messages, or for a stopped or failed reply.'
+			},
+			{
+				name: 'onthreadopen',
+				code: '(threadId: string) => void',
+				status: false,
+				description: 'Fired after a thread is selected or opened inside the dock.'
 			}
 		],
 		components: [],
@@ -4010,6 +4243,20 @@ export const uiComponents: UiComponentReference[] = [
 		summarySynthesized: true,
 		slot: null,
 		details: [
+			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description:
+					'Locale override for formatting offering counts and dates; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description:
+					'Time zone for offering dates; defaults to the runtime’s local time zone when omitted.'
+			},
 			{
 				name: 'client',
 				code: 'HelperClient',
@@ -4303,11 +4550,22 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-chat-svelte',
 		category: 'Chat · Components',
 		importPath: '@happyvertical/smrt-chat/svelte',
-		summary:
-			'Individual message row. Displays avatar, message bubble, reactions, reply preview, and tool call data.',
-		summarySynthesized: false,
+		summary: 'MessageItem is part of the chat · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
+			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description: 'Explicit user format locale; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Explicit user time zone; never inferred from language.'
+			},
 			{
 				name: 'message',
 				code: 'ChatMessageData',
@@ -4387,8 +4645,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-chat-svelte',
 		category: 'Chat · Components',
 		importPath: '@happyvertical/smrt-chat/svelte',
-		summary:
-			'Scrollable message feed. Renders MessageItem for each message, grouped by date. Supports infinite scroll via onloadmore callback.',
+		summary: 'Scrollable chat message feed.',
 		summarySynthesized: false,
 		slot: {
 			id: 'message-list',
@@ -4397,6 +4654,18 @@ export const uiComponents: UiComponentReference[] = [
 			category: 'list'
 		},
 		details: [
+			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description: 'Explicit user format locale; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Explicit user time zone; never inferred from language.'
+			},
 			{
 				name: 'messages',
 				code: 'ChatMessageData[]',
@@ -4469,6 +4738,18 @@ export const uiComponents: UiComponentReference[] = [
 		summarySynthesized: false,
 		slot: null,
 		details: [
+			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description: 'Explicit user format locale; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Explicit user time zone; never inferred from language.'
+			},
 			{
 				name: 'messages',
 				code: 'ChatMessageData[]',
@@ -4780,6 +5061,18 @@ export const uiComponents: UiComponentReference[] = [
 		},
 		details: [
 			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description: 'Explicit user format locale; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Explicit user time zone; never inferred from language.'
+			},
+			{
 				name: 'rooms',
 				code: 'ChatRoomData[]',
 				status: true,
@@ -4839,6 +5132,18 @@ export const uiComponents: UiComponentReference[] = [
 		summarySynthesized: false,
 		slot: null,
 		details: [
+			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description: 'Explicit user format locale; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Explicit user time zone; never inferred from language.'
+			},
 			{
 				name: 'isOpen',
 				code: 'boolean',
@@ -4970,8 +5275,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-chat-svelte',
 		category: 'Chat · Components',
 		importPath: '@happyvertical/smrt-chat/svelte',
-		summary:
-			'Side panel for threaded conversation. Shows the root message, thread replies, and an input for new replies.',
+		summary: 'Threaded conversation side panel.',
 		summarySynthesized: false,
 		slot: {
 			id: 'thread-panel',
@@ -5687,8 +5991,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-commerce-svelte',
 		category: 'Commerce · Components',
 		importPath: '@happyvertical/smrt-commerce/svelte',
-		summary:
-			'Status-based action buttons for invoices. Renders appropriate action buttons based on invoice status.',
+		summary: 'Props for InvoiceActions component.',
 		summarySynthesized: false,
 		slot: {
 			id: 'invoice-actions',
@@ -5896,7 +6199,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-commerce-svelte',
 		category: 'Commerce · Components',
 		importPath: '@happyvertical/smrt-commerce/svelte',
-		summary: 'Invoice list/grid card. Compact card view for displaying invoices in lists.',
+		summary: 'Legacy decimal-major card or exact retained card.',
 		summarySynthesized: false,
 		slot: {
 			id: 'invoice-card',
@@ -5959,6 +6262,46 @@ export const uiComponents: UiComponentReference[] = [
 			href: '/docs/ui'
 		},
 		source: 'packages/commerce/src/svelte/components/InvoiceCard.svelte'
+	},
+	{
+		slug: 'invoice-document',
+		name: 'InvoiceDocument',
+		family: 'smrt-commerce-svelte',
+		category: 'Commerce · Components',
+		importPath: '@happyvertical/smrt-commerce/svelte',
+		summary:
+			"One printable invoice or credit note. Shows exactly the plain data it is given and calculates nothing. It is light on screen and on paper whatever the app's theme.",
+		summarySynthesized: false,
+		slot: {
+			id: 'invoice-document',
+			label: 'Printable Invoice',
+			icon: 'printer',
+			category: 'display'
+		},
+		details: [
+			{
+				name: 'document',
+				code: 'InvoiceDocumentData',
+				status: true,
+				description: 'Data from `loadInvoiceDocument`, or the same shape built by the host.'
+			},
+			{
+				name: 'paper',
+				code: "'a4' | 'letter'",
+				status: false,
+				description: 'Paper size used when printing.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/commerce/src/svelte/components/InvoiceDocument.svelte'
 	},
 	{
 		slug: 'invoice-editor',
@@ -6054,7 +6397,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-commerce-svelte',
 		category: 'Commerce · Components',
 		importPath: '@happyvertical/smrt-commerce/svelte',
-		summary: 'Invoice metadata display. Shows invoice number, status, dates, and customer info.',
+		summary: 'Legacy metadata or an explicit retained view.',
 		summarySynthesized: false,
 		slot: {
 			id: 'invoice-header',
@@ -6148,8 +6491,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-commerce-svelte',
 		category: 'Commerce · Components',
 		importPath: '@happyvertical/smrt-commerce/svelte',
-		summary:
-			'Line items table for invoices/estimates. Displays line items with optional inline editing capabilities. Supports both read-only and editable modes.',
+		summary: 'Legacy decimal-major items or exact retained items.',
 		summarySynthesized: false,
 		slot: {
 			id: 'invoice-line-items',
@@ -6342,8 +6684,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-commerce-svelte',
 		category: 'Commerce · Components',
 		importPath: '@happyvertical/smrt-commerce/svelte',
-		summary:
-			'Totals section for invoices/estimates. Displays stored subtotal, discount, tax lines, total, paid and payable facts.',
+		summary: 'Exact stored totals; the component never derives tax from a rate.',
 		summarySynthesized: false,
 		slot: {
 			id: 'invoice-totals',
@@ -7312,13 +7653,81 @@ export const uiComponents: UiComponentReference[] = [
 		source: 'packages/commerce/src/svelte/components/QuoteRevisionHistory.svelte'
 	},
 	{
+		slug: 'seller-identity-form',
+		name: 'SellerIdentityForm',
+		family: 'smrt-commerce-svelte',
+		category: 'Commerce · Components',
+		importPath: '@happyvertical/smrt-commerce/svelte',
+		summary: 'Props for the native, SSR-safe seller details form.',
+		summarySynthesized: false,
+		slot: {
+			id: 'seller-identity-form',
+			label: 'Business Details Form',
+			icon: 'building',
+			category: 'form'
+		},
+		details: [
+			{
+				name: 'values',
+				code: 'SellerIdentityFormValues',
+				status: false,
+				description: 'Current or server-retained values.'
+			},
+			{
+				name: 'taxes',
+				code: 'readonly SellerIdentityTax[]',
+				status: false,
+				description: 'Taxes to offer a registration number field for.'
+			},
+			{
+				name: 'transport',
+				code: "Pick<PartyFormTransport, 'action' | 'method' | 'hiddenFields' | 'intentName' | 'saveIntent'>",
+				status: false,
+				description: 'Caller-owned native form action, method, tokens and submit intent.'
+			},
+			{
+				name: 'errors',
+				code: 'SellerIdentityFormErrors',
+				status: false,
+				description: 'Form and field errors returned by the server.'
+			},
+			{
+				name: 'readOnly',
+				code: 'boolean',
+				status: false,
+				description: 'Shows the values without a save button.'
+			},
+			{
+				name: 'enhance',
+				code: 'PartyFormEnhance',
+				status: false,
+				description: "Progressive-enhancement hook such as SvelteKit's `enhance`."
+			},
+			{
+				name: 'onsubmit',
+				code: "HTMLFormAttributes['onsubmit']",
+				status: false,
+				description: 'Native submit handler.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/commerce/src/svelte/components/SellerIdentityForm.svelte'
+	},
+	{
 		slug: 'unbilled-items',
 		name: 'UnbilledItems',
 		family: 'smrt-commerce-svelte',
 		category: 'Commerce · Components',
 		importPath: '@happyvertical/smrt-commerce/svelte',
-		summary:
-			'Selectable list of unbilled expenses/time. Shows unbilled items with checkbox selection for invoice creation.',
+		summary: 'Props for UnbilledItems component.',
 		summarySynthesized: false,
 		slot: {
 			id: 'unbilled-items',
@@ -7925,8 +8334,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-content-svelte',
 		category: 'Content · Components',
 		importPath: '@happyvertical/smrt-content/svelte',
-		summary:
-			'Displays an article preview card. Shows article title, excerpt, metadata, and tags in a card format. Links to the full article page.',
+		summary: 'Article preview card with title, excerpt, and metadata.',
 		summarySynthesized: false,
 		slot: {
 			id: 'article-card',
@@ -7983,8 +8391,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-content-svelte',
 		category: 'Content · Components',
 		importPath: '@happyvertical/smrt-content/svelte',
-		summary:
-			'Displays a grid of article cards. Renders articles in a responsive grid layout with configurable columns.',
+		summary: 'Grid or list of article cards.',
 		summarySynthesized: false,
 		slot: {
 			id: 'article-list',
@@ -8053,9 +8460,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-content-svelte',
 		category: 'Content · Components',
 		importPath: '@happyvertical/smrt-content/svelte',
-		summary:
-			'Renders an AI chat interface alongside a specific piece of content, supporting multiple topics (threads).',
-		summarySynthesized: false,
+		summary: 'ContentAgentChat is part of the content · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -10288,8 +10694,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-content-svelte',
 		category: 'Content · Components',
 		importPath: '@happyvertical/smrt-content/svelte',
-		summary: "A content item's title as a headline-style text field.",
-		summarySynthesized: false,
+		summary: 'ContentTitleField is part of the content · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -10803,7 +11209,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-events-svelte',
 		category: 'Events · Components',
 		importPath: '@happyvertical/smrt-events/svelte',
-		summary: 'Displays details for a council meeting with links to agenda, minutes, video.',
+		summary: 'Full meeting details with documents and resources.',
 		summarySynthesized: false,
 		slot: {
 			id: 'meeting-view',
@@ -10812,6 +11218,12 @@ export const uiComponents: UiComponentReference[] = [
 			category: 'detail'
 		},
 		details: [
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Display override; defaults to the council time zone, then UTC.'
+			},
 			{
 				name: 'meeting',
 				code: 'Meeting',
@@ -10888,9 +11300,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-fields-svelte',
 		category: 'Fields · Components',
 		importPath: '@happyvertical/smrt-fields/svelte',
-		summary:
-			'Main-content tenant-admin destination for field defaults. The host supplies the SettingsCatalog shell and generated-client adapter, keeping this package independent of both smrt-svelte and smrt-web.',
-		summarySynthesized: false,
+		summary: 'FieldPolicyControlPanel is part of the fields · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -10972,8 +11383,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-fields-svelte',
 		category: 'Fields · Components',
 		importPath: '@happyvertical/smrt-fields/svelte',
-		summary: 'Accessible, transport-neutral editor for context-derived policy rows.',
-		summarySynthesized: false,
+		summary: 'FieldPolicyEditor is part of the fields · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -11188,8 +11599,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-fields-svelte',
 		category: 'Fields · Components',
 		importPath: '@happyvertical/smrt-fields/svelte',
-		summary: 'Accessible, host-transport-neutral review queue for pending suggestions.',
-		summarySynthesized: false,
+		summary: 'FieldPolicySuggestionQueue is part of the fields · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -11241,9 +11652,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-fields-svelte',
 		category: 'Fields · Components',
 		importPath: '@happyvertical/smrt-fields/svelte',
-		summary:
-			'A `?` affordance assembling the object description + per-field glossary from the manifest (org-overridden text where present).',
-		summarySynthesized: false,
+		summary: 'FormHelp is part of the fields · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -11317,9 +11727,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-fields-svelte',
 		category: 'Fields · Components',
 		importPath: '@happyvertical/smrt-fields/svelte',
-		summary:
-			'ObjectForm renders the safe intersection of a generated web definition and its resolved field policy. It remains transport-neutral: callers own the record and submission, while this component owns ordering, policy modes, built-in wire-type adapters, and accessible field layout.',
-		summarySynthesized: false,
+		summary: 'ObjectForm is part of the fields · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -11389,6 +11798,12 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'Readonly<Record<string, Snippet<[ObjectFormFieldSnippetProps]>>>',
 				status: false,
 				description: 'Per-field custom widget snippets, keyed by field name.'
+			},
+			{
+				name: 'groupLabels',
+				code: 'Readonly<Record<string, string>>',
+				status: false,
+				description: 'Optional display captions keyed by the original field group names.'
 			},
 			{
 				name: 'actions',
@@ -11784,6 +12199,12 @@ export const uiComponents: UiComponentReference[] = [
 		slot: null,
 		details: [
 			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Time zone for saved/loaded display timestamps; defaults to UTC.'
+			},
+			{
 				name: 'endpoint',
 				code: 'string',
 				status: false,
@@ -11831,7 +12252,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-jobs-svelte',
 		category: 'Jobs · Components',
 		importPath: '@happyvertical/smrt-jobs/svelte',
-		summary: 'Action buttons for job management.',
+		summary: 'Action buttons for job operations.',
 		summarySynthesized: false,
 		slot: {
 			id: 'job-actions',
@@ -12303,7 +12724,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-jobs-svelte',
 		category: 'Jobs · Components',
 		importPath: '@happyvertical/smrt-jobs/svelte',
-		summary: 'Display job status with appropriate styling.',
+		summary: 'Status indicator for job states.',
 		summarySynthesized: false,
 		slot: {
 			id: 'job-status-badge',
@@ -12382,10 +12803,22 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-messages-svelte',
 		category: 'Messages · Components',
 		importPath: '@happyvertical/smrt-messages/svelte',
-		summary: 'Individual account card with status and actions.',
-		summarySynthesized: false,
+		summary: 'AccountCard is part of the messages · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
+			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description: 'Explicit user format locale; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Explicit user time zone; never inferred from language.'
+			},
 			{
 				name: 'account',
 				code: 'AccountData',
@@ -12535,8 +12968,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-messages-svelte',
 		category: 'Messages · Components',
 		importPath: '@happyvertical/smrt-messages/svelte',
-		summary: 'File chip with icon, name, and size.',
-		summarySynthesized: false,
+		summary: 'AttachmentChip is part of the messages · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -12937,6 +13370,18 @@ export const uiComponents: UiComponentReference[] = [
 		slot: null,
 		details: [
 			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description: 'Explicit user format locale; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Explicit user time zone; never inferred from language.'
+			},
+			{
 				name: 'originalMessage',
 				code: 'MessageData',
 				status: true,
@@ -13015,6 +13460,18 @@ export const uiComponents: UiComponentReference[] = [
 			category: 'display'
 		},
 		details: [
+			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description: 'Explicit user format locale; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Explicit user time zone; never inferred from language.'
+			},
 			{
 				name: 'message',
 				code: 'MessageData',
@@ -13121,6 +13578,18 @@ export const uiComponents: UiComponentReference[] = [
 			category: 'display'
 		},
 		details: [
+			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description: 'Explicit user format locale; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Explicit user time zone; never inferred from language.'
+			},
 			{
 				name: 'message',
 				code: 'MessageData',
@@ -13535,8 +14004,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-messages-svelte',
 		category: 'Messages · Components',
 		importPath: '@happyvertical/smrt-messages/svelte',
-		summary: 'Icon + label badge for message types.',
-		summarySynthesized: false,
+		summary: 'MessageTypeBadge is part of the messages · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -13740,6 +14209,18 @@ export const uiComponents: UiComponentReference[] = [
 		},
 		details: [
 			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description: 'Explicit user format locale; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Explicit user time zone; never inferred from language.'
+			},
+			{
 				name: 'originalMessage',
 				code: 'MessageData',
 				status: true,
@@ -13838,6 +14319,18 @@ export const uiComponents: UiComponentReference[] = [
 		},
 		details: [
 			{
+				name: 'formatLocale',
+				code: 'string',
+				status: false,
+				description: 'Explicit user format locale; defaults to the active interface locale.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Explicit user time zone; never inferred from language.'
+			},
+			{
 				name: 'messages',
 				code: 'MessageData[]',
 				status: true,
@@ -13898,8 +14391,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-personas-svelte',
 		category: 'Personas · Components',
 		importPath: '@happyvertical/smrt-personas/svelte',
-		summary: 'The minimal human-in-the-loop surface for the persona learning loop.',
-		summarySynthesized: false,
+		summary: 'DirectiveReviewQueue is part of the personas · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -14436,8 +14929,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-projects-svelte',
 		category: 'Projects · Components',
 		importPath: '@happyvertical/smrt-projects/svelte',
-		summary:
-			'Status-based action buttons for approval workflow. Shows appropriate buttons based on current status.',
+		summary: 'Props for ApprovalActions component.',
 		summarySynthesized: false,
 		slot: {
 			id: 'approval-actions',
@@ -14723,6 +15215,12 @@ export const uiComponents: UiComponentReference[] = [
 		},
 		details: [
 			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Time zone used for display; defaults to UTC for stable SSR.'
+			},
+			{
 				name: 'events',
 				code: 'DeliveryEventView[]',
 				status: false,
@@ -14808,6 +15306,12 @@ export const uiComponents: UiComponentReference[] = [
 		},
 		details: [
 			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Time zone used for display; defaults to UTC for stable SSR.'
+			},
+			{
 				name: 'request',
 				code: 'DevelopmentRequestView',
 				status: true,
@@ -14892,6 +15396,12 @@ export const uiComponents: UiComponentReference[] = [
 			category: 'list'
 		},
 		details: [
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Time zone used for display; defaults to UTC for stable SSR.'
+			},
 			{
 				name: 'requesterId',
 				code: 'string',
@@ -15150,6 +15660,234 @@ export const uiComponents: UiComponentReference[] = [
 		source: 'packages/projects/src/svelte/ProjectInterview.svelte'
 	},
 	{
+		slug: 'project-question-card',
+		name: 'ProjectQuestionCard',
+		family: 'smrt-projects-svelte',
+		category: 'Projects · Components',
+		importPath: '@happyvertical/smrt-projects/svelte/questions',
+		summary: 'ProjectQuestionCard is part of the projects · components component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'question',
+				code: 'ProjectQuestionRecord',
+				status: true,
+				description: 'The record to show; a newer one replaces what the card holds.'
+			},
+			{
+				name: 'host',
+				code: 'ProjectQuestionsHost',
+				status: false,
+				description: 'Overrides the context set by `setProjectQuestionsHost`.'
+			},
+			{
+				name: 'headingLevel',
+				code: '2 | 3 | 4',
+				status: false,
+				description: 'Heading level of the prompt.'
+			},
+			{
+				name: 'onwriting',
+				code: '(active: boolean) => void',
+				status: false,
+				description: 'Called when a local write starts and settles.'
+			},
+			{
+				name: 'onchange',
+				code: '(question: ProjectQuestionRecord, operation: ProjectQuestionOperationName) => void',
+				status: false,
+				description: 'Called after a write, or after a reload that found a newer version.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [
+			{
+				name: 'onwriting',
+				code: '(active: boolean) => void',
+				status: false,
+				description: 'Called when a local write starts and settles.'
+			},
+			{
+				name: 'onchange',
+				code: '(question: ProjectQuestionRecord, operation: ProjectQuestionOperationName) => void',
+				status: false,
+				description: 'Called after a write, or after a reload that found a newer version.'
+			}
+		],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/projects/src/svelte/questions/ProjectQuestionCard.svelte'
+	},
+	{
+		slug: 'project-question-list',
+		name: 'ProjectQuestionList',
+		family: 'smrt-projects-svelte',
+		category: 'Projects · Components',
+		importPath: '@happyvertical/smrt-projects/svelte/questions',
+		summary: 'ProjectQuestionList is part of the projects · components component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'host',
+				code: 'ProjectQuestionsHost',
+				status: false,
+				description: 'Overrides the context set by `setProjectQuestionsHost`.'
+			},
+			{
+				name: 'target',
+				code: "ProjectQuestionListInput['target']",
+				status: false,
+				description: 'Narrow the list to one record.'
+			},
+			{
+				name: 'owner',
+				code: "ProjectQuestionListInput['owner']",
+				status: false,
+				description: 'Narrow the list to one owner.'
+			},
+			{
+				name: 'pageSize',
+				code: 'number',
+				status: false,
+				description: 'Items per page, at most 200.'
+			},
+			{
+				name: 'headingLevel',
+				code: '1 | 2 | 3',
+				status: false,
+				description: 'Heading level of the page title.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/projects/src/svelte/questions/ProjectQuestionList.svelte'
+	},
+	{
+		slug: 'project-question-media-preview',
+		name: 'ProjectQuestionMediaPreview',
+		family: 'smrt-projects-svelte',
+		category: 'Projects · Components',
+		importPath: '@happyvertical/smrt-projects/svelte/questions',
+		summary: 'ProjectQuestionMediaPreview is part of the projects · components component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'media',
+				code: 'ProjectQuestionMedia',
+				status: true,
+				description: 'The stored asset reference to preview.'
+			},
+			{
+				name: 'question',
+				code: 'ProjectQuestionRecord',
+				status: true,
+				description: 'The question it belongs to, passed to the resolver.'
+			},
+			{
+				name: 'host',
+				code: 'ProjectQuestionsHost',
+				status: false,
+				description: 'Overrides the context set by `setProjectQuestionsHost`.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/projects/src/svelte/questions/ProjectQuestionMediaPreview.svelte'
+	},
+	{
+		slug: 'project-question-review-modal',
+		name: 'ProjectQuestionReviewModal',
+		family: 'smrt-projects-svelte',
+		category: 'Projects · Components',
+		importPath: '@happyvertical/smrt-projects/svelte/questions',
+		summary: 'ProjectQuestionReviewModal is part of the projects · components component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'open',
+				code: 'boolean',
+				status: false,
+				description: 'Whether the review is showing (bindable).'
+			},
+			{
+				name: 'host',
+				code: 'ProjectQuestionsHost',
+				status: false,
+				description: 'Overrides the context set by `setProjectQuestionsHost`.'
+			},
+			{
+				name: 'query',
+				code: 'ProjectQuestionListInput',
+				status: false,
+				description: 'Which questions to review. Default: pending, up to 50.'
+			},
+			{
+				name: 'title',
+				code: 'string',
+				status: false,
+				description: 'Dialog title; default "Review questions".'
+			},
+			{
+				name: 'onclose',
+				code: '() => void',
+				status: false,
+				description: 'Called when the person closes the review.'
+			},
+			{
+				name: 'onchange',
+				code: '(question: ProjectQuestionRecord, operation: ProjectQuestionOperationName) => void',
+				status: false,
+				description: 'Called after any change, so the screen behind can refresh.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [
+			{
+				name: 'onclose',
+				code: '() => void',
+				status: false,
+				description: 'Called when the person closes the review.'
+			},
+			{
+				name: 'onchange',
+				code: '(question: ProjectQuestionRecord, operation: ProjectQuestionOperationName) => void',
+				status: false,
+				description: 'Called after any change, so the screen behind can refresh.'
+			}
+		],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/projects/src/svelte/questions/ProjectQuestionReviewModal.svelte'
+	},
+	{
 		slug: 'project-questions-and-decisions',
 		name: 'ProjectQuestionsAndDecisions',
 		family: 'smrt-projects-svelte',
@@ -15213,6 +15951,126 @@ export const uiComponents: UiComponentReference[] = [
 			href: '/docs/ui'
 		},
 		source: 'packages/projects/src/svelte/ProjectQuestionsAndDecisions.svelte'
+	},
+	{
+		slug: 'project-question-stepper',
+		name: 'ProjectQuestionStepper',
+		family: 'smrt-projects-svelte',
+		category: 'Projects · Components',
+		importPath: '@happyvertical/smrt-projects/svelte/questions',
+		summary: 'ProjectQuestionStepper is part of the projects · components component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'host',
+				code: 'ProjectQuestionsHost',
+				status: false,
+				description: 'Overrides the context set by `setProjectQuestionsHost`.'
+			},
+			{
+				name: 'query',
+				code: 'ProjectQuestionListInput',
+				status: false,
+				description: 'Which questions to step through. Default: open, up to 20.'
+			},
+			{
+				name: 'listHref',
+				code: 'string',
+				status: false,
+				description: 'Link to the full list (in-app path or https).'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/projects/src/svelte/questions/ProjectQuestionStepper.svelte'
+	},
+	{
+		slug: 'project-question-tools',
+		name: 'ProjectQuestionTools',
+		family: 'smrt-projects-svelte',
+		category: 'Projects · Components',
+		importPath: '@happyvertical/smrt-projects/svelte/questions',
+		summary: 'ProjectQuestionTools is part of the projects · components component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'host',
+				code: 'ProjectQuestionsHost',
+				status: false,
+				description: 'Overrides the context set by `setProjectQuestionsHost`.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/projects/src/svelte/questions/ProjectQuestionTools.svelte'
+	},
+	{
+		slug: 'project-waiting-list',
+		name: 'ProjectWaitingList',
+		family: 'smrt-projects-svelte',
+		category: 'Projects · Components',
+		importPath: '@happyvertical/smrt-projects/svelte/questions',
+		summary: 'ProjectWaitingList is part of the projects · components component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'host',
+				code: 'ProjectQuestionsHost',
+				status: false,
+				description: 'Overrides the context set by `setProjectQuestionsHost`.'
+			},
+			{
+				name: 'target',
+				code: "ProjectQuestionListInput['target']",
+				status: false,
+				description: 'Narrow the list to one record or owner.'
+			},
+			{
+				name: 'owner',
+				code: "ProjectQuestionListInput['owner']",
+				status: false,
+				description: 'Narrow the list to one owner.'
+			},
+			{
+				name: 'pageSize',
+				code: 'number',
+				status: false,
+				description: 'Items per page, at most 200.'
+			},
+			{
+				name: 'headingLevel',
+				code: '1 | 2 | 3',
+				status: false,
+				description: 'Heading level of the list title.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/projects/src/svelte/questions/ProjectWaitingList.svelte'
 	},
 	{
 		slug: 'reject-dialog',
@@ -15348,6 +16206,246 @@ export const uiComponents: UiComponentReference[] = [
 		source: 'packages/projects/src/svelte/ServiceEvidenceList.svelte'
 	},
 	{
+		slug: 'work-item-claim-button',
+		name: 'WorkItemClaimButton',
+		family: 'smrt-projects-svelte',
+		category: 'Projects · Components',
+		importPath: '@happyvertical/smrt-projects/svelte/work-items',
+		summary: 'WorkItemClaimButton is part of the projects · components component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'client',
+				code: "Pick<WorkItemSurfaceClient, 'claim'>",
+				status: true,
+				description: 'The mounted client that sends the claim through the host session.'
+			},
+			{
+				name: 'workItemId',
+				code: 'string',
+				status: true,
+				description: 'The canonical ID of the work item this button claims.'
+			},
+			{
+				name: 'expectedVersion',
+				code: 'number',
+				status: true,
+				description: 'The displayed work item version used to reject a stale claim.'
+			},
+			{
+				name: 'onclaimed',
+				code: '(workItemId: string) => void',
+				status: false,
+				description: 'Runs with the work item ID after the claim succeeds.'
+			},
+			{
+				name: 'labels',
+				code: '{ claim: string; claiming: string; claimed: string; denied: string; }',
+				status: false,
+				description: 'Localized copy for the button states and claim denial.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [
+			{
+				name: 'onclaimed',
+				code: '(workItemId: string) => void',
+				status: false,
+				description: 'Runs with the work item ID after the claim succeeds.'
+			}
+		],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/projects/src/svelte/work-items/WorkItemClaimButton.svelte'
+	},
+	{
+		slug: 'work-item-lane-control',
+		name: 'WorkItemLaneControl',
+		family: 'smrt-projects-svelte',
+		category: 'Projects · Components',
+		importPath: '@happyvertical/smrt-projects/svelte/work-items',
+		summary: 'WorkItemLaneControl is part of the projects · components component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'client',
+				code: "Pick<WorkItemSurfaceClient, 'lanes' | 'move'>",
+				status: true,
+				description: 'The mounted client that reads the allowed lanes and sends the move.'
+			},
+			{
+				name: 'workItemId',
+				code: 'string',
+				status: true,
+				description: 'The canonical ID of the work item to move.'
+			},
+			{
+				name: 'expectedVersion',
+				code: 'number',
+				status: false,
+				description: 'The displayed item version. Defaults to the version the lanes read returns.'
+			},
+			{
+				name: 'fence',
+				code: '{ generation: number; version: number; } | null',
+				status: false,
+				description: "The caller's live claim, which moving a claimed item must present."
+			},
+			{
+				name: 'emphasize',
+				code: 'boolean',
+				status: false,
+				description:
+					'Offer one large button for the best next lane. False lists every lane equally.'
+			},
+			{
+				name: 'onmoved',
+				code: '(laneId: string, version: number) => void',
+				status: false,
+				description:
+					"Runs with the destination lane ID and the item's new version after the move succeeds."
+			},
+			{
+				name: 'labels',
+				code: '{ moveTo: string; moving: string; others: string; another: string; denied: string; }',
+				status: false,
+				description: 'Localized copy. `{lane}` in `moveTo` is replaced with the lane name.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [
+			{
+				name: 'onmoved',
+				code: '(laneId: string, version: number) => void',
+				status: false,
+				description:
+					"Runs with the destination lane ID and the item's new version after the move succeeds."
+			}
+		],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/projects/src/svelte/work-items/WorkItemLaneControl.svelte'
+	},
+	{
+		slug: 'work-item-queue',
+		name: 'WorkItemQueue',
+		family: 'smrt-projects-svelte',
+		category: 'Projects · Components',
+		importPath: '@happyvertical/smrt-projects/svelte/work-items',
+		summary: 'WorkItemQueue is part of the projects · components component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'client',
+				code: "Pick<WorkItemSurfaceClient, 'list' | 'claim'>",
+				status: true,
+				description: 'The mounted client that loads eligible work and submits claims.'
+			},
+			{
+				name: 'projectId',
+				code: 'string',
+				status: false,
+				description: 'Restricts the queue to a single project when supplied.'
+			},
+			{
+				name: 'revision',
+				code: 'number',
+				status: false,
+				description: 'Change to reload after a successful action on another surface.'
+			},
+			{
+				name: 'onchange',
+				code: '(workItemId: string) => void',
+				status: false,
+				description: 'Runs with the work item ID after a successful queue claim.'
+			},
+			{
+				name: 'labels',
+				code: '{ loading: string; empty: string; unavailable: string; claimed: string; button: { claim: string; claiming: string; claimed: string; denied: string; }; }',
+				status: false,
+				description: 'Localized copy for queue status and its claim buttons.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [
+			{
+				name: 'onchange',
+				code: '(workItemId: string) => void',
+				status: false,
+				description: 'Runs with the work item ID after a successful queue claim.'
+			}
+		],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/projects/src/svelte/work-items/WorkItemQueue.svelte'
+	},
+	{
+		slug: 'work-item-tools',
+		name: 'WorkItemTools',
+		family: 'smrt-projects-svelte',
+		category: 'Projects · Components',
+		importPath: '@happyvertical/smrt-projects/svelte/work-items',
+		summary: 'WorkItemTools is part of the projects · components component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'client',
+				code: 'WorkItemSurfaceClient',
+				status: true,
+				description: 'The mounted client the page tools use under the current session.'
+			},
+			{
+				name: 'confirmWrite',
+				code: 'ConfirmWorkItemToolWrite',
+				status: false,
+				description:
+					'Present a person with the operation and input and return true only on approval.'
+			},
+			{
+				name: 'onchange',
+				code: '() => void',
+				status: false,
+				description: 'Runs after a tool completes a successful write so the host can refresh.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [
+			{
+				name: 'onchange',
+				code: '() => void',
+				status: false,
+				description: 'Runs after a tool completes a successful write so the host can refresh.'
+			}
+		],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/projects/src/svelte/work-items/WorkItemTools.svelte'
+	},
+	{
 		slug: 'materialized-report-table',
 		name: 'MaterializedReportTable',
 		family: 'smrt-reports-svelte',
@@ -15428,6 +16526,13 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'RuntimeReportProposal',
 				status: true,
 				description: ''
+			},
+			{
+				name: 'displayDescription',
+				code: 'string',
+				status: false,
+				description:
+					'Explicit view-only description; never changes the confirmed spec/hash. Undefined preserves editorial source text.'
 			},
 			{
 				name: 'confirm',
@@ -16061,7 +17166,8 @@ export const uiComponents: UiComponentReference[] = [
 				name: 'locale',
 				code: 'string',
 				status: false,
-				description: 'BCP 47 locale for dates, numbers and relative times; default `en`.'
+				description:
+					'BCP 47 locale for dates, numbers and relative times; default the active interface locale.'
 			},
 			{
 				name: 'currency',
@@ -16144,7 +17250,8 @@ export const uiComponents: UiComponentReference[] = [
 				name: 'locale',
 				code: 'string',
 				status: false,
-				description: 'BCP 47 locale for dates, numbers and relative times; default `en`.'
+				description:
+					'BCP 47 locale for dates, numbers and relative times; default the active interface locale.'
 			},
 			{
 				name: 'currency',
@@ -16177,9 +17284,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-reports-svelte',
 		category: 'Reports · Components',
 		importPath: '@happyvertical/smrt-reports/svelte',
-		summary:
-			"The `saved-reports` overview widget: the Reports section page's default (`sectionDefault`), the team's saved reports as cards with their headline figures, \"New report\" (asks the page's assistant) and a hint. It reads through the shared browser client of the app's runtime-report routes; a host with its own transport (the planner's sample data) passes `client`.",
-		summarySynthesized: false,
+		summary: 'SavedReportsWidget is part of the reports · components component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -16200,7 +17306,8 @@ export const uiComponents: UiComponentReference[] = [
 				name: 'locale',
 				code: 'string',
 				status: false,
-				description: 'BCP 47 locale for dates, numbers and relative times; default `en`.'
+				description:
+					'BCP 47 locale for dates, numbers and relative times; default the active interface locale.'
 			},
 			{
 				name: 'client',
@@ -16262,6 +17369,12 @@ export const uiComponents: UiComponentReference[] = [
 		summarySynthesized: true,
 		slot: null,
 		details: [
+			{
+				name: 'i18n',
+				code: 'I18nSnapshot',
+				status: false,
+				description: 'Request-scoped locale and resolved messages; forwarded to Provider unchanged.'
+			},
 			{
 				name: 'title',
 				code: 'string',
@@ -16390,7 +17503,7 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'boolean',
 				status: false,
 				description:
-					'Whether the docked panel is open on tablet and desktop (bindable; the host persists it). On phones the open state is internal: the panel starts closed and closes when the location changes.'
+					'Whether the docked panel is open on tablet and desktop (bindable; the host persists it). On phones the open state is internal: the panel starts closed and closes when the location changes. Use the component’s `openPanel()` method to open it at the current viewport.'
 			},
 			{
 				name: 'panelLabel',
@@ -16488,6 +17601,26 @@ export const uiComponents: UiComponentReference[] = [
 				description: "Light, dark or system color scheme; the user's persisted choice wins."
 			},
 			{
+				name: 'palette',
+				code: 'PaletteId',
+				status: false,
+				description:
+					"The app's default colour palette (`blue`, `violet`, `teal`, `green`, `orange`, `rose` or a registered custom id), passed to the ThemeProvider. It applies until the user picks one; the user's persisted pick wins."
+			},
+			{
+				name: 'initialAppearance',
+				code: 'ThemeAppearance',
+				status: false,
+				description: 'Host-saved appearance for the initial render.'
+			},
+			{
+				name: 'loadThemeFontStylesheet',
+				code: '(name: string) => Promise<unknown> | undefined',
+				status: false,
+				description:
+					"Optional host asset loader for the resolved preset's additional font stylesheet."
+			},
+			{
 				name: 'borderRadius',
 				code: "ThemeConfig['borderRadius']",
 				status: false,
@@ -16544,7 +17677,7 @@ export const uiComponents: UiComponentReference[] = [
 			},
 			{
 				name: 'layoutEditing',
-				code: 'boolean | { slot?: ShellSlot; floating?: boolean; }',
+				code: "boolean | { slot?: ShellSlot; floating?: boolean; trigger?: 'button' | 'none'; }",
 				status: false,
 				description:
 					'Opt in to editing the layout in place. Adds the built-in shell item `item:layout-edit` (a pencil toggle, default slot `header.end`, or `{ slot }`); while on, slots render as labelled drop zones, items and navigation get grips, section headings get overlay icons and a floating toolbar, and hidden regions render as strips with a show control. Hosts and assistants drive it with `useShellLayout()` (`editing`, `setEditing`). Off (the default) leaves existing apps unchanged. `{ floating: true }` instead renders the toggle as a fixed round button in the top-right corner of the shell: not a placeable item (no slot, no grip), so hidden regions never displace it. The header and right sidebar reserve room for it so it covers none of their controls.'
@@ -16562,6 +17695,13 @@ export const uiComponents: UiComponentReference[] = [
 				status: false,
 				description:
 					"`'items'` (default) lists every section's entries in the left sidebar. `'sections'` lists only the sections, one icon link each, to the section's own page (`ShellNavGroup.href`, else `sectionHref`, else its first entry); render the entries there with `ShellSectionMenu`. In edit mode the sidebar edits sections (grip, rename, hide, icon); entries are edited on the section page."
+			},
+			{
+				name: 'navPresentation',
+				code: 'ShellSidebarPresentation',
+				status: false,
+				description:
+					"Default sidebar visual presentation (`'contextual-tree'` section tree vs `'palette'` Photoshop-style tool grid + stacked context layers). Users can override this in layout preferences (`ShellLayout.navPresentation`). Default `'contextual-tree'`."
 			},
 			{
 				name: 'sectionHref',
@@ -16587,6 +17727,20 @@ export const uiComponents: UiComponentReference[] = [
 				code: "AdminShellProps['sidebarFooterDivider']",
 				status: false,
 				description: 'Hairline above the sidebar footer (default true); see `AdminShell`.'
+			},
+			{
+				name: 'header',
+				code: 'boolean',
+				status: false,
+				description:
+					'Show the top header band (`true` by default). When `false`, tablet and desktop skip the top bar so sidebars and main start flush at `y = 0`; phone keeps the compact drawer opener bar when `phoneTabBar` is off.'
+			},
+			{
+				name: 'brand',
+				code: 'boolean',
+				status: false,
+				description:
+					'Show the product name (the `item:brand` entry; default `true`). A host whose window title already carries the name turns it off.'
 			},
 			{
 				name: 'hotkeys',
@@ -16629,7 +17783,7 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'boolean',
 				status: false,
 				description:
-					'Whether the docked panel is open on tablet and desktop (bindable; the host persists it). On phones the open state is internal: the panel starts closed and closes when the location changes.'
+					'Whether the docked panel is open on tablet and desktop (bindable; the host persists it). On phones the open state is internal: the panel starts closed and closes when the location changes. Use the component’s `openPanel()` method to open it at the current viewport.'
 			}
 		],
 		items: [
@@ -16755,6 +17909,119 @@ export const uiComponents: UiComponentReference[] = [
 		source: 'packages/smrt-svelte/src/components/app/RuntimeDiagnosticsWebMcp.svelte'
 	},
 	{
+		slug: 'section-bar',
+		name: 'SectionBar',
+		family: 'smrt-svelte-app',
+		category: 'Svelte · App',
+		importPath: '@happyvertical/smrt-svelte/app',
+		summary:
+			'First-child sticky section bar for `#smrt-admin-shell-main` pages: optional context breadcrumbs or custom prefix, optional status pill, longest-prefix / `exact` accessible navigation tabs (`aria-current="page"`), and trailing actions.',
+		summarySynthesized: false,
+		slot: null,
+		details: [
+			{
+				name: 'breadcrumbs',
+				code: 'SectionBarBreadcrumb[]',
+				status: false,
+				description:
+					'Compact ancestor trail shown at the inline start (e.g. `Projects / jobgeni.us`).'
+			},
+			{
+				name: 'prefix',
+				code: 'Snippet',
+				status: false,
+				description: 'Custom inline-start prefix snippet (overrides `breadcrumbs` when supplied).'
+			},
+			{
+				name: 'status',
+				code: 'SectionBarStatus',
+				status: false,
+				description: 'Optional status pill rendered beside the breadcrumbs or prefix.'
+			},
+			{
+				name: 'tabs',
+				code: 'SectionBarItem[]',
+				status: false,
+				description: 'Horizontal navigation tabs matched against `currentHref`.'
+			},
+			{
+				name: 'currentHref',
+				code: 'string',
+				status: false,
+				description: 'Current path used to highlight the active tab (`aria-current="page"`).'
+			},
+			{
+				name: 'ariaLabel',
+				code: 'string',
+				status: false,
+				description: 'Accessible name for the tabs `<nav>` landmark.'
+			},
+			{
+				name: 'iconComponent',
+				code: 'Component<{ name: string; size?: number; }>',
+				status: false,
+				description: 'Optional renderer for non-built-in tab icon names.'
+			},
+			{
+				name: 'actions',
+				code: 'Snippet',
+				status: false,
+				description: 'Inline-end actions (e.g. primary CTA or review button).'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [''],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-svelte/src/components/app/SectionBar.svelte'
+	},
+	{
+		slug: 'section-page',
+		name: 'SectionPage',
+		family: 'smrt-svelte-app',
+		category: 'Svelte · App',
+		importPath: '@happyvertical/smrt-svelte/app',
+		summary:
+			'Standard padded content container paired with SectionBar: provides uniform vertical rhythm, horizontal breathing room, and optional max-width constraints for pages inside `#smrt-admin-shell-main`.',
+		summarySynthesized: false,
+		slot: null,
+		details: [
+			{
+				name: 'maxWidth',
+				code: 'SectionPageMaxWidth',
+				status: false,
+				description: "Optional width constraint (`'full'` by default)."
+			},
+			{
+				name: 'padding',
+				code: "'default' | 'none'",
+				status: false,
+				description: "Padding preset (`'default'` adds `1.25rem 1.5rem`; `'none'` omits padding)."
+			},
+			{
+				name: 'children',
+				code: 'Snippet',
+				status: true,
+				description: ''
+			}
+		],
+		sources: ["Omit<HTMLAttributes<HTMLDivElement>, 'children'>"],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-svelte/src/components/app/SectionPage.svelte'
+	},
+	{
 		slug: 'shell-settings-page',
 		name: 'ShellSettingsPage',
 		family: 'smrt-svelte-app',
@@ -16809,6 +18076,13 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'Snippet',
 				status: false,
 				description: 'Host section content, rendered instead of the built-in panel.'
+			},
+			{
+				name: 'panels',
+				code: 'Snippet',
+				status: false,
+				description:
+					'Further panels (for example `CookbookSettingsPanels`) drawn after the built-in ones in the same column, in the one-page mode only.'
 			}
 		],
 		sources: [],
@@ -16829,6 +18103,36 @@ export const uiComponents: UiComponentReference[] = [
 			href: '/docs/ui'
 		},
 		source: 'packages/smrt-svelte/src/components/app/ShellSettingsPage.svelte'
+	},
+	{
+		slug: 'assistant-conversation-tools',
+		name: 'AssistantConversationTools',
+		family: 'smrt-svelte-assistant-tools',
+		category: 'Svelte · Assistant Tools',
+		importPath: '@happyvertical/smrt-svelte/assistant-tools',
+		summary: 'AssistantConversationTools is part of the svelte · assistant tools component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'transport',
+				code: 'AssistantTransport',
+				status: true,
+				description: 'The transport the dock uses, normally `createAssistantHttpTransport`.'
+			}
+		],
+		sources: [
+			"Pick<RecipeSettingsHost<AssistantConversationOperationName>, 'agentTools' | 'confirmToolWrite' | 'onchange'>"
+		],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-svelte/src/components/assistant-tools/AssistantConversationTools.svelte'
 	},
 	{
 		slug: 'audit-list',
@@ -17148,9 +18452,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-svelte-browser-ai',
 		category: 'Svelte · Browser Ai',
 		importPath: '@happyvertical/smrt-svelte/browser-ai/svelte',
-		summary:
-			'Shows a full-screen overlay while AI models are being downloaded/initialized. Wraps the generic LoadingOverlay with AI-specific state management.',
-		summarySynthesized: false,
+		summary: 'AILoadingOverlay is part of the svelte · browser ai component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -17300,9 +18603,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-svelte-browser-ai',
 		category: 'Svelte · Browser Ai',
 		importPath: '@happyvertical/smrt-svelte/browser-ai/svelte',
-		summary:
-			"Model status control. Presents ONE inference backend's model lifecycle to a user: whether it is loaded, a way to load or release it, and live download progress. Driven entirely by the backend's own `status`/`progress`/`subscribe` surface, so it works anywhere — a shell dock, a settings panel, or a workbench that has no `<Provider>` ancestor.",
-		summarySynthesized: false,
+		summary: 'ModelStatusControl is part of the svelte · browser ai component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -17518,9 +18820,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-svelte-command-palette',
 		category: 'Svelte · Command Palette',
 		importPath: '@happyvertical/smrt-svelte/command-palette',
-		summary:
-			'The palette itself: a modal with a search box and a grouped result list, driven by a CommandPaletteController.',
-		summarySynthesized: false,
+		summary: 'CommandPaletteDialog is part of the svelte · command palette component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -17753,13 +19054,38 @@ export const uiComponents: UiComponentReference[] = [
 				name: 'apiKeyHref',
 				code: 'string',
 				status: true,
-				description: "Host's existing inference settings/key form, shared with advanced settings."
+				description: "Host's existing inference settings/key form, linked from the API key screen."
+			},
+			{
+				name: 'apiKeyForm',
+				code: '() => unknown',
+				status: false,
+				description:
+					"The host's existing API key form (a snippet), shown on the API key screen. Without it that screen links to `apiKeyHref`. The type leaves out Svelte's private marker, which differs between linked checkouts' Svelte versions."
+			},
+			{
+				name: 'onUseApiKey',
+				code: '() => void',
+				status: false,
+				description: "Called by the API key screen's button instead of following `apiKeyHref`."
+			},
+			{
+				name: 'additionalProvidersLabel',
+				code: 'string',
+				status: false,
+				description: 'Ignored: other tools have their own screen.'
 			},
 			{
 				name: 'variant',
 				code: "'onboarding' | 'settings'",
 				status: false,
-				description: 'Onboarding and settings share exactly the same engine policy.'
+				description: '`settings` adds the ChatGPT model preference and the link to all AI settings.'
+			},
+			{
+				name: 'screen',
+				code: 'ConnectAiScreen',
+				status: false,
+				description: 'The open screen. Bind it to follow or drive it; see `connectAiNavigation`.'
 			},
 			{
 				name: 'initialState',
@@ -17783,18 +19109,31 @@ export const uiComponents: UiComponentReference[] = [
 				name: 'presentation',
 				code: "'compact'",
 				status: false,
-				description: 'Compact saved-product wording/grouping; defaults stay unchanged.'
+				description: "Leave out this component's own title: the host already shows one."
 			},
 			{
 				name: 'headingId',
 				code: 'string',
 				status: false,
 				description: 'Parent step heading. Reuses its name instead of rendering a second heading.'
+			},
+			{
+				name: 'headingLevel',
+				code: '1 | 2 | 3 | 4',
+				status: false,
+				description:
+					"Level of the first heading this component renders: its title, or the open screen's heading when the host shows the title. Everything inside nests below it. Defaults to 2; pass the host's heading level plus one."
 			}
 		],
 		sources: [],
 		sections: [],
 		items: [
+			{
+				name: 'onUseApiKey',
+				code: '() => void',
+				status: false,
+				description: "Called by the API key screen's button instead of following `apiKeyHref`."
+			},
 			{
 				name: 'onchange',
 				code: '(state: ConnectAiState, ready: boolean) => void',
@@ -17835,7 +19174,7 @@ export const uiComponents: UiComponentReference[] = [
 			},
 			{
 				name: 'assistant',
-				code: "{ component: Component<{ transport: AssistantTransport; registry: DataSurfaceRegistry; contextMode?: 'data-surfaces' | 'server'; visible?: boolean; messageFormat?: 'text' | 'markdown'; toolPresentation?: 'generic'; introduction?: { lists: string[]; actions: string[]; configured: boolean; }; }>; transport: AssistantTransport; registry: DataSurfaceRegistry; label?: string; /** Host-owned person-facing tool copy; raw provider history stays private. */ toolPresentation?: 'generic'; introduction?: { lists: string[]; actions: string[]; configured: boolean; }; }",
+				code: "{ component: Component<{ transport: AssistantTransport; registry: DataSurfaceRegistry; contextMode?: 'data-surfaces' | 'server'; visible?: boolean; currentHref?: string; messageFormat?: 'text' | 'markdown'; toolPresentation?: 'generic'; introduction?: { lists: string[]; actions: string[]; configured: boolean; unavailable?: 'built-in'; textOnly?: boolean; }; dictation?: DictationSourceProvider | null; transcribe?: DictationTranscribe | null; dictationSetup?: DictationSetup | null; speakReplies?: boolean; }>; transport: AssistantTransport; registry: DataSurfaceRegistry; label?: string; /** Host-owned person-facing tool copy; raw provider history stays private. */ toolPresentation?: 'generic'; introduction?: { lists: string[]; actions: string[]; configured: boolean; unavailable?: 'built-in'; textOnly?: boolean; }; /** * Speech source for the dock's microphone. The host supplies one only when * recognition is on-device; `null`/absent leaves the composer without a * microphone. Audio never has a cloud fallback here. */ dictation?: DictationSourceProvider | null; /** * Writes a recording down where the page has no recogniser of its own. The * same rule: only on this computer. */ transcribe?: DictationTranscribe | null; /** This computer could take dictation once its speech files are downloaded. */ dictationSetup?: DictationSetup | null; /** * Offer to read replies aloud, only with a voice installed on this * computer. The person turns it on; it is off until then. */ speakReplies?: boolean; }",
 				status: false,
 				description: 'Shared host composition supplies the dock, transport and surface registry.'
 			},
@@ -17865,6 +19204,13 @@ export const uiComponents: UiComponentReference[] = [
 					"Data loaders for the `metric`, `records` and `chart` widgets. With `metric` and `records`, section pages also show a record count and the latest records of the section's lead model. `shortcuts` composes with the registry's own entries (see {@link CookbookShortcutsLoader})."
 			},
 			{
+				name: 'badges',
+				code: 'CookbookBadgeSource',
+				status: false,
+				description:
+					'Counts for the badges recipes declare on their entries. Keep the object stable across renders; without it no badge is drawn.'
+			},
+			{
 				name: 'widgetContext',
 				code: '() => Record<string, unknown>',
 				status: false,
@@ -17884,8 +19230,15 @@ export const uiComponents: UiComponentReference[] = [
 				description: 'Called with the cookbook after a layout or overview edit.'
 			},
 			{
+				name: 'shellComponent',
+				code: '(internals: never, props: ComponentProps<typeof AppShell>) => object',
+				status: false,
+				description:
+					'Let the application own shell markup while retaining recipe page context and preferences.'
+			},
+			{
 				name: 'children',
-				code: "import('svelte').Snippet",
+				code: 'Snippet',
 				status: true,
 				description: ''
 			}
@@ -17910,6 +19263,46 @@ export const uiComponents: UiComponentReference[] = [
 			href: '/docs/ui'
 		},
 		source: 'packages/smrt-svelte/src/components/cookbook/CookbookApp.svelte'
+	},
+	{
+		slug: 'cookbook-route-page',
+		name: 'CookbookRoutePage',
+		family: 'smrt-svelte-cookbook',
+		category: 'Svelte · Cookbook',
+		importPath: '@happyvertical/smrt-svelte/cookbook',
+		summary: 'CookbookRoutePage is part of the svelte · cookbook component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'entryId',
+				code: 'string',
+				status: true,
+				description: 'Layout item id, `item:<package>:<Model>[:<key>]`.'
+			},
+			{
+				name: 'props',
+				code: 'Record<string, unknown>',
+				status: false,
+				description: 'Props for the surface component.'
+			},
+			{
+				name: 'fallback',
+				code: 'Snippet',
+				status: false,
+				description: 'Drawn when the entry declares no route surface, or it cannot load.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-svelte/src/components/cookbook/CookbookRoutePage.svelte'
 	},
 	{
 		slug: 'cookbook-section-overview',
@@ -18058,6 +19451,35 @@ export const uiComponents: UiComponentReference[] = [
 			href: '/docs/ui'
 		},
 		source: 'packages/smrt-svelte/src/components/cookbook/CookbookSectionPage.svelte'
+	},
+	{
+		slug: 'cookbook-settings-panels',
+		name: 'CookbookSettingsPanels',
+		family: 'smrt-svelte-cookbook',
+		category: 'Svelte · Cookbook',
+		importPath: '@happyvertical/smrt-svelte/cookbook',
+		summary: 'CookbookSettingsPanels is part of the svelte · cookbook component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'panelProps',
+				code: '(panel: CookbookSettingsPanel) => Record<string, unknown> | null | undefined',
+				status: false,
+				description:
+					'Props for one panel. Return `null` to leave it out, which a host must do for a panel whose data it cannot supply. Default: no props.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-svelte/src/components/cookbook/CookbookSettingsPanels.svelte'
 	},
 	{
 		slug: 'address-input',
@@ -18421,8 +19843,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-svelte-forms',
 		category: 'Svelte · Forms and controls',
 		importPath: '@happyvertical/smrt-svelte/forms',
-		summary: 'Drag-and-drop file upload component.',
-		summarySynthesized: false,
+		summary: 'FileUpload is part of the svelte · forms and controls component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -19163,8 +20585,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-svelte-forms',
 		category: 'Svelte · Forms and controls',
 		importPath: '@happyvertical/smrt-svelte/forms',
-		summary: 'A search input with built-in functionality.',
-		summarySynthesized: false,
+		summary: 'SearchInput is part of the svelte · forms and controls component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -19839,6 +21261,53 @@ export const uiComponents: UiComponentReference[] = [
 		source: 'packages/smrt-svelte/src/components/notifications/NotificationBell.svelte'
 	},
 	{
+		slug: 'appearance-picker',
+		name: 'AppearancePicker',
+		family: 'smrt-svelte-onboarding',
+		category: 'Svelte · Onboarding',
+		importPath: '@happyvertical/smrt-svelte/onboarding',
+		summary: 'AppearancePicker is part of the svelte · onboarding component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'labels',
+				code: 'AppearancePickerLabels',
+				status: true,
+				description: 'The localized labels for every control in the picker.'
+			},
+			{
+				name: 'onpick',
+				code: '() => void',
+				status: false,
+				description: 'Called when the owner changes their appearance.'
+			},
+			{
+				name: 'accent',
+				code: 'AccentSwatch | null',
+				status: false,
+				description: "The product's accent, when set. It supplies the Default swatch colour."
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [
+			{
+				name: 'onpick',
+				code: '() => void',
+				status: false,
+				description: 'Called when the owner changes their appearance.'
+			}
+		],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-svelte/src/components/onboarding/AppearancePicker.svelte'
+	},
+	{
 		slug: 'first-run-onboarding',
 		name: 'FirstRunOnboarding',
 		family: 'smrt-svelte-onboarding',
@@ -19957,6 +21426,12 @@ export const uiComponents: UiComponentReference[] = [
 					'Whether the dock is currently visible; its polling pauses while false. Default true.'
 			},
 			{
+				name: 'currentHref',
+				code: 'string',
+				status: false,
+				description: 'The page shown beside the assistant. Dictation stops when it changes.'
+			},
+			{
 				name: 'contextMode',
 				code: "'server' | 'data-surfaces'",
 				status: false,
@@ -19976,10 +21451,37 @@ export const uiComponents: UiComponentReference[] = [
 			},
 			{
 				name: 'introduction',
-				code: '{ lists: string[]; actions: string[]; configured: boolean; }',
+				code: "{ lists: string[]; actions: string[]; configured: boolean; unavailable?: 'built-in'; textOnly?: boolean; }",
 				status: false,
 				description:
-					'What the assistant can do here, shown until the first message: the lists it can see (the first three are named), the actions it may take (`read`, `create`, `update`, `customize`) and whether an AI engine is configured; `configured: false` shows a connect-AI notice in place of the dock. Omit for no introduction.'
+					"What the assistant can do here, shown until the first message: the lists it can see (the first three are named), the actions it may take (`read`, `create`, `update`, `customize`) and whether an AI engine is configured; `configured: false` shows a connect-AI notice in place of the dock, or, with `unavailable: 'built-in'`, that the Mac's own AI the owner chose cannot answer now. `textOnly` is an AI without the app's tools: a line under the composer says so, with a way to choose another. Omit for no introduction."
+			},
+			{
+				name: 'dictation',
+				code: 'DictationSourceProvider | null',
+				status: false,
+				description:
+					"On-device speech source for the composer's microphone; none shows no microphone."
+			},
+			{
+				name: 'transcribe',
+				code: 'DictationTranscribe | null',
+				status: false,
+				description: 'Writes a recording down on this computer; shows the microphone on its own.'
+			},
+			{
+				name: 'dictationSetup',
+				code: 'DictationSetup | null',
+				status: false,
+				description:
+					"The computer's speech files are missing: one line under the composer says so, and nothing is downloaded until the person presses its button."
+			},
+			{
+				name: 'speakReplies',
+				code: 'boolean',
+				status: false,
+				description:
+					'Offer "Speak replies": off until the person turns it on, remembered on this device. It appears once this computer reports its own voice for the page\'s language; a network voice is never used.'
 			}
 		],
 		sources: [],
@@ -19992,6 +21494,92 @@ export const uiComponents: UiComponentReference[] = [
 			href: '/docs/ui'
 		},
 		source: 'packages/smrt-svelte/src/components/onboarding/OnboardingAssistant.svelte'
+	},
+	{
+		slug: 'activity-widget',
+		name: 'ActivityWidget',
+		family: 'smrt-svelte-overview',
+		category: 'Svelte · Overview',
+		importPath: '@happyvertical/smrt-svelte/overview',
+		summary:
+			'Activity overview widget: renders authorized workspace activity rows via `ActivityList`, including optional enriched metadata, source filters, and interactive dismissal callbacks. Treats `data` as untrusted shape.',
+		summarySynthesized: false,
+		slot: null,
+		details: [
+			{
+				name: 'id',
+				code: 'string',
+				status: true,
+				description: ''
+			},
+			{
+				name: 'options',
+				code: 'OverviewOptions',
+				status: true,
+				description: ''
+			},
+			{
+				name: 'data',
+				code: 'Data | undefined',
+				status: true,
+				description: ''
+			},
+			{
+				name: 'span',
+				code: 'number',
+				status: true,
+				description: ''
+			},
+			{
+				name: 'title',
+				code: 'string',
+				status: true,
+				description: 'Heading shown by the frame (the `title` option, else the type title).'
+			},
+			{
+				name: 'locale',
+				code: 'string',
+				status: true,
+				description: 'BCP-47 locale for number formatting.'
+			},
+			{
+				name: 'now',
+				code: 'number',
+				status: false,
+				description:
+					'Shared reference epoch (ms) from `LoadedOverview.loadedAt` for deterministic SSR/hydration relative timestamps.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description:
+					"IANA time zone carried from `LoadedOverview.timeZone` (defaults to `'UTC'` in timestamp formatters)."
+			},
+			{
+				name: 'iconComponent',
+				code: 'Component<{ name: string; size?: number; }>',
+				status: false,
+				description: "The host's renderer for icon names that are not built in."
+			},
+			{
+				name: 'presentation',
+				code: "'card' | 'plain'",
+				status: false,
+				description:
+					"How the grid frames tiles right now (`card` when editing, whatever the grid's `presentation` is otherwise). Widgets that draw their own frame drop it under `plain`."
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-svelte/src/components/overview/widgets/ActivityWidget.svelte'
 	},
 	{
 		slug: 'chart-widget',
@@ -20038,6 +21626,20 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'string',
 				status: true,
 				description: 'BCP-47 locale for number formatting.'
+			},
+			{
+				name: 'now',
+				code: 'number',
+				status: false,
+				description:
+					'Shared reference epoch (ms) from `LoadedOverview.loadedAt` for deterministic SSR/hydration relative timestamps.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description:
+					"IANA time zone carried from `LoadedOverview.timeZone` (defaults to `'UTC'` in timestamp formatters)."
 			},
 			{
 				name: 'iconComponent',
@@ -20112,6 +21714,20 @@ export const uiComponents: UiComponentReference[] = [
 				description: 'BCP-47 locale for number formatting.'
 			},
 			{
+				name: 'now',
+				code: 'number',
+				status: false,
+				description:
+					'Shared reference epoch (ms) from `LoadedOverview.loadedAt` for deterministic SSR/hydration relative timestamps.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description:
+					"IANA time zone carried from `LoadedOverview.timeZone` (defaults to `'UTC'` in timestamp formatters)."
+			},
+			{
 				name: 'iconComponent',
 				code: 'Component<{ name: string; size?: number; }>',
 				status: false,
@@ -20184,6 +21800,20 @@ export const uiComponents: UiComponentReference[] = [
 				description: 'BCP-47 locale for number formatting.'
 			},
 			{
+				name: 'now',
+				code: 'number',
+				status: false,
+				description:
+					'Shared reference epoch (ms) from `LoadedOverview.loadedAt` for deterministic SSR/hydration relative timestamps.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description:
+					"IANA time zone carried from `LoadedOverview.timeZone` (defaults to `'UTC'` in timestamp formatters)."
+			},
+			{
 				name: 'iconComponent',
 				code: 'Component<{ name: string; size?: number; }>',
 				status: false,
@@ -20254,6 +21884,20 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'string',
 				status: true,
 				description: 'BCP-47 locale for number formatting.'
+			},
+			{
+				name: 'now',
+				code: 'number',
+				status: false,
+				description:
+					'Shared reference epoch (ms) from `LoadedOverview.loadedAt` for deterministic SSR/hydration relative timestamps.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description:
+					"IANA time zone carried from `LoadedOverview.timeZone` (defaults to `'UTC'` in timestamp formatters)."
 			},
 			{
 				name: 'iconComponent',
@@ -20455,6 +22099,20 @@ export const uiComponents: UiComponentReference[] = [
 				description: 'BCP-47 locale for number formatting.'
 			},
 			{
+				name: 'now',
+				code: 'number',
+				status: false,
+				description:
+					'Shared reference epoch (ms) from `LoadedOverview.loadedAt` for deterministic SSR/hydration relative timestamps.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description:
+					"IANA time zone carried from `LoadedOverview.timeZone` (defaults to `'UTC'` in timestamp formatters)."
+			},
+			{
 				name: 'iconComponent',
 				code: 'Component<{ name: string; size?: number; }>',
 				status: false,
@@ -20525,6 +22183,20 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'string',
 				status: true,
 				description: 'BCP-47 locale for number formatting.'
+			},
+			{
+				name: 'now',
+				code: 'number',
+				status: false,
+				description:
+					'Shared reference epoch (ms) from `LoadedOverview.loadedAt` for deterministic SSR/hydration relative timestamps.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description:
+					"IANA time zone carried from `LoadedOverview.timeZone` (defaults to `'UTC'` in timestamp formatters)."
 			},
 			{
 				name: 'iconComponent',
@@ -20599,6 +22271,20 @@ export const uiComponents: UiComponentReference[] = [
 				description: 'BCP-47 locale for number formatting.'
 			},
 			{
+				name: 'now',
+				code: 'number',
+				status: false,
+				description:
+					'Shared reference epoch (ms) from `LoadedOverview.loadedAt` for deterministic SSR/hydration relative timestamps.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description:
+					"IANA time zone carried from `LoadedOverview.timeZone` (defaults to `'UTC'` in timestamp formatters)."
+			},
+			{
 				name: 'iconComponent',
 				code: 'Component<{ name: string; size?: number; }>',
 				status: false,
@@ -20654,7 +22340,7 @@ export const uiComponents: UiComponentReference[] = [
 			},
 			{
 				name: 'onsave',
-				code: '(options: OverviewOptions) => WidgetOptionIssue[] | null',
+				code: '(options: OverviewOptions, edit?: { changedKeys: readonly string[]; }) => WidgetOptionIssue[] | null',
 				status: true,
 				description: ''
 			},
@@ -20669,6 +22355,12 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'Component<WidgetOptionsEditorProps>',
 				status: false,
 				description: ''
+			},
+			{
+				name: 'titlePresentation',
+				code: '{ key: string; variables?: Record<string, string | number>; }',
+				status: false,
+				description: ''
 			}
 		],
 		sources: [],
@@ -20676,7 +22368,7 @@ export const uiComponents: UiComponentReference[] = [
 		items: [
 			{
 				name: 'onsave',
-				code: '(options: OverviewOptions) => WidgetOptionIssue[] | null',
+				code: '(options: OverviewOptions, edit?: { changedKeys: readonly string[]; }) => WidgetOptionIssue[] | null',
 				status: true,
 				description: ''
 			},
@@ -20694,6 +22386,62 @@ export const uiComponents: UiComponentReference[] = [
 			href: '/docs/ui'
 		},
 		source: 'packages/smrt-svelte/src/components/overview/WidgetOptionsForm.svelte'
+	},
+	{
+		slug: 'inference-provider-settings',
+		name: 'InferenceProviderSettings',
+		family: 'smrt-svelte-recipe-settings',
+		category: 'Svelte · Recipe Settings',
+		importPath: '@happyvertical/smrt-svelte/recipe-settings',
+		summary: 'InferenceProviderSettings is part of the svelte · recipe settings component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'host',
+				code: 'InferenceProviderHost',
+				status: false,
+				description: 'Absent: the panel draws nothing. Replace on principal/context changes.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-svelte/src/components/recipe-settings/InferenceProviderSettings.svelte'
+	},
+	{
+		slug: 'language-switch-settings',
+		name: 'LanguageSwitchSettings',
+		family: 'smrt-svelte-recipe-settings',
+		category: 'Svelte · Recipe Settings',
+		importPath: '@happyvertical/smrt-svelte/recipe-settings',
+		summary: 'LanguageSwitchSettings is part of the svelte · recipe settings component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'host',
+				code: 'LanguageSwitchHost',
+				status: false,
+				description: 'Absent: the panel draws nothing.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-svelte/src/components/recipe-settings/LanguageSwitchSettings.svelte'
 	},
 	{
 		slug: 'detail-screen',
@@ -20729,6 +22477,13 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'ScreenRecord',
 				status: true,
 				description: ''
+			},
+			{
+				name: 'recordPresentation',
+				code: 'ScreenRecordPresentation',
+				status: false,
+				description:
+					'Preserve authorized fallback provenance when a prefetched record crosses JSON/SSR.'
 			},
 			{
 				name: 'title',
@@ -21027,6 +22782,13 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'readonly ScreenRecord[]',
 				status: true,
 				description: 'Rows to show.'
+			},
+			{
+				name: 'recordPresentations',
+				code: 'Readonly<Record<string, ScreenRecordPresentation>>',
+				status: false,
+				description:
+					'Request-local per-id sidecars for server-prefetched rows; never domain fields.'
 			},
 			{
 				name: 'title',
@@ -21336,6 +23098,13 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'ScreenRecord',
 				status: true,
 				description: ''
+			},
+			{
+				name: 'recordPresentation',
+				code: 'ScreenRecordPresentation',
+				status: false,
+				description:
+					'Preserve authorized fallback provenance when a prefetched record crosses JSON/SSR.'
 			},
 			{
 				name: 'relations',
@@ -21886,6 +23655,49 @@ export const uiComponents: UiComponentReference[] = [
 		source: 'packages/smrt-svelte/src/components/sortable/Sortable.svelte'
 	},
 	{
+		slug: 'support-center',
+		name: 'SupportCenter',
+		family: 'smrt-svelte-support',
+		category: 'Svelte · Support',
+		importPath: '@happyvertical/smrt-svelte/support',
+		summary: 'SupportCenter is part of the svelte · support component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'api',
+				code: 'SupportApi',
+				status: false,
+				description: 'A shared client. Default: one built from `basePath`.'
+			},
+			{
+				name: 'basePath',
+				code: 'string',
+				status: false,
+				description: 'Where the host mounted the support routes. Default `/api/support`.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description: 'Display time zone of the request list; defaults to UTC.'
+			}
+		],
+		sources: [
+			"Pick<ReportProblemProps, 'clientInfo' | 'diagnosticsExtra'>",
+			"Pick<RecipeSettingsHost<SupportOperationName>, 'agentTools' | 'confirmToolWrite' | 'onchange'>"
+		],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-svelte/src/components/support/SupportCenter.svelte'
+	},
+	{
 		slug: 'activity-badge',
 		name: 'ActivityBadge',
 		family: 'smrt-svelte-workspace',
@@ -21932,13 +23744,64 @@ export const uiComponents: UiComponentReference[] = [
 			{
 				name: 'activity',
 				code: 'ShellActivity',
-				status: true,
-				description: 'Activity object with status, label, message, progress, and cancel handler.'
+				status: false,
+				description: 'Shell background activity record (job status, progress, and cancel handler).'
+			},
+			{
+				name: 'entry',
+				code: 'ActivityListEntry',
+				status: false,
+				description: 'Authorized domain activity feed entry (enriched metadata and dismissal).'
+			},
+			{
+				name: 'onDismiss',
+				code: '(id: string) => void | Promise<void>',
+				status: false,
+				description: 'Callback invoked when the user dismisses `entry`.'
+			},
+			{
+				name: 'onRestore',
+				code: '(id: string) => void | Promise<void>',
+				status: false,
+				description: 'Callback invoked when the user restores a dismissed `entry`.'
+			},
+			{
+				name: 'now',
+				code: 'number',
+				status: false,
+				description:
+					'Shared reference epoch (ms) for deterministic relative timestamp rendering across SSR and hydration.'
+			},
+			{
+				name: 'timeZone',
+				code: 'string',
+				status: false,
+				description:
+					"IANA time zone for timestamp tooltips and absolute fallbacks (defaults to `'UTC'`)."
+			},
+			{
+				name: 'locale',
+				code: 'string',
+				status: false,
+				description: 'Optional BCP-47 locale override for timestamp formatting.'
 			}
 		],
 		sources: [],
 		sections: [],
-		items: [],
+		items: [
+			{
+				name: 'onDismiss',
+				code: '(id: string) => void | Promise<void>',
+				status: false,
+				description: 'Callback invoked when the user dismisses `entry`.'
+			},
+			{
+				name: 'onRestore',
+				code: '(id: string) => void | Promise<void>',
+				status: false,
+				description: 'Callback invoked when the user restores a dismissed `entry`.'
+			}
+		],
 		components: [],
 		demo: null,
 		related: {
@@ -22105,6 +23968,13 @@ export const uiComponents: UiComponentReference[] = [
 				status: false,
 				description:
 					"Draw the hairline above the sidebar footer slots (`leftSidebar.footer`, `rightSidebar.footer`) and above the footer of the collapsed left rail. Default `true`. A host whose neighbouring column draws its own line at that height (a docked panel's composer) turns it off so the two do not clash."
+			},
+			{
+				name: 'compactLeftFooter',
+				code: 'boolean',
+				status: false,
+				description:
+					'Keep the expanded left sidebar footer controls (compact account, utility icons, and collapse chevron) in one horizontal flex-wrap icon row at the bottom of the sidebar instead of splitting a separate utility row above it.'
 			},
 			{
 				name: 'hotkeys',
@@ -22320,10 +24190,10 @@ export const uiComponents: UiComponentReference[] = [
 			},
 			{
 				name: 'header',
-				code: 'Snippet<[{ viewport: ShellViewport; }]>',
+				code: 'boolean | Snippet<[{ viewport: ShellViewport; }]>',
 				status: false,
 				description:
-					'A full-width header row above every edge (`#smrt-admin-shell-header`, 3.5rem; override `--smrt-admin-shell-header-size`). Shown at every width except on phones when `phoneTopBar` is given.'
+					'A full-width header row above every edge (`#smrt-admin-shell-header`, 3.5rem; override `--smrt-admin-shell-header-size`). Shown at every width except on phones when `phoneTopBar` is given. Passing `false` suppresses both `#smrt-admin-shell-header` and the top band on tablet/desktop viewports (`#smrt-admin-shell-main` starts flush at `y = 0`).'
 			},
 			{
 				name: 'phoneTopBar',
@@ -23337,6 +25207,13 @@ export const uiComponents: UiComponentReference[] = [
 				code: '(sectionId: string) => string | undefined',
 				status: false,
 				description: 'Section page for groups without an `href` (e.g. user-created ones).'
+			},
+			{
+				name: 'navPresentation',
+				code: 'ShellSidebarPresentation',
+				status: false,
+				description:
+					"Sidebar visual presentation (`'contextual-tree'` section tree vs `'palette'` compact tool grid + stacked context layers). Default `'contextual-tree'`."
 			}
 		],
 		sources: [],
@@ -23692,8 +25569,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-calendar',
 		category: 'Calendar',
 		importPath: '@happyvertical/smrt-ui/calendar',
-		summary: 'Month view calendar with event indicators and day navigation.',
-		summarySynthesized: false,
+		summary: 'Calendar is part of the calendar component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -23931,8 +25808,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-calendar',
 		category: 'Calendar',
 		importPath: '@happyvertical/smrt-ui/calendar',
-		summary: 'Full event list for a specific day with optional weather.',
-		summarySynthesized: false,
+		summary: 'DayView is part of the calendar component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -24071,8 +25948,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-chat',
 		category: 'Chat',
 		importPath: '@happyvertical/smrt-ui/chat',
-		summary: 'A single chat message, tokenised and a11y-clean.',
-		summarySynthesized: false,
+		summary: 'MessageBubble is part of the chat component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -24155,8 +26032,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-chat',
 		category: 'Chat',
 		importPath: '@happyvertical/smrt-ui/chat',
-		summary: 'A labelled group of emoji reaction buttons.',
-		summarySynthesized: false,
+		summary: 'ReactionPicker is part of the chat component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -24215,7 +26092,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-chat',
 		category: 'Chat',
 		importPath: '@happyvertical/smrt-ui/chat',
-		summary: 'Animated "…is typing" affordance.',
+		summary:
+			'Animated "…is typing" affordance. Renders a visible label plus decorative animated dots (`aria-hidden`) inside a polite `role="status"` live region, so both sighted users and screen readers learn who is typing. Honors reduced-motion. Pass `names` to announce one or more typists ("Ada is typing", "Ada and Bob are typing", "Ada and 2 others are typing") — an empty list renders nothing.',
 		summarySynthesized: false,
 		slot: null,
 		details: [
@@ -24796,7 +26674,7 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'DataTableVirtualizationOptions',
 				status: false,
 				description:
-					'Opt-in fixed-height virtualization for the data body. It requires rowKey and falls back to the normal semantic body when expanded rows are enabled.'
+					'Opt-in fixed-height virtualization for the data body. It requires rowKey and falls back to the normal semantic body for expanded rows or phone cards. A table configured for phone cards first measures the viewport on mount.'
 			},
 			{
 				name: 'totalRows',
@@ -25259,6 +27137,133 @@ export const uiComponents: UiComponentReference[] = [
 		source: 'packages/smrt-ui/src/components/data/SortableHeader.svelte'
 	},
 	{
+		slug: 'carousel',
+		name: 'Carousel',
+		family: 'smrt-ui-display',
+		category: 'Display and status',
+		importPath: '@happyvertical/smrt-ui/display',
+		summary: 'Accessible multi-item media and content gallery primitive.',
+		summarySynthesized: false,
+		slot: null,
+		details: [
+			{
+				name: 'items',
+				code: 'readonly T[]',
+				status: true,
+				description: 'Ordered items to display as carousel slides.'
+			},
+			{
+				name: 'index',
+				code: 'number',
+				status: false,
+				description:
+					'Zero-based index of the active slide (bindable; clamped safely to valid bounds).'
+			},
+			{
+				name: 'loop',
+				code: 'boolean',
+				status: false,
+				description: 'Wrap around from the last slide to the first and vice versa.'
+			},
+			{
+				name: 'label',
+				code: 'string',
+				status: false,
+				description:
+					'Accessible name for the carousel region. Defaults to the localized catalog string.'
+			},
+			{
+				name: 'showCounter',
+				code: 'boolean',
+				status: false,
+				description: 'Show the live slide counter (`1 / N`). Default: `true`.'
+			},
+			{
+				name: 'showThumbnails',
+				code: 'boolean',
+				status: false,
+				description:
+					'Show the thumbnail or indicator strip below the viewport. Defaults to `true` when `thumbnail` snippet is provided.'
+			},
+			{
+				name: 'slide',
+				code: 'Snippet<[T, number]>',
+				status: false,
+				description: 'Snippet rendering the active slide, receiving `(item, index)`.'
+			},
+			{
+				name: 'children',
+				code: 'Snippet<[T, number]>',
+				status: false,
+				description:
+					'Default children snippet rendering the active slide when `slide` is omitted, receiving `(item, index)`.'
+			},
+			{
+				name: 'thumbnail',
+				code: 'Snippet<[T, number, boolean]>',
+				status: false,
+				description:
+					"Optional snippet rendering each thumbnail button's content, receiving `(item, index, active)`."
+			},
+			{
+				name: 'empty',
+				code: 'Snippet',
+				status: false,
+				description: 'Optional snippet rendered when `items` is empty.'
+			},
+			{
+				name: 'onchange',
+				code: '(index: number, item: T) => void',
+				status: false,
+				description: 'Callback invoked when the active slide changes via user interaction.'
+			},
+			{
+				name: 'labels',
+				code: 'Partial<CarouselLabels>',
+				status: false,
+				description:
+					'Text overrides for controls and screen-reader announcements; defaults come from the `ui` i18n catalog.'
+			},
+			{
+				name: 'id',
+				code: 'string',
+				status: false,
+				description: 'Optional DOM id applied to the carousel root element.'
+			},
+			{
+				name: 'class',
+				code: 'string',
+				status: false,
+				description: 'Additional CSS classes applied to the carousel root element.'
+			}
+		],
+		sources: [],
+		sections: [
+			{
+				name: 'index',
+				code: 'number',
+				status: false,
+				description:
+					'Zero-based index of the active slide (bindable; clamped safely to valid bounds).'
+			}
+		],
+		items: [
+			{
+				name: 'onchange',
+				code: '(index: number, item: T) => void',
+				status: false,
+				description: 'Callback invoked when the active slide changes via user interaction.'
+			}
+		],
+		components: ['index'],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-ui/src/components/display/Carousel.svelte'
+	},
+	{
 		slug: 'confidence-badge',
 		name: 'ConfidenceBadge',
 		family: 'smrt-ui-display',
@@ -25335,6 +27340,12 @@ export const uiComponents: UiComponentReference[] = [
 				description: 'ISO 4217 currency code. Whitespace is trimmed and letters are uppercased.'
 			},
 			{
+				name: 'locale',
+				code: 'string',
+				status: false,
+				description: 'Explicit formatting locale; otherwise follows the interface locale.'
+			},
+			{
 				name: 'unit',
 				code: "'cents' | 'dollars'",
 				status: false,
@@ -25388,8 +27399,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-display',
 		category: 'Display and status',
 		importPath: '@happyvertical/smrt-ui/display',
-		summary:
-			'Formats and displays dates. Supports various format options and relative time display.',
+		summary: 'Props for DateDisplay component.',
 		summarySynthesized: false,
 		slot: null,
 		details: [
@@ -25421,7 +27431,7 @@ export const uiComponents: UiComponentReference[] = [
 				name: 'locale',
 				code: 'string',
 				status: false,
-				description: 'Locale for formatting (defaults to en-CA)'
+				description: 'Explicit formatting locale (defaults to the active interface locale)'
 			},
 			{
 				name: 'timeZone',
@@ -25727,8 +27737,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-feedback',
 		category: 'Feedback and overlays',
 		importPath: '@happyvertical/smrt-ui/feedback',
-		summary:
-			'Modal confirmation dialog. Provides a consistent confirmation dialog for destructive actions or important decisions.',
+		summary: 'Props for ConfirmDialog component.',
 		summarySynthesized: false,
 		slot: null,
 		details: [
@@ -25926,8 +27935,7 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-feedback',
 		category: 'Feedback and overlays',
 		importPath: '@happyvertical/smrt-ui/feedback',
-		summary:
-			'A generic full-screen loading overlay for any async operation. Shows progress, completed items, and error states.',
+		summary: 'Props for LoadingOverlay component.',
 		summarySynthesized: false,
 		slot: null,
 		details: [
@@ -27412,6 +29420,12 @@ export const uiComponents: UiComponentReference[] = [
 				description: 'A message is about to be sent (hands-free send on pause): shows "Sending…".'
 			},
 			{
+				name: 'messages',
+				code: 'Partial<Record<DictationErrorKind, string>>',
+				status: false,
+				description: 'Your own words for a problem, instead of the general ones.'
+			},
+			{
 				name: 'class',
 				code: 'string',
 				status: false,
@@ -27953,6 +29967,12 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'ControlInteractionOptions | false',
 				status: false,
 				description: 'Stable identity and sensitivity metadata for interaction adapters.'
+			},
+			{
+				name: 'dictation',
+				code: 'DictationFieldProp',
+				status: false,
+				description: 'Opt-in voice dictation (`true` or configuration object). Off by default.'
 			}
 		],
 		sources: ["Omit<HTMLInputAttributes, 'class' | 'value'>"],
@@ -28353,9 +30373,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-forms',
 		category: 'Forms and controls',
 		importPath: '@happyvertical/smrt-ui/forms',
-		summary:
-			'A password field with an accessible "Show password" toggle and an optional "Confirm password" field.',
-		summarySynthesized: false,
+		summary: 'PasswordInput is part of the forms and controls component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -28940,8 +30959,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-forms',
 		category: 'Forms and controls',
 		importPath: '@happyvertical/smrt-ui/forms',
-		summary: "The search box of a list's filter bar.",
-		summarySynthesized: false,
+		summary: 'SearchInput is part of the forms and controls component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -29043,7 +31062,14 @@ export const uiComponents: UiComponentReference[] = [
 				name: 'label',
 				code: 'string',
 				status: true,
-				description: 'Accessibility label for the control.'
+				description:
+					'Control label for interaction metadata and the accessible name when `labelledBy` is unset.'
+			},
+			{
+				name: 'labelledBy',
+				code: 'string',
+				status: false,
+				description: 'Id of the visible element that names this radio group via `aria-labelledby`.'
 			},
 			{
 				name: 'name',
@@ -29062,6 +31088,19 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'boolean',
 				status: false,
 				description: 'Blocks interaction and submission of this control.'
+			},
+			{
+				name: 'iconOnly',
+				code: 'boolean',
+				status: false,
+				description:
+					"Show only each option's icon (`icon` or `iconPath`). The label stays as the accessible name and as a tooltip on hover and keyboard focus."
+			},
+			{
+				name: 'tooltipPlacement',
+				code: "'above' | 'below'",
+				status: false,
+				description: 'Position of the option tooltips in icon-only mode. Defaults to above.'
 			},
 			{
 				name: 'fullWidth',
@@ -29611,6 +31650,12 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'ControlInteractionOptions | false',
 				status: false,
 				description: 'Registers this control for agent interaction; omit or pass false to exclude.'
+			},
+			{
+				name: 'dictation',
+				code: 'DictationFieldProp',
+				status: false,
+				description: 'Opt-in voice dictation (`true` or configuration object). Off by default.'
 			}
 		],
 		sources: ["Omit<HTMLTextareaAttributes, 'class' | 'value'>"],
@@ -30238,9 +32283,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-layout',
 		category: 'Layout',
 		importPath: '@happyvertical/smrt-ui/layout',
-		summary:
-			"One header per page: an ancestors-only breadcrumb row, the page title (`<h1>`), and the page's own actions, right-aligned.",
-		summarySynthesized: false,
+		summary: 'PageHeader is part of the layout component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -30653,9 +32697,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-nav',
 		category: 'Navigation',
 		importPath: '@happyvertical/smrt-ui',
-		summary:
-			'Horizontal filter navigation. Provides a row of selectable filter chips for filtering lists. Supports optional counts and "all" option.',
-		summarySynthesized: false,
+		summary: 'FilterChips is part of the navigation component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -30720,14 +32763,99 @@ export const uiComponents: UiComponentReference[] = [
 		source: 'packages/smrt-ui/src/components/nav/FilterChips.svelte'
 	},
 	{
+		slug: 'stepper',
+		name: 'Stepper',
+		family: 'smrt-ui-nav',
+		category: 'Navigation',
+		importPath: '@happyvertical/smrt-ui',
+		summary: 'The steps of a short flow, named, in order.',
+		summarySynthesized: false,
+		slot: null,
+		details: [
+			{
+				name: 'steps',
+				code: 'Step[]',
+				status: true,
+				description: 'The steps, in order.'
+			},
+			{
+				name: 'current',
+				code: 'string',
+				status: true,
+				description: '`id` of the current step.'
+			},
+			{
+				name: 'completed',
+				code: 'string[]',
+				status: false,
+				description: 'Step ids that are done; defaults to every step before the current one.'
+			},
+			{
+				name: 'onselect',
+				code: '(id: string) => void',
+				status: false,
+				description: "Called with the step's `id` when a step is chosen."
+			},
+			{
+				name: 'doneLabel',
+				code: 'string',
+				status: false,
+				description: 'Announced after the name of a `done` step. Defaults to the localised "done".'
+			},
+			{
+				name: 'skippedLabel',
+				code: 'string',
+				status: false,
+				description:
+					'Announced after the name of a `skipped` step. Defaults to the localised "skipped".'
+			},
+			{
+				name: 'failedLabel',
+				code: 'string',
+				status: false,
+				description:
+					'Announced after the name of a `failed` step. Defaults to the localised "failed".'
+			},
+			{
+				name: 'orientation',
+				code: "'horizontal' | 'vertical'",
+				status: false,
+				description:
+					'`vertical` is a read-only status list (no buttons unless `onselect` is given): each step can carry a `detail` line, a `progress` bar and `failed`.'
+			},
+			{
+				name: 'label',
+				code: 'string',
+				status: true,
+				description: 'Accessible name of the navigation (required: say what the steps are).'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [
+			{
+				name: 'onselect',
+				code: '(id: string) => void',
+				status: false,
+				description: "Called with the step's `id` when a step is chosen."
+			}
+		],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-ui/src/components/nav/Stepper.svelte'
+	},
+	{
 		slug: 'tabs',
 		name: 'Tabs',
 		family: 'smrt-ui-nav',
 		category: 'Navigation',
 		importPath: '@happyvertical/smrt-ui',
-		summary:
-			'Tab navigation component. Provides tabbed navigation with optional counts and content slots.',
-		summarySynthesized: false,
+		summary: 'Tabs is part of the navigation component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -30971,8 +33099,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-roles',
 		category: 'Membership and permissions',
 		importPath: '@happyvertical/smrt-ui',
-		summary: 'A trigger button and a single-select listbox of roles.',
-		summarySynthesized: false,
+		summary: 'RoleSelector is part of the membership and permissions component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -31091,7 +33219,14 @@ export const uiComponents: UiComponentReference[] = [
 				code: "ThemeConfig['density']",
 				status: false,
 				description:
-					'Default control target density for descendants; individual controls may override.'
+					'Default control target density for descendants; individual controls may override it. Painted providers set body text size in compact and comfortable density.'
+			},
+			{
+				name: 'comfortableControls',
+				code: 'ComfortableControlStyle',
+				status: false,
+				description:
+					'Restore classic medium Button and expanded TenantNav styling in comfortable density on fine-pointer devices. Inherited by nested providers.'
 			},
 			{
 				name: 'contrast',
@@ -31116,7 +33251,21 @@ export const uiComponents: UiComponentReference[] = [
 				name: 'primaryColor',
 				code: 'string',
 				status: false,
-				description: 'Primary accent color override'
+				description:
+					"Primary accent color override. Sits above the app's default `palette` and below the user's own palette pick: while a user pick is active this is ignored."
+			},
+			{
+				name: 'palette',
+				code: 'PaletteId',
+				status: false,
+				description:
+					"The app's default palette id (`blue`, `violet`, `teal`, `green`, `orange`, `rose`, or a registered custom id). Applies until the user picks one with `setPalette`; `primaryColor` and a product accent sit above it. Unknown ids fall back to `blue`; `happyvertical` ignores palettes."
+			},
+			{
+				name: 'initialAppearance',
+				code: 'ThemeAppearance',
+				status: false,
+				description: 'Host-saved appearance for the first render, ahead of the browser cache.'
 			},
 			{
 				name: 'borderRadius',
@@ -31226,6 +33375,40 @@ export const uiComponents: UiComponentReference[] = [
 			href: '/docs/ui'
 		},
 		source: 'packages/smrt-ui/src/themes/components/ThemeSwitcher.svelte'
+	},
+	{
+		slug: 'theme-thumbnail',
+		name: 'ThemeThumbnail',
+		family: 'smrt-ui-themes',
+		category: 'Themes',
+		importPath: '@happyvertical/smrt-ui/themes',
+		summary: 'ThemeThumbnail is part of the themes component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'preset',
+				code: 'ThemePreset',
+				status: true,
+				description: 'Candidate preset whose theme tokens style the miniature.'
+			},
+			{
+				name: 'colorScheme',
+				code: 'ResolvedScheme',
+				status: true,
+				description: "Resolved light or dark scheme used to render the candidate's colours."
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-ui/src/themes/components/ThemeThumbnail.svelte'
 	},
 	{
 		slug: 'accordion',
@@ -31346,8 +33529,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-ui',
 		category: 'Actions and display',
 		importPath: '@happyvertical/smrt-ui/ui',
-		summary: 'User/entity image with initials fallback and optional presence dot.',
-		summarySynthesized: false,
+		summary: 'Avatar is part of the actions and display component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -31602,8 +33785,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-ui',
 		category: 'Actions and display',
 		importPath: '@happyvertical/smrt-ui/ui',
-		summary: 'Compact token, optionally selectable (toggle) and/or closeable.',
-		summarySynthesized: false,
+		summary: 'Chip is part of the actions and display component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -32220,8 +34403,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-ui',
 		category: 'Actions and display',
 		importPath: '@happyvertical/smrt-ui/ui',
-		summary: 'Shape-matching loading placeholder.',
-		summarySynthesized: false,
+		summary: 'Skeleton is part of the actions and display component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -32318,8 +34501,8 @@ export const uiComponents: UiComponentReference[] = [
 		family: 'smrt-ui-ui',
 		category: 'Actions and display',
 		importPath: '@happyvertical/smrt-ui/ui',
-		summary: 'Recursive, selectable tree view (generalizes the workspace NavTree).',
-		summarySynthesized: false,
+		summary: 'Tree is part of the actions and display component family.',
+		summarySynthesized: true,
 		slot: null,
 		details: [
 			{
@@ -32451,7 +34634,7 @@ export const uiComponents: UiComponentReference[] = [
 			},
 			{
 				name: 'onsubmit',
-				code: '(data: { email: string; roleId: string; sendEmail: boolean; }) => void',
+				code: '(data: { email: string; roleId: string; sendEmail: boolean; }) => void | Promise<void>',
 				status: true,
 				description:
 					'Callback invoked with email, role, and send preference when form is submitted.'
@@ -32474,7 +34657,7 @@ export const uiComponents: UiComponentReference[] = [
 		items: [
 			{
 				name: 'onsubmit',
-				code: '(data: { email: string; roleId: string; sendEmail: boolean; }) => void',
+				code: '(data: { email: string; roleId: string; sendEmail: boolean; }) => void | Promise<void>',
 				status: true,
 				description:
 					'Callback invoked with email, role, and send preference when form is submitted.'
@@ -32845,7 +35028,7 @@ export const uiComponents: UiComponentReference[] = [
 			},
 			{
 				name: 'onsubmit',
-				code: '(data: { name: string; email: string; status: UserStatus; }) => void',
+				code: '(data: { name: string; email: string; status: UserStatus; }) => void | Promise<void>',
 				status: true,
 				description: 'Callback invoked with name, email, and status when form is submitted.'
 			},
@@ -32867,7 +35050,7 @@ export const uiComponents: UiComponentReference[] = [
 		items: [
 			{
 				name: 'onsubmit',
-				code: '(data: { name: string; email: string; status: UserStatus; }) => void',
+				code: '(data: { name: string; email: string; status: UserStatus; }) => void | Promise<void>',
 				status: true,
 				description: 'Callback invoked with name, email, and status when form is submitted.'
 			},
@@ -32936,6 +35119,12 @@ export const uiComponents: UiComponentReference[] = [
 				code: 'boolean',
 				status: false,
 				description: 'Shows a loading spinner while users are being fetched.'
+			},
+			{
+				name: 'failed',
+				code: 'boolean',
+				status: false,
+				description: 'A failed fetch; hosts keep technical errors out of the interface.'
 			}
 		],
 		sources: [],
@@ -33127,7 +35316,7 @@ export const uiModules: UiModuleReference[] = [
 			'VendorCollection'
 		],
 		uiDependencies: [],
-		slots: 25
+		slots: 27
 	},
 	{
 		slug: 'smrt-content',
@@ -33217,7 +35406,6 @@ export const uiModules: UiModuleReference[] = [
 			'DevelopmentRequest',
 			'DevelopmentRequestHistory',
 			'DevelopmentRequestWorkLink',
-			'Issue',
 			'Label',
 			'PreviewApproval',
 			'Project',
@@ -33228,7 +35416,8 @@ export const uiModules: UiModuleReference[] = [
 			'Repository',
 			'ServiceChargeSnapshot',
 			'ServiceCompensationSnapshot',
-			'ServiceTimeEntry'
+			'ServiceTimeEntry',
+			'WorkItem'
 		],
 		collections: [
 			'AssistanceRequestCollection',
@@ -33237,7 +35426,6 @@ export const uiModules: UiModuleReference[] = [
 			'DevelopmentRequestCollection',
 			'DevelopmentRequestHistoryCollection',
 			'DevelopmentRequestWorkLinkCollection',
-			'IssueCollection',
 			'LabelCollection',
 			'PreviewApprovalCollection',
 			'ProjectCollection',
@@ -33248,7 +35436,8 @@ export const uiModules: UiModuleReference[] = [
 			'RepositoryCollection',
 			'ServiceChargeSnapshotCollection',
 			'ServiceCompensationSnapshotCollection',
-			'ServiceTimeEntryCollection'
+			'ServiceTimeEntryCollection',
+			'WorkItemCollection'
 		],
 		uiDependencies: [],
 		slots: 16
@@ -33297,10 +35486,10 @@ export interface UiCoverage {
  * and authored summary comes from prose shipped inside a package.
  */
 export const uiCoverage: UiCoverage = {
-	describedProps: 3066,
-	totalProps: 3232,
-	authoredSummaries: 239,
-	totalComponents: 421
+	describedProps: 3293,
+	totalProps: 3465,
+	authoredSummaries: 211,
+	totalComponents: 447
 };
 
 export const uiComponentGroups = [
