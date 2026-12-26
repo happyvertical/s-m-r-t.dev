@@ -1,28 +1,39 @@
 import { expect, test } from 'vitest';
 import { searchDocs, searchEntries } from '$lib/data/search';
 import feed from './release-reference.generated.json';
-import { releaseReferencePath, sdkReferencePath } from '$lib/release-reference';
+import smrtWorkbook from './smrt-workbook-reference.generated.json';
+import {
+	releaseReferencePath,
+	sdkReferencePath,
+	smrtWorkbookReferencePath
+} from '$lib/release-reference';
 
 test('indexes released public bindings in the same reference the guide serves', () => {
-	for (const { label, importPath } of feed.bindings) {
-		expect(searchDocs(label)).toEqual(
-			expect.arrayContaining([
-				expect.objectContaining({
-					label,
-					href: expect.stringContaining(releaseReferencePath + '#'),
-					keywords: expect.arrayContaining([expect.stringContaining(importPath)])
-				})
-			])
-		);
-	}
-	expect(
-		searchEntries.some(({ href }) =>
-			feed.retiredSlugs.some(
-				(slug) => href === `/docs/reference/${slug}` || href.startsWith(`/docs/reference/${slug}#`)
+	for (const [referencePath, currentFeed] of [
+		[releaseReferencePath, feed],
+		[smrtWorkbookReferencePath, smrtWorkbook]
+	] as const) {
+		for (const { label, importPath } of currentFeed.bindings) {
+			expect(searchDocs(label)).toEqual(
+				expect.arrayContaining([
+					expect.objectContaining({
+						label,
+						href: expect.stringContaining(referencePath + '#'),
+						keywords: expect.arrayContaining([expect.stringContaining(importPath)])
+					})
+				])
+			);
+		}
+		expect(
+			searchEntries.some(({ href }) =>
+				currentFeed.retiredSlugs.some(
+					(slug) =>
+						href === `/docs/reference/${slug}` || href.startsWith(`/docs/reference/${slug}#`)
+				)
 			)
-		)
-	).toBe(false);
-	if (feed.retiredSlugs.length) expect(searchDocs('dispatchFixture')).toEqual([]);
+		).toBe(false);
+		if (currentFeed.retiredSlugs.length) expect(searchDocs('dispatchFixture')).toEqual([]);
+	}
 });
 
 test('finds the published SDK XLSX recipe in public site search', () => {

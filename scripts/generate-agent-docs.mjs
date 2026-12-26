@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { SITE_ORIGIN as origin } from '../src/lib/site.js';
 
-const releaseFeeds = ['release-reference', 'sdk-reference'].map(
+const releaseFeeds = ['release-reference', 'sdk-reference', 'smrt-workbook-reference'].map(
 	(name) => new URL(`../src/lib/data/${name}.generated.json`, import.meta.url)
 );
 const sourcePath = fileURLToPath(new URL('./agent-docs/source.txt', import.meta.url));

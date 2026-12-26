@@ -1,0 +1,31 @@
+{
+	"slug": "smrt-workbook-import",
+	"title": "Import a workbook into a smrt app",
+	"intent": "Validate an import plan, load a workbook into an application target, and verify the loaded data.",
+	"retiredSlugs": [],
+	"bindings": [
+		{
+			"label": "runImport",
+			"name": "@happyvertical/smrt-spreadsheets",
+			"version": "0.80.12",
+			"importPath": "@happyvertical/smrt-spreadsheets/import",
+			"artifact": "https://npm.happyvertical.com/@happyvertical/smrt-spreadsheets/-/smrt-spreadsheets-0.80.12.tgz",
+			"sourcePath": "dist/import/run.d.ts",
+			"description": "First import of a workbook into an empty target: validate, admit, check,\nplan the whole load, reserve the read-back work, and only then touch the\ntarget: build structure, load every batch, prove the result by reading it\nback. `work-over-limit` is therefore thrown before the first target call or\nnot at all. Adapter errors propagate untouched.",
+			"integrity": "sha512-BoExyAW17HtuYxVCccpGP0bCJYjVorNCGBRFhAewLxg8bVWOOnu/okHv0SrULl1Q4R/2fY2T5hG2Id2iKPnQGg==",
+			"declarationDigest": "dfd5abbb8324a2ea220bb7d97e37eb19d17c3f345f3843217614f87ad5609c75",
+			"signatures": [
+				"runImport(options: RunImportOptions): Promise<RunImportResult>"
+			],
+			"example": "import { runImport, type RunImportOptions } from '@happyvertical/smrt-spreadsheets/import';\n\nexport const importWorkbook = (options: RunImportOptions) => runImport(options);"
+		}
+	],
+	"catalog": {
+		"name": "@happyvertical/smrt-cli",
+		"version": "0.80.12",
+		"sourcePath": "dist/knowledge/catalog.json",
+		"digest": "sha256:acbf4d77108f139f94123db5a4fe23ebb60c6641d9de891d502c073be630b32d",
+		"integrity": "sha512-0b5aQ4IRFMWA9qdaZoB/wzCc2IPF5mwvo4Hy7vQmigTb0AgWtgkbORczwV0h2frZFAZnIJqc03SAbCdJJrr1Dw==",
+		"artifact": "https://npm.happyvertical.com/@happyvertical/smrt-cli/-/smrt-cli-0.80.12.tgz"
+	}
+}

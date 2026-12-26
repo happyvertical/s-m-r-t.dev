@@ -84,6 +84,15 @@ async function checkSdkOutput(directory, sdk) {
 	assert(sitemap.includes(`<loc>${url}</loc>`), `${reference}: absent from sitemap`);
 }
 
+async function checkSmrtWorkbookOutput(directory, feed) {
+	await checkReferenceOutput(directory, feed);
+	const reference = `docs/reference/${feed.slug}`;
+	const html = await readFile(resolve(directory, `${reference}.html`), 'utf8');
+	for (const detail of [`${feed.catalog.name}@${feed.catalog.version}`, feed.catalog.digest]) {
+		assert(html.includes(detail), `${reference}: missing smrt catalog evidence ${detail}`);
+	}
+}
+
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
 	const feed = JSON.parse(
 		await readFile(
@@ -94,7 +103,14 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
 	const sdk = JSON.parse(
 		await readFile(new URL('../src/lib/data/sdk-reference.generated.json', import.meta.url), 'utf8')
 	);
+	const smrtWorkbook = JSON.parse(
+		await readFile(
+			new URL('../src/lib/data/smrt-workbook-reference.generated.json', import.meta.url),
+			'utf8'
+		)
+	);
 	await checkReferenceOutput('build', feed);
 	await checkSdkOutput('build', sdk);
+	await checkSmrtWorkbookOutput('build', smrtWorkbook);
 	console.log('Release reference HTML, redirects, sitemap, and agent exports verified.');
 }

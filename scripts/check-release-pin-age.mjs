@@ -47,7 +47,14 @@ async function main() {
 	const sdk = JSON.parse(
 		await readFile(new URL('src/lib/data/sdk-reference.generated.json', root), 'utf8')
 	);
+	const smrtWorkbook = JSON.parse(
+		await readFile(new URL('src/lib/data/smrt-workbook-reference.generated.json', root), 'utf8')
+	);
 	const packages = new Map(feed.bindings.map(({ name, version }) => [name, version]));
+	for (const { name, version } of smrtWorkbook.bindings) packages.set(name, version);
+	if (smrtWorkbook.catalog?.name && smrtWorkbook.catalog?.version) {
+		packages.set(smrtWorkbook.catalog.name, smrtWorkbook.catalog.version);
+	}
 	packages.set(sdk.release, sdk.version);
 	console.log('### Release reference pin age (advisory)');
 	console.log('| Package | Released | Locked | Update age | Owner | Next action |');
