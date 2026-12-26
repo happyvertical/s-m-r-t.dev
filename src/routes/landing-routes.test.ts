@@ -47,19 +47,21 @@ describe.each(Object.keys(pages) as (keyof typeof pages)[])('%s', (path) => {
 const text = (node: Element | null | undefined) => node?.textContent?.replace(/\s+/g, ' ') ?? '';
 
 describe('/ (the landing page)', () => {
-	it('carries the capability-first headline and calls to action', () => {
+	it('carries the agentic headline, above-the-fold summary card, and calls to action', () => {
 		const { container } = render(Landing);
 
-		expect(text(container.querySelector('h1'))).toBe('One typed model for people and agents.');
-		expect([...container.querySelectorAll('h1 em')].map(text)).toEqual(['people and agents']);
-		expect(text(container.querySelector('.sub'))).toContain(
-			'Define an application object once with @smrt()'
+		expect(text(container.querySelector('h1'))).toBe(
+			'Apps where people and agents work safely together.'
 		);
+		expect([...container.querySelectorAll('h1 em')].map(text)).toEqual(['people and agents']);
+		expect(text(container.querySelector('.sub'))).toContain('built-in in-app assistant');
+		expect(text(container.querySelector('.hero-map'))).toContain('Built-in in-app assistant');
+		expect(text(container.querySelector('.hero-map'))).toContain('Background agent harness');
 		expect(
 			[...container.querySelectorAll('.cta a')].map((a) => [text(a), a.getAttribute('href')])
 		).toEqual([
 			['Start building', '/start'],
-			['Explore domains', '/domains']
+			['How agent permissions work', '/why-smrt']
 		]);
 	});
 
@@ -74,12 +76,15 @@ describe('/ (the landing page)', () => {
 		const { container } = render(Landing);
 
 		expect([...container.querySelectorAll('h2')].map(text)).toEqual([
-			'Four problems smrt removes from day one.',
+			'Six problems smrt takes off your plate.',
+			'One built-in agent stack. Clear permissions everywhere.',
+			'See the built-in agent and permission wiring in real code.',
 			'Seven platform domains, clearly badged.',
 			'Start in five minutes.',
 			'Agents are welcome here too.'
 		]);
-		expect(container.querySelectorAll('.problems .problem-card')).toHaveLength(4);
+		expect(container.querySelectorAll('.problems .problem-card')).toHaveLength(6);
+		expect(container.querySelectorAll('.layers-list li')).toHaveLength(4);
 		expect(container.querySelectorAll('.domains .domain-card')).toHaveLength(7);
 		expect(container.querySelectorAll('.ways .way')).toHaveLength(3);
 
@@ -89,30 +94,29 @@ describe('/ (the landing page)', () => {
 		expect(domainLinks).toEqual(domains.map((domain) => domainPath(domain.slug)));
 	});
 
-	it('switches across all six generated surfaces with an accessible status announcement', async () => {
+	it('switches across all six agent and permission layers with an accessible status announcement', async () => {
 		const { container } = render(Landing);
 		const panel = within(container.querySelector('.panel') as HTMLElement);
 		const status = panel.getByRole('status');
 		const tabs = panel.getAllByRole('tab');
 
 		expect(tabs).toHaveLength(6);
-		expect(text(status)).toBe('Showing Database and migrations surface');
+		expect(text(status)).toBe('Showing Opt-in model and fields layer');
 		expect(container.querySelector('.answer')?.closest('[aria-live]')).toBeNull();
 		expect(container.querySelector('.answer [aria-live], .answer[aria-live]')).toBeNull();
 
-		await fireEvent.click(panel.getByRole('tab', { name: 'Browser UI & forms' }));
-		expect(text(status)).toBe('Showing Browser UI and forms surface');
-		const uiPanel = container.querySelector('#panel-ui') as HTMLElement;
-		expect(uiPanel.hidden).toBe(false);
-		expect(uiPanel.querySelectorAll('tbody tr')).toHaveLength(3);
-		expect(text(uiPanel.querySelector('caption'))).toContain('3 of 3');
+		await fireEvent.click(panel.getByRole('tab', { name: 'Built-in assistant' }));
+		expect(text(status)).toBe('Showing Built-in assistant layer');
+		const assistantPanel = container.querySelector('#panel-assistant') as HTMLElement;
+		expect(assistantPanel.hidden).toBe(false);
+		expect(text(assistantPanel)).toContain('mountAssistantRoutes');
 
-		await fireEvent.click(panel.getByRole('tab', { name: 'App MCP' }));
-		expect(text(status)).toBe('Showing App MCP surface');
-		const mcpPanel = container.querySelector('#panel-mcp') as HTMLElement;
-		expect(mcpPanel.hidden).toBe(false);
-		expect(text(mcpPanel)).toContain('widget_list');
-		expect(text(container.querySelector('.same'))).toContain('widgets.read');
+		await fireEvent.click(panel.getByRole('tab', { name: 'Background harness' }));
+		expect(text(status)).toBe('Showing Background harness layer');
+		const harnessPanel = container.querySelector('#panel-harness') as HTMLElement;
+		expect(harnessPanel.hidden).toBe(false);
+		expect(text(harnessPanel)).toContain('runHeadlessToolTurn');
+		expect(text(container.querySelector('.same'))).toContain('support_cases.triage');
 	});
 
 	it('links only to non-redirect pages and /llms.txt', () => {
@@ -136,10 +140,12 @@ describe('/ (the landing page)', () => {
 });
 
 describe('/why-smrt and /start', () => {
-	it('renders all five readiness levels on /why-smrt', () => {
+	it('renders agent permissions, built-in assistant stack, and all five readiness levels on /why-smrt', () => {
 		const { container } = render(WhySmrt);
 		const content = text(container);
 
+		expect(content).toContain('How agent permissions work.');
+		expect(content).toContain('Built-in assistant, background harness, and scheduled agents.');
 		expect(content).toContain('Typical split stack vs smrt stack.');
 		expect(content).toContain('Three separate trust boundaries.');
 		expect(content).toContain('Release readiness contract.');
