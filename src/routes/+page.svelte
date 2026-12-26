@@ -63,8 +63,14 @@
 					<!-- A scrollable region must be focusable (axe scrollable-region-focusable). -->
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 					<pre tabindex="0" role="group" aria-label="The Widget model"><code
-							>{`@smrt({ api: { include: ['list', 'create'] }, mcp: true, cli: true })
+							>{`import { TenantScoped, tenantId } from '@happyvertical/smrt-tenancy';
+
+@TenantScoped({ mode: 'required' })
+@smrt({ api: { include: ['list', 'create'] }, mcp: true, cli: true })
 export class Widget extends SmrtObject {
+  @tenantId()
+  tenantId = '';
+
   name = '';
   inStock = 0;
   leftHanded = false;
@@ -261,9 +267,9 @@ Scope: widgets.read · Allowlist: ['list', 'create']
 					>
 						<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 						<pre tabindex="0" role="group" aria-label="Browser WebMCP staged control flow"><code
-								>{`// <Provider webmcp={{ ui }}> exposes 6 read-only smrt_ui_* tools
-// <Form webmcp> stages proposed edits into ControlInteractionRegistry
-→ smrt_ui_stage_control({ field: "inStock", value: 45 })
+								>{`// <Form id="widget-editor" webmcp> registers widget-editor_stage_changes
+// Agent proposals stage into ControlInteractionRegistry for human review
+→ tool call  widget-editor_stage_changes({ changes: { inStock: 45 } })
 ← staged for Acme Corp · awaiting person in <StagedControlReview>
    [ Apply ]   [ Clear ]   [ Undo ]`}</code
 							></pre>
@@ -418,8 +424,8 @@ Nick-nack, assorted          12  false`}</code
 						</div>
 						<h3>Workflows, Jobs, Ingestion &amp; Approvals</h3>
 						<p>
-							Background jobs and workflows alongside preview ingestion and experimental
-							human-in-the-loop approval holds.
+							Background jobs and workflows alongside experimental ingestion and human-in-the-loop
+							approval holds.
 						</p>
 					</a>
 				</li>

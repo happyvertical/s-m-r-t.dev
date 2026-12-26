@@ -1,5 +1,6 @@
 import { movedHref } from '$lib/data/doc-moves';
 import type { GuideCallout } from '$lib/data/callouts';
+import { getPackageReadiness, type CanonicalReadiness } from '$lib/data/readiness';
 import { SMRT_VERSION } from '$lib/version';
 
 export type PackageCategory =
@@ -55,6 +56,7 @@ export interface SmrtPackage {
 	playgroundNote?: string;
 	version: string;
 	status?: PackageStatus;
+	readiness: CanonicalReadiness;
 	/**
 	 * Source repository URL for a package that lives outside the smrt monorepo.
 	 * The renderer prefers it over the monorepo `tree/v<version>/packages/<dir>` link.
@@ -70,9 +72,10 @@ export interface SmrtPackage {
  * mistake "recently added" for "ready to build on".
  */
 export type PackageStatus =
-	'stable' | 'new' | 'foundation' | 'private' | 'stub' | 'experimental' | 'deprecated';
+	'stable' | 'preview' | 'new' | 'foundation' | 'private' | 'stub' | 'experimental' | 'deprecated';
 
 export const packageStatusLabels: Record<Exclude<PackageStatus, 'stable'>, string> = {
+	preview: 'Preview',
 	new: 'New',
 	foundation: 'Foundation',
 	private: 'Source distribution',
@@ -668,6 +671,7 @@ function definePackage(
 		playgroundNote: options.playgroundNote,
 		version: SMRT_VERSION,
 		status: options.status ?? 'stable',
+		readiness: getPackageReadiness(options.status ?? 'stable'),
 		repository: options.repository,
 		notice: options.notice
 	};
@@ -927,7 +931,7 @@ export const packages: SmrtPackage[] = [
 		'Foundation',
 		'smrt-languages',
 		'Code-first language strings with application, config, and tenant overrides plus AI-assisted translation.',
-		{ exampleResource: 'language-strings' }
+		{ exampleResource: 'language-strings', status: 'preview' }
 	),
 	definePackage(
 		'Foundation',
@@ -945,14 +949,14 @@ export const packages: SmrtPackage[] = [
 		'Foundation',
 		'smrt-features',
 		'Code-first feature definitions with tenant-aware overrides and deterministic evaluation.',
-		{ exampleResource: 'features' }
+		{ exampleResource: 'features', status: 'preview' }
 	),
 	definePackage(
 		'Foundation',
 		'smrt-fields',
 		'Layered field policy: per-field defaults, visibility tiers, labels, help, ordering, and organization locks resolved over the code seed at app, tenant, and user scope.',
 		{
-			status: 'new',
+			status: 'preview',
 			highlights: [
 				'Code seed, app, tenant, and user layers resolved into one policy per object',
 				'Generated forms that render only the fields present in both the manifest definition and the resolved policy',
@@ -1046,7 +1050,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-agents',
 		'Autonomous actors with scheduling, interests, dispatch, durable learning, principal execution, and safe agent-to-agent delegation.',
 		{
-			status: 'new',
+			status: 'stable',
 			highlights: [
 				'Recall-before and capture-after learning loops',
 				'Multi-instance agents backed by durable personas',
@@ -1125,7 +1129,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-personas',
 		'Tenant-owned agent personalities that scope instructions, tools, identity, memory, feedback, and human-approved adaptation.',
 		{
-			status: 'new',
+			status: 'preview',
 			highlights: [
 				'Context-aware persona resolution',
 				'Independent memory and schedules per durable agent instance',
@@ -1152,7 +1156,7 @@ export const packages: SmrtPackage[] = [
 		'Fallback for inference tiers: ordered model chains, recorded substitutions, fusions, user and tenant bindings, a settings panel, and a hosted spend gate.',
 		{
 			kind: 'runtime',
-			status: 'new',
+			status: 'preview',
 			highlights: [
 				'An alias binds a tier to an ordered chain of models; a failed call moves to the next candidate',
 				'The usage row of the answering call records the resolved tier and each substitution',
@@ -1245,7 +1249,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-chat',
 		'Rooms, direct messages, threads, persona-bound conversations, tool loops, the AssistantDock, helper preferences, and voice gateway turns.',
 		{
-			status: 'new',
+			status: 'stable',
 			highlights: [
 				'AssistantDock with its own mounted SvelteKit routes',
 				'Assistant turns that suspend for browser tools and resume with their results',
@@ -1302,6 +1306,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-app-mcp',
 		'App-runtime MCP server scaffolding and transport adapters for exposing a smrt application over HTTP.',
 		{
+			status: 'preview',
 			kind: 'runtime',
 			highlights: [
 				'One stateless Streamable HTTP mount, with a fresh protocol server per request',
@@ -1364,7 +1369,7 @@ export const packages: SmrtPackage[] = [
 		'Provider-free Svelte 5 components for accessible forms, agent-assisted controls, feedback, collections, charts, overlays, layouts, and themes.',
 		{
 			kind: 'ui',
-			status: 'new',
+			status: 'stable',
 			highlights: [
 				'One component contract for semantics, keyboard use, state, themes, and testing',
 				'Forms that chat, voice, tutorials, and tests can address through a consent-aware registry',
@@ -1430,7 +1435,7 @@ export const packages: SmrtPackage[] = [
 		'The top-of-stack Svelte integration: AppShell, Provider, rich forms, recipe screens, browser AI, live collections, and permissions.',
 		{
 			kind: 'ui',
-			status: 'new',
+			status: 'stable',
 			highlights: [
 				'AppShell composes Provider, ThemeProvider, and the four-edge AdminShell with tenant navigation',
 				'Recipe screens, a command palette, overview grids, and CSV import and export on their own subpaths',
@@ -1495,7 +1500,7 @@ export const packages: SmrtPackage[] = [
 		'A manifest-generated browser data runtime with typed collections, persistence, live updates, and offline mutation replay.',
 		{
 			kind: 'runtime',
-			status: 'new',
+			status: 'preview',
 			highlights: [
 				'SvelteKit hydration seeding',
 				'SSE live updates with polling fallback',
@@ -1521,6 +1526,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-playground',
 		'Shared package playground discovery, preview metadata, runtime hosting, and dev workbench components.',
 		{
+			status: 'preview',
 			kind: 'ui',
 			highlights: [
 				'One searchable catalog with the UI foundation first and packages grouped below it',
@@ -1541,7 +1547,7 @@ export const packages: SmrtPackage[] = [
 		'Web & UI',
 		'smrt-app-cli',
 		'A reusable branded CLI factory for smrt apps with decorator-driven resources and a stdio MCP bridge.',
-		{ kind: 'tooling' }
+		{ kind: 'tooling', status: 'preview' }
 	),
 	definePackage(
 		'Web & UI',
@@ -1663,13 +1669,13 @@ export const packages: SmrtPackage[] = [
 		'Content & media',
 		'smrt-assets-local',
 		'Local image metadata and variant processing for the smrt asset runtime.',
-		{ kind: 'runtime' }
+		{ kind: 'runtime', status: 'preview' }
 	),
 	definePackage(
 		'Content & media',
 		'smrt-assets-ergot',
 		'Ergot-backed asset processing, search, workflows, and remote execution.',
-		{ kind: 'runtime' }
+		{ kind: 'runtime', status: 'preview' }
 	),
 	definePackage(
 		'Content & media',
@@ -1866,13 +1872,13 @@ export const packages: SmrtPackage[] = [
 		'Business & operations',
 		'smrt-inventory',
 		'Multi-location SKUs, stock levels, immutable movements, and guarded stock mutation.',
-		{ exampleResource: 'stock-levels' }
+		{ exampleResource: 'stock-levels', status: 'preview' }
 	),
 	definePackage(
 		'Business & operations',
 		'smrt-manufacturing',
 		'Industry-neutral bills of materials, cost rollups, and production orders.',
-		{ exampleResource: 'production-orders' }
+		{ exampleResource: 'production-orders', status: 'preview' }
 	),
 	definePackage(
 		'Business & operations',
@@ -1909,6 +1915,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-subscriptions',
 		'Tenant plans, grants, entitlement resolution, usage thresholds, and subscription UI.',
 		{
+			status: 'preview',
 			components: ['PlanPicker', 'SubscriptionSummary', 'UsageThresholds'],
 			componentImport: '@happyvertical/smrt-subscriptions/svelte',
 			exampleResource: 'subscriptions'
@@ -1919,6 +1926,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-reports',
 		'Materialized aggregate read models with incremental refresh, schedules, and tenant fan-out, plus runtime reports compiled per principal from a stored spec, with browser surfaces.',
 		{
+			status: 'preview',
 			highlights: [
 				'Decorated groupings, measures, and time buckets',
 				'Incremental refresh with watermarks and affected-group recomputation',
@@ -1999,6 +2007,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-marketing',
 		'Cross-channel campaigns, immutable performance snapshots, and computed budget pacing.',
 		{
+			status: 'preview',
 			highlights: [
 				'Campaigns and channels share one budget and one reporting shape',
 				'Ingested metric snapshots are deduplicated and never edited in place',
@@ -2038,6 +2047,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-sales',
 		'Provider-neutral agreement execution, CRM, referral intake and attribution, and a neutral commissions core.',
 		{
+			status: 'preview',
 			highlights: [
 				'Subpath modules — agreements, crm, referrals, commissions — keep consumers scoped',
 				'Referral attribution records its exceptions and conflicts instead of guessing',
@@ -2068,6 +2078,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-projects',
 		'Provider-neutral projects, repositories, issues, pull requests, and the time workflows re-exported from smrt-timesheets.',
 		{
+			status: 'preview',
 			components: [
 				'TimeEntryCard',
 				'TimeEntryList',
@@ -2099,6 +2110,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-support',
 		'Channel-neutral support cases with lifecycle, routing, service targets, escalation, and auditable service time.',
 		{
+			status: 'preview',
 			highlights: [
 				'Chat and email land in one tenant-scoped case, idempotent on replay',
 				'Writes go through service facades so lifecycle and audit evidence cannot be bypassed',
@@ -2225,7 +2237,7 @@ export const packages: SmrtPackage[] = [
 		'Mobile',
 		'smrt-mobile-contract',
 		'Manifest and allowlist code generation into mobile contracts and Kotlin or Swift DTOs.',
-		{ kind: 'tooling' }
+		{ kind: 'tooling', status: 'preview' }
 	),
 	definePackage(
 		'Mobile',
@@ -2263,7 +2275,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-preferences',
 		'Saved user-interface preferences: tenant defaults and per-user overrides for overview layouts and the app frame, validated per registered kind.',
 		{
-			status: 'new',
+			status: 'preview',
 			highlights: [
 				'Two built-in kinds: overview (widget layout of a customizable overview page) and shell-layout (AdminShell settings)',
 				'An organization sets the default; each person keeps their own version on top; reset returns to the layer below',
@@ -2326,7 +2338,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-webhooks',
 		'Outbound webhook subscriptions with HMAC-signed delivery to public HTTPS endpoints, a durable jobs queue, retries, and a safe delivery log.',
 		{
-			status: 'new',
+			status: 'preview',
 			highlights: [
 				'WebhookChangeFeed reads the committed change feed, including delete tombstones, and advances a persisted cursor only after enqueue is durable',
 				'A unique (tenant, subscription, event) outbox row and its job enqueue commit in one transaction; repeated dispatch is a no-op',
@@ -2357,6 +2369,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-playbooks',
 		'Layered playbook definitions, app and tenant overrides, and plan resolution for agents: a named sequence of steps every agent surface follows.',
 		{
+			status: 'preview',
 			highlights: [
 				'Resolution layers: code default, config override, stored app override, stored tenant override, runtime override',
 				'A playbook is a script, never a call: resolution returns a plan and nothing here executes a step',
@@ -2385,7 +2398,7 @@ export const packages: SmrtPackage[] = [
 		'A framework-neutral, browser-only view-side bridge for portable MCP Apps: lifecycle, correlated transport, and capability gates.',
 		{
 			kind: 'runtime',
-			status: 'new',
+			status: 'preview',
 			highlights: [
 				'McpAppBridge binds one host window and one exact origin from trusted configuration for its whole lifetime',
 				'Implements initialize, server tools/call, ui/open-link, text ui/message, text and structured model-context updates, display-mode requests, and teardown',
@@ -2415,7 +2428,7 @@ export const packages: SmrtPackage[] = [
 		'Optional OpenAI navigation, settings, context, messages, and composer mentions for authorized smrt MCP Apps.',
 		{
 			kind: 'runtime',
-			status: 'new',
+			status: 'preview',
 			notice: {
 				variant: 'note',
 				title: 'No OpenAI host compatibility is claimed yet (M8 open)',
@@ -2449,6 +2462,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-app-runtime',
 		'Validated local, self-hosted, and cloud runtime composition for smrt applications, with a SvelteKit entry for server hooks.',
 		{
+			status: 'preview',
 			kind: 'runtime',
 			highlights: [
 				'The local profile owns user data paths, SQLite custody, application-secret creation, and a single-use loopback owner bootstrap',
@@ -2478,6 +2492,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-workbench',
 		'A shared developer workbench for smrt packages and consumer projects: package metadata, route modules, previews, scripts, docs, and manifests in one browser host.',
 		{
+			status: 'preview',
 			kind: 'tooling',
 			components: ['WorkbenchHost'],
 			componentImport: '@happyvertical/smrt-workbench/svelte',
@@ -2506,7 +2521,7 @@ export const packages: SmrtPackage[] = [
 		'The smrt app planner as a mountable Svelte component with cookbooks, recipes, layout, theme, and export tabs, a typed command set, and a plan snapshot.',
 		{
 			kind: 'tooling',
-			status: 'new',
+			status: 'preview',
 			components: ['Planner', 'PlannerControls', 'HostPlanner'],
 			componentImport: '@happyvertical/smrt-planner',
 			highlights: [
@@ -2547,7 +2562,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-comments',
 		'Tenant-scoped comments on any record, mention notification composition, and a browser-safe RecordComments component.',
 		{
-			status: 'new',
+			status: 'preview',
 			components: ['RecordComments'],
 			componentImport: '@happyvertical/smrt-comments/svelte',
 			highlights: [
@@ -2612,7 +2627,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-timesheets',
 		'Shared time entries: who worked how long on what, approval and correction, and immutable charge and compensation snapshots taken at approval.',
 		{
-			status: 'new',
+			status: 'preview',
 			components: [
 				'TimeEntryCard',
 				'TimeEntryList',
@@ -2648,7 +2663,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-expenses',
 		'Expense records: a cost incurred against a job, work package, or project, with deduplicated receipts, an explicit review, reimbursement, and purchase-order drawdown.',
 		{
-			status: 'new',
+			status: 'preview',
 			components: [
 				'ExpenseForm',
 				'ExpenseList',
@@ -2691,7 +2706,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-human-resources',
 		'HR records: who works for an organization, as what, and with what standing. Employment with dated terms, and qualifications with expiry.',
 		{
-			status: 'new',
+			status: 'preview',
 			components: [
 				'EmployeeList',
 				'EmployeeForm',
@@ -2728,7 +2743,7 @@ export const packages: SmrtPackage[] = [
 		'A smrt app that builds and runs one owner’s own smrt app from versioned definitions, with owner approvals, drafts, and an assistant.',
 		{
 			kind: 'runtime',
-			status: 'new',
+			status: 'preview',
 			highlights: [
 				'The owner changes the app through builder operations: models, fields, code methods, and recipes',
 				'A risky change becomes an approval that only the signed-in owner decides',
@@ -2767,7 +2782,7 @@ export const packages: SmrtPackage[] = [
 		'Operator-managed reservations of developer time and supervision windows, with provider availability, exact assent, and transactional capacity checks.',
 		{
 			kind: 'runtime',
-			status: 'new',
+			status: 'preview',
 			highlights: [
 				'An offering has a kind and a unit of hour, day, week, or month',
 				'A proposal freezes the unit price, the quantity, the total, and the agreed wording',
@@ -2802,7 +2817,7 @@ export const packages: SmrtPackage[] = [
 		'The versioned sidecar manifest, runtime bundler, installer builder, and plugin launcher for smrt desktop apps.',
 		{
 			kind: 'tooling',
-			status: 'new',
+			status: 'preview',
 			highlights: [
 				'A version 1 manifest names the executable, arguments, health route, data directory, and environment',
 				'The bundler (smrt desktop bundle) writes the sidecar and a closed, timestamp-free report',
@@ -2836,7 +2851,7 @@ export const packages: SmrtPackage[] = [
 		'smrt-education',
 		'Preview tenant-aware learning catalog models and services for courses, lessons, learners, submissions, authoring, and group sharing.',
 		{
-			status: 'new',
+			status: 'preview',
 			highlights: [
 				'The package is a preview, so its models and services can still change',
 				'Courses, ordered sections, lessons, and lesson-owned files in one catalog',
@@ -2913,7 +2928,7 @@ export const packages: SmrtPackage[] = [
 		'Spreadsheet import for smrt: validated plans, workbook checks, batch loading through a target adapter, and a read-back proof.',
 		{
 			kind: 'runtime',
-			status: 'new',
+			status: 'preview',
 			highlights: [
 				'A plan maps sheet ranges to tables, columns to typed fields, and calculated fields',
 				'checkPlan validates the plan against the workbook before anything is written',
@@ -2988,7 +3003,7 @@ export const packages: SmrtPackage[] = [
 		'Durable workflow runs: ordered host steps over registered prompts, with tracked calls, checkpoints, repair, approval, and budgets.',
 		{
 			kind: 'runtime',
-			status: 'new',
+			status: 'preview',
 			highlights: [
 				'A step names a registered prompt, a JSON Schema for its output, and an optional check',
 				'Output that fails the schema is repaired up to the budget, then the run fails',

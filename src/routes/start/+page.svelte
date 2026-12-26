@@ -44,8 +44,8 @@
 				<h3 id="track-playground">Component playground</h3>
 				<p>
 					Try real <code>smrt-ui</code> controls and governed application views directly in the
-					browser, including <code>StagedControlReview</code>,
-					<code>InferenceSettingsPanel</code>, and <code>PromptSettingsPanel</code>.
+					browser, including <code>Agent-assisted forms</code>, <code>Policy-Driven Form</code>,
+					<code>Agent Dashboard</code>, <code>Room List</code>, and <code>Report detail</code>.
 				</p>
 				<div class="actions">
 					<a class="btn" href="/playground">Open /playground</a>

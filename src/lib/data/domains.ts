@@ -203,11 +203,11 @@ export const domains: DomainOverview[] = [
 				status: 'Stable',
 				packages: ['smrt-tenancy', 'smrt-users'],
 				summary:
-					'Tenant isolation wraps queries and relationship loads by default so modules never leak rows across accounts.',
+					'Required tenant scoping fails closed without an active context across queries and relationship loads, preventing cross-account leaks.',
 				points: [
-					'Use enableTenancy(), @TenantScoped, @tenantId, and withTenant() AsyncLocalStorage context propagation across server handlers and background tasks.',
-					'Mount OIDC, password, device PIN, and terminal device-code auth flows through createSessionHandler() with PostgreSQL RLS session variables.',
-					'Cross-tenant reads are blocked unless explicitly routed through a reviewed allowCrossTenant path.'
+					"Use enableTenancy(), @TenantScoped({ mode: 'required' }), @tenantId(), and withTenant() AsyncLocalStorage context propagation across server handlers and background jobs.",
+					"In @TenantScoped({ mode: 'optional' }) mode, reads with no bound tenant context pass through unfiltered unless wrapped in withTenant() or a system context; cross-tenant reads on required models need an explicit reviewed allowCrossTenant path.",
+					'Mount OIDC, password, device PIN, and terminal device-code auth flows through createSessionHandler() with PostgreSQL RLS session variables.'
 				]
 			},
 			{
@@ -485,30 +485,59 @@ export class ProjectBrief extends SmrtObject {
 		example: {
 			title: 'Prompt resolution, tracked call, evaluation, and CLI comparison',
 			summary:
-				'Connect prompt definitions, tier routing, human labels, and CLI diffing through one database ledger.',
+				'Resolve a registered prompt by key, invoke core tracked AI inside a run, record an automated or human evaluation by usage id, and inspect hashes in the CLI.',
 			filename: 'src/ai/summarize-note.ts',
 			lang: 'typescript',
-			code: `import { definePrompt, resolvePrompt, trackedPromptCall } from '@happyvertical/smrt-prompts';
-import { recordAiEvaluation } from '@happyvertical/smrt-core';
+			code: `import {
+  createTrackedAiClient,
+  getRunTrajectory,
+  recordAiEvaluation
+} from '@happyvertical/smrt-core';
+import {
+  definePrompt,
+  promptMessageOptions,
+  resolvePrompt,
+  trackedPromptCall
+} from '@happyvertical/smrt-prompts';
+import type { DatabaseInterface } from '@happyvertical/sql';
 
 export const summarizeNote = definePrompt({
   key: 'notes.summarize',
-  tier: 'good',
-  template: 'Summarize the following operational note in two sentences:\\n{{body}}'
+  template: 'Summarize the following operational note in two sentences:\\n{{body}}',
+  ai: { profile: 'good' }
 });
 
-export async function runSummary(db: unknown, tenantId: string, body: string) {
-  const resolved = await resolvePrompt(summarizeNote, { db, tenantId });
-  const result = await trackedPromptCall(resolved, { variables: { body }, tenantId });
-
-  await recordAiEvaluation(db, {
-    callId: result.callId,
-    source: 'human',
-    score: 1,
-    label: 'concise'
+export async function runSummary(db: DatabaseInterface, tenantId: string, body: string) {
+  const tracked = createTrackedAiClient({ db, tenantId });
+  const { run, context } = await tracked.openRun({ type: 'note-summary' });
+  const resolved = await resolvePrompt(summarizeNote.key, {
+    db,
+    tenantId,
+    variables: { body }
   });
+  const client = await tracked.client(trackedPromptCall(resolved), { runContext: context });
+  const reply = await client.chat(
+    [{ role: 'user', content: resolved.text }],
+    promptMessageOptions(resolved)
+  );
 
-  return result;
+  const trajectory = await getRunTrajectory(db, { runId: run.id });
+  const callId = trajectory?.entries[0]?.usage?.id;
+  if (callId) {
+    await recordAiEvaluation(db, {
+      callId,
+      evaluator: 'app',
+      metric: 'length',
+      value: reply.content.length <= 280,
+      label: reply.content.length <= 280 ? 'within-budget' : 'too-long'
+    });
+  }
+
+  return { runId: run.id, callId, reply };
+}
+
+export async function recordHumanReview(db: DatabaseInterface, callId: string, label: string) {
+  return recordAiEvaluation(db, { callId, evaluator: 'human', label });
 }
 // Compare prompt hashes on real traffic:
 // smrt prompts:history notes.summarize
@@ -761,7 +790,7 @@ export async function runSummary(db: unknown, tenantId: string, body: string) {
 				'Expose allowlisted runtime MCP routes on the server while keeping browser mutations staged for human review.',
 			filename: 'src/routes/api/mcp/+server.ts',
 			lang: 'typescript',
-			code: `import { mountMcpAppRoute } from '@happyvertical/smrt-app-mcp';
+			code: `import { mountMcpAppRoute } from '@happyvertical/smrt-app-mcp/sveltekit';
 import { runtime } from '$lib/server/runtime';
 import { ProjectBrief } from '$lib/models/ProjectBrief';
 
@@ -1020,30 +1049,55 @@ export const POST = mountMcpAppRoute({
 		example: {
 			title: 'Checkpointed workflow step with schema repair',
 			summary:
-				'Define ordered prompt steps that reserve AI budget, validate JSON Schema output, and checkpoint progress.',
+				'Register a versioned workflow definition with a JSON Schema validator, start an owner run, and budget repair retries.',
 			filename: 'src/workflows/triage-intake.ts',
 			lang: 'typescript',
-			code: `import { definePrompt } from '@happyvertical/smrt-prompts';
-import { createWorkflowRunJobs } from '@happyvertical/smrt-workflows';
+			code: `import { createTrackedAiClient } from '@happyvertical/smrt-core';
+import type { SmrtJobCollection } from '@happyvertical/smrt-jobs';
+import { definePrompt } from '@happyvertical/smrt-prompts';
+import { createWorkflowRunJobs, type WorkflowDefinition } from '@happyvertical/smrt-workflows';
+import type { DatabaseInterface } from '@happyvertical/sql';
 
 export const classifyIntake = definePrompt({
   key: 'intake.classify',
-  tier: 'cheap',
-  template: 'Classify this intake request as JSON: {{payload}}'
+  template: 'Classify this intake request as JSON: {{input}}',
+  ai: { profile: 'cheap' }
 });
 
-export function registerTriageWorkflow(jobs: unknown) {
-  return createWorkflowRunJobs(jobs, {
-    name: 'triage-intake',
-    steps: [
-      {
-        id: 'classify',
-        prompt: classifyIntake,
-        repairRetries: 2
+const triageDefinition: WorkflowDefinition = {
+  key: 'triage-intake',
+  version: '1',
+  steps: [
+    {
+      name: 'classify',
+      promptKey: classifyIntake.key,
+      schema: {
+        type: 'object',
+        properties: { category: { type: 'string' } },
+        required: ['category'],
+        additionalProperties: false
       }
-    ]
+    }
+  ]
+};
+
+export function registerTriageWorkflow(db: DatabaseInterface, jobs: SmrtJobCollection) {
+  return createWorkflowRunJobs<{ payload: string }>({
+    db,
+    jobs,
+    definition: triageDefinition,
+    configure: (owner) => ({
+      ai: createTrackedAiClient({ db, tenantId: owner.tenantId }),
+      validate: (_schema, output) =>
+        typeof output === 'object' && output !== null && 'category' in output
+          ? []
+          : ['Missing required category field']
+    })
   });
-}`
+}
+
+// Start a run with schema-repair attempts budgeted on the run:
+// await kit.forOwner(ownerId, tenantId).start({ key: reqId, input: { payload }, budget: { repairRetries: 2 } });`
 		},
 		caveats: [
 			{
@@ -1785,7 +1839,7 @@ export class ServiceOrder extends SmrtObject {
 			{
 				status: 'Preview',
 				summary:
-					'smrt-web, smrt-app-runtime, smrt-app-shell, smrt-planner, smrt-playground, smrt-workbench, smrt-desktop, smrt-preferences, smrt-mobile, smrt-mobile-contract, smrt-capacitor-session, plus smrt-product-kit, smrt-connection-ticket, smrt-manual, smrt-support-contract, and smrt-ios-cloud-session (latest upstream release).'
+					'smrt-web, smrt-app-runtime, smrt-app-shell, smrt-planner, smrt-playground, smrt-workbench, smrt-desktop, smrt-preferences, smrt-mobile-contract, smrt-capacitor-session, plus smrt-product-kit, smrt-connection-ticket, smrt-manual, smrt-support-contract, and smrt-ios-cloud-session (latest upstream release).'
 			},
 			{
 				status: 'Experimental',
@@ -1870,28 +1924,32 @@ export class ServiceOrder extends SmrtObject {
 					'Package applications for desktop Tauri wrappers, Android/iOS mobile sessions, and experimental zero-knowledge relays.',
 				points: [
 					'Desktop (@happyvertical/smrt-desktop, Preview): versioned sidecar manifest, runtime bundler, assistant-plugin launcher, and Tauri wrapper.',
-					'Mobile (@happyvertical/smrt-mobile-contract, @happyvertical/smrt-mobile, @happyvertical/smrt-capacitor-session Preview; @happyvertical/smrt-ios-cloud-session / SmrtCloudBrowser Preview in latest upstream release): manifest-to-Kotlin/Swift generation, KMP offline/sync seams, Android Capacitor session plugin, and SwiftPM iOS 17+ persistent WKWebView session (smrt-android and smrt-ios are Internal foundations).',
+					'Mobile (@happyvertical/smrt-mobile-contract, @happyvertical/smrt-capacitor-session Preview; @happyvertical/smrt-ios-cloud-session / SmrtCloudBrowser Preview in latest upstream release): manifest-to-Kotlin/Swift generation, Android Capacitor session plugin, and SwiftPM iOS 17+ persistent WKWebView session (smrt-mobile, smrt-android, and smrt-ios are Internal source distributions).',
 					'Experimental relays & standalone Android host: @happyvertical/smrt-vault-relay (Experimental: blind Ed25519 encrypted snapshot relay gated by backup.vault), @happyvertical/smrt-access-relay (Experimental, latest upstream release: blind TLS-pinned phone-to-desktop relay), and @happyvertical/smrt-android-host (Experimental, latest upstream release: test debug APK wrapper around smrt-desktop).'
 				]
 			}
 		],
 		example: {
-			title: 'App shell layout with Provider, ThemeProvider, and live DataSurface',
+			title: 'App shell layout with Provider, ThemeProvider, and AssistantDock',
 			summary:
-				'Compose @happyvertical/smrt-ui primitives inside @happyvertical/smrt-svelte Provider and @happyvertical/smrt-web collections.',
+				'Compose @happyvertical/smrt-ui data surfaces and @happyvertical/smrt-svelte Provider with AssistantDock from @happyvertical/smrt-chat/svelte.',
 			filename: 'src/routes/+layout.svelte',
 			lang: 'svelte',
 			code: `<script lang="ts">
-  import { Provider, AssistantDock } from '@happyvertical/smrt-svelte';
+  import { AssistantDock } from '@happyvertical/smrt-chat/svelte';
+  import { Provider } from '@happyvertical/smrt-svelte';
+  import { createDataSurfaceRegistry } from '@happyvertical/smrt-ui/data-surface';
   import { ThemeProvider } from '@happyvertical/smrt-ui/themes';
+  import { assistantTransport } from '$lib/chat/transport';
 
   let { children } = $props();
+  const registry = createDataSurfaceRegistry();
 </script>
 
 <ThemeProvider preset="studio">
   <Provider>
     {@render children()}
-    <AssistantDock />
+    <AssistantDock transport={assistantTransport} {registry} />
   </Provider>
 </ThemeProvider>`
 		},
@@ -1976,9 +2034,9 @@ export class ServiceOrder extends SmrtObject {
 				name: '@happyvertical/smrt-mobile',
 				slug: 'smrt-mobile',
 				href: packageRefHref('smrt-mobile'),
-				provenance: 'Core & upstream',
-				status: 'Preview',
-				role: 'KMP offline/sync seams and mobile bridge contracts'
+				provenance: 'Source distribution',
+				status: 'Internal',
+				role: 'KMP offline/sync seams and mobile bridge contracts (source distribution, not published to npm)'
 			},
 			{
 				name: '@happyvertical/smrt-mobile-contract',

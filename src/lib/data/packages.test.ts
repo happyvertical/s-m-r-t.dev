@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { domains } from '$lib/data/domains';
 import { getPackage, packageStatusLabels, packages } from '$lib/data/packages';
 
 describe('package status', () => {
@@ -37,7 +38,20 @@ describe('package status', () => {
 		expect(affiliates?.notice?.variant).toBe('deprecated');
 
 		const openai = getPackage('smrt-mcp-openai');
+		expect(openai?.status).toBe('preview');
+		expect(openai?.readiness).toBe('Preview');
 		expect(openai?.notice?.body).toContain('M8');
+		expect(getPackage('smrt-core')?.readiness).toBe('Stable');
+	});
+
+	it('keeps domain inventory readiness aligned with packages.ts', () => {
+		for (const domain of domains) {
+			for (const entry of domain.packageInventory) {
+				const pkg = getPackage(entry.slug);
+				if (!pkg) continue;
+				expect(entry.status, `${domain.slug}:${entry.slug}`).toBe(pkg.readiness);
+			}
+		}
 	});
 });
 

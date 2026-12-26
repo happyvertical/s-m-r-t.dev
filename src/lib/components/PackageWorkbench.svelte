@@ -105,15 +105,9 @@
 			<div class="package-meta">
 				<span>{pkg.category}</span>
 				{#if pkg.status !== 'private'}<span>v{pkg.version}</span>{/if}
-				{#if pkg.status === 'new'}<span class="new">New</span>{/if}
+				<span class="readiness" data-readiness={pkg.readiness}>{pkg.readiness}</span>
 				{#if pkg.status === 'private'}<span>Source distribution</span>{/if}
 				{#if pkg.status === 'stub'}<span class="stub">{packageStatusLabels.stub}</span>{/if}
-				{#if pkg.status === 'experimental'}<span class="experimental"
-						>{packageStatusLabels.experimental}</span
-					>{/if}
-				{#if pkg.status === 'deprecated'}<span class="deprecated"
-						>{packageStatusLabels.deprecated}</span
-					>{/if}
 			</div>
 			<h1>{pkg.name}</h1>
 			<p>{pkg.summary}</p>
@@ -623,20 +617,30 @@
 		font-size: 0.64rem;
 	}
 
-	.package-meta span.new {
+	.package-meta span.readiness[data-readiness='Stable'] {
+		border-color: var(--site-ok);
+		background: var(--site-ok-soft);
+		color: var(--site-ok);
+		font-weight: 700;
+	}
+
+	.package-meta span.readiness[data-readiness='Preview'] {
 		border-color: var(--site-accent-strong);
 		background: var(--site-accent-soft);
+		color: var(--site-accent-strong);
+		font-weight: 700;
 	}
 
 	.package-meta span.stub,
-	.package-meta span.experimental {
+	.package-meta span.readiness[data-readiness='Experimental'] {
 		border-color: var(--site-warn);
 		background: var(--site-warn-soft);
 		color: var(--site-warn);
 		font-weight: 700;
 	}
 
-	.package-meta span.deprecated {
+	.package-meta span.readiness[data-readiness='Deprecated'],
+	.package-meta span.readiness[data-readiness='Internal'] {
 		border-color: var(--site-neutral);
 		background: var(--site-neutral-soft);
 		color: var(--site-neutral);

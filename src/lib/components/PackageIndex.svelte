@@ -103,13 +103,8 @@
 							<a href={`${backHref}/${pkg.slug}`}>
 								<div class="package-name">
 									<code>{pkg.name}</code>{#if pkg.status !== 'private'}<span>v{pkg.version}</span
-										>{/if}{#if pkg.status === 'new'}<em>New</em>{:else if pkg.status === 'stub'}<em
-											class="stub">{packageStatusLabels.stub}</em
-										>{:else if pkg.status === 'experimental'}<em class="experimental"
-											>{packageStatusLabels.experimental}</em
-										>{:else if pkg.status === 'deprecated'}<em class="deprecated"
-											>{packageStatusLabels.deprecated}</em
-										>{/if}
+										>{/if}<em class="readiness" data-readiness={pkg.readiness}>{pkg.readiness}</em
+									>{#if pkg.status === 'stub'}<em class="stub">{packageStatusLabels.stub}</em>{/if}
 								</div>
 								<p>{pkg.summary}</p>
 								<div class="package-shape">
@@ -357,14 +352,20 @@
 		font-weight: 750;
 	}
 
+	.package-name em.readiness[data-readiness='Stable'] {
+		background: var(--site-ok-soft);
+		color: var(--site-ok);
+	}
+
 	.package-name em.stub,
-	.package-name em.experimental {
+	.package-name em.readiness[data-readiness='Experimental'] {
 		background: var(--site-warn-soft);
 		box-shadow: inset 0 0 0 1px var(--site-warn);
 		color: var(--site-warn);
 	}
 
-	.package-name em.deprecated {
+	.package-name em.readiness[data-readiness='Deprecated'],
+	.package-name em.readiness[data-readiness='Internal'] {
 		background: var(--site-neutral-soft);
 		box-shadow: inset 0 0 0 1px var(--site-neutral);
 		color: var(--site-neutral);

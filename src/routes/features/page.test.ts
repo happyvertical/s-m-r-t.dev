@@ -38,6 +38,10 @@ describe('/features legacy redirect routes', () => {
 			expect(res.status).toBe(301);
 			if (`${item.section}/${item.id}` === 'grow/affiliates') {
 				expect(res.location).toBe('/docs/reference/packages/smrt-sales');
+			} else if (['grow/ads', 'grow/analytics'].includes(`${item.section}/${item.id}`)) {
+				expect(res.location).toBe('/domains/content-comms');
+			} else if (`${item.section}/${item.id}` === 'talk/support') {
+				expect(res.location).toBe('/domains/operations-modules');
 			} else {
 				expect(res.location).toMatch(/^\/domains\//);
 			}

@@ -106,6 +106,7 @@ const PROSE_PROPERTIES = new Set([
 	'playgroundNote',
 	'points',
 	'prerequisites',
+	'preview',
 	'private',
 	'problem',
 	'provenance',
