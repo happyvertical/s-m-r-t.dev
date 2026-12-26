@@ -5,7 +5,7 @@ import FrontControls from './FrontControls.svelte';
 afterEach(cleanup);
 
 describe('front page controls (#381)', () => {
-	it('offers BUILD, FEATURES, DOCS and the source, with no logo or search', () => {
+	it('offers BUILD, DOMAINS, DOCS and the source, with no logo or search', () => {
 		const { container } = render(FrontControls, {
 			props: {
 				count: 3,
@@ -19,7 +19,7 @@ describe('front page controls (#381)', () => {
 
 		expect([...nav.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([
 			'/build-a-boilerplate?features=a',
-			'/features',
+			'/domains',
 			'/docs'
 		]);
 		expect(nav.textContent).toContain('3');

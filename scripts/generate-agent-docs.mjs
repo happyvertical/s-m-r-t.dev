@@ -193,8 +193,8 @@ export async function generate(directory = 'build', check = false, source = sour
 	const sections = new Map(
 		[
 			'Stack overview',
-			'Features',
-			'Tools',
+			'Domains',
+			'Start and tools',
 			'Docs',
 			'Foundations',
 			'Capabilities',
@@ -213,20 +213,17 @@ export async function generate(directory = 'build', check = false, source = sour
 			? 'Packages'
 			: page.route.startsWith('/docs/reference/components/')
 				? 'Components'
-				: [
-							'features',
-							'tools',
-							'docs',
-							'foundations',
-							'capabilities',
-							'guides',
-							'tooling',
-							'reference'
-					  ].includes(family)
-					? family[0].toUpperCase() + family.slice(1)
-					: family === 'ui'
-						? 'UI'
-						: 'Stack overview';
+				: family === 'domains'
+					? 'Domains'
+					: ['start', 'tools', 'demo', 'build-a-boilerplate', 'playground'].includes(family)
+						? 'Start and tools'
+						: ['docs', 'foundations', 'capabilities', 'guides', 'tooling', 'reference'].includes(
+									family
+							  )
+							? family[0].toUpperCase() + family.slice(1)
+							: family === 'ui'
+								? 'UI'
+								: 'Stack overview';
 		if (!sections.has(section)) sections.set(section, []);
 		sections.get(section).push(page);
 	}

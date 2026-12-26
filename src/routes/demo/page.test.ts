@@ -29,7 +29,7 @@ describe('demo: the map flow (#361, moved to /demo in #397)', () => {
 			])
 		).toEqual([
 			['Build', '/build-a-boilerplate'],
-			['Features', '/features'],
+			['Domains', '/domains'],
 			['Docs', '/docs']
 		]);
 		// The licence and version are stated once, in the shell footer.

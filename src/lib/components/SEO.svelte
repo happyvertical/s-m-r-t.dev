@@ -20,7 +20,7 @@
 		title,
 		description,
 		url = SITE_ORIGIN,
-		image = siteUrl('/og-image.png'),
+		image = siteUrl('/smrt-og-light.png'),
 		type = 'website',
 		article
 	}: SEOProps = $props();

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { domains } from '$lib/data/domains';
 import { getPackage, packageStatusLabels, packages } from '$lib/data/packages';
 
 describe('package status', () => {
@@ -23,6 +24,33 @@ describe('package status', () => {
 		for (const pkg of packages) {
 			if (!pkg.status || pkg.status === 'stable') continue;
 			expect(packageStatusLabels[pkg.status]).toBeTruthy();
+		}
+	});
+
+	it('marks experimental and deprecated packages and states the M8 caveat on smrt-mcp-openai', () => {
+		for (const slug of ['smrt-approvals', 'smrt-ingestion', 'smrt-reactions', 'smrt-vault-relay']) {
+			const pkg = getPackage(slug);
+			expect(pkg?.status, slug).toBe('experimental');
+			expect(pkg?.notice?.variant, slug).toBe('warning');
+		}
+		const affiliates = getPackage('smrt-affiliates');
+		expect(affiliates?.status).toBe('deprecated');
+		expect(affiliates?.notice?.variant).toBe('deprecated');
+
+		const openai = getPackage('smrt-mcp-openai');
+		expect(openai?.status).toBe('preview');
+		expect(openai?.readiness).toBe('Preview');
+		expect(openai?.notice?.body).toContain('M8');
+		expect(getPackage('smrt-core')?.readiness).toBe('Stable');
+	});
+
+	it('keeps domain inventory readiness aligned with packages.ts', () => {
+		for (const domain of domains) {
+			for (const entry of domain.packageInventory) {
+				const pkg = getPackage(entry.slug);
+				if (!pkg) continue;
+				expect(entry.status, `${domain.slug}:${entry.slug}`).toBe(pkg.readiness);
+			}
 		}
 	});
 });

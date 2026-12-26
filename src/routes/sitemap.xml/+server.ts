@@ -5,8 +5,8 @@ import {
 	taskPath,
 	toolingPath
 } from '$lib/data/doc-moves';
+import { domainPath, domains } from '$lib/data/domains';
 import { capabilityGuides, foundationGuides } from '$lib/data/guides';
-import { featurePath, featureSectionPath, featureSections, features } from '$lib/data/features';
 import { packages } from '$lib/data/packages';
 import { referenceGuides } from '$lib/data/reference';
 import { taskGuides } from '$lib/data/task-guides';
@@ -21,9 +21,12 @@ const baseUrl = SITE_ORIGIN;
 
 const staticRoutes = [
 	{ path: '', priority: '1.0', changefreq: 'weekly' },
+	{ path: '/why-smrt', priority: '0.95', changefreq: 'weekly' },
+	{ path: '/domains', priority: '0.95', changefreq: 'weekly' },
+	{ path: '/start', priority: '0.95', changefreq: 'weekly' },
 	{ path: '/demo', priority: '0.7', changefreq: 'monthly' },
-	{ path: '/tools', priority: '0.9', changefreq: 'weekly' },
-	{ path: '/features', priority: '0.95', changefreq: 'weekly' },
+	{ path: '/tools', priority: '0.8', changefreq: 'weekly' },
+	{ path: '/brand', priority: '0.6', changefreq: 'monthly' },
 	{ path: '/docs', priority: '0.95', changefreq: 'weekly' },
 	{ path: '/docs/framework', priority: '0.95', changefreq: 'weekly' },
 	{ path: '/docs/framework/agents', priority: '0.95', changefreq: 'weekly' },
@@ -47,16 +50,15 @@ function entry(path: string, priority: string, changefreq: string): string {
 export const GET: RequestHandler = () => {
 	const urls = [
 		...staticRoutes.map((route) => entry(route.path, route.priority, route.changefreq)),
+		...domains.map((domain) => entry(domainPath(domain.slug), '0.9', 'weekly')),
 		...foundationGuides.map((guide) => entry(foundationPath(guide), '0.8', 'monthly')),
 		...capabilityGuides.map((guide) => entry(capabilityPath(guide), '0.85', 'weekly')),
-		...featureSections.map((section) => entry(featureSectionPath(section), '0.9', 'monthly')),
-		...features.map((item) => entry(featurePath(item), '0.85', 'monthly')),
 		...taskGuides.map((guide) => entry(taskPath(guide), '0.85', 'monthly')),
 		...toolingGuides.map((guide) => entry(toolingPath(guide), '0.8', 'monthly')),
 		...referenceGuides.map((guide) => entry(referencePath(guide), '0.75', 'monthly')),
-		// /packages*, /faq, /blocks* and every pre-#365 path outside /docs are redirects to
-		// these URLs and are intentionally absent here — a sitemap must not list a
-		// redirecting URL.
+		// /features*, /packages*, /faq, /blocks* and every pre-#365 path outside /docs are
+		// redirects to canonical URLs and are intentionally absent here — a sitemap must not list
+		// a redirecting URL.
 		entry('/docs/reference/api', '0.8', 'monthly'),
 		entry('/docs/reference/faq', '0.6', 'monthly'),
 		entry('/docs/reference/evidence', '0.6', 'monthly'),

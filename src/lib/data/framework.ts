@@ -151,7 +151,7 @@ export const frameworkTopics: FrameworkTopic[] = [
 		],
 		related: [
 			{ label: 'Start from smrt-start', href: '/docs/getting-started/smrt-start' },
-			{ label: 'Features', href: '/features' },
+			{ label: 'Domains', href: '/domains' },
 			{ label: 'Model-aware UI', href: '/docs/ui' }
 		],
 		sources: [

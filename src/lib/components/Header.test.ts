@@ -30,13 +30,13 @@ describe('application bar', () => {
 		const nav = screen.getByRole('navigation', { name: 'Primary navigation' });
 		const links = within(nav).getAllByRole('link');
 
-		// Sentence case in the markup, and no CSS transform changes it (#397).
-		expect(links.map((link) => link.textContent)).toEqual(['Docs', 'Features', 'Tools', 'Demo']);
+		// Sentence case in the markup, and no CSS transform changes it.
+		expect(links.map((link) => link.textContent)).toEqual(['Why smrt', 'Domains', 'Start', 'Docs']);
 		expect(links.map((link) => link.getAttribute('href'))).toEqual([
-			'/docs',
-			'/features',
-			'/tools',
-			'/demo'
+			'/why-smrt',
+			'/domains',
+			'/start',
+			'/docs'
 		]);
 		expect(readFileSync('src/lib/components/Header.svelte', 'utf8')).not.toContain(
 			'text-transform'
@@ -54,7 +54,7 @@ describe('application bar', () => {
 	});
 
 	it('offers the docs panel toggle only inside Docs (#365)', () => {
-		render(Harness, { props: { pathname: '/features/assistant' } });
+		render(Harness, { props: { pathname: '/domains/agent-integration' } });
 		expect(
 			screen.queryByRole('button', { name: 'Sections: open documentation navigation' })
 		).toBeNull();

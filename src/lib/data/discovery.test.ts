@@ -11,33 +11,26 @@ const llms = readFileSync('scripts/agent-docs/source.txt', 'utf8').replaceAll(
 );
 
 describe('Why smrt discovery surfaces', () => {
-	it('uses the canonical homepage in navigation, search, and the sitemap', async () => {
-		// The homepage is not a docs page (#365), so it is registered for the
-		// palette only, outside the docs panel.
-		const why = searchItems.filter((item) => item.href === '/');
+	it('registers the canonical 4-door pages in navigation, search, and the sitemap', async () => {
+		const home = searchItems.filter((item) => item.href === '/');
+		const whySmrt = searchItems.filter((item) => item.href === '/why-smrt');
 
-		expect(why).toHaveLength(1);
-		expect(why[0]?.label).toBe('Home');
-		expect(why[0]?.keywords).toEqual(
+		expect(home).toHaveLength(1);
+		expect(home[0]?.label).toBe('Home');
+		expect(home[0]?.keywords).toEqual(
 			expect.arrayContaining(['SAADL', 'Software as Agentic Domain Logic'])
 		);
+		expect(whySmrt).toHaveLength(1);
+		expect(whySmrt[0]?.label).toBe('Why smrt');
 		expect(searchDocs('home')[0]).toMatchObject({
 			label: 'Home',
 			href: '/',
 			kind: 'page'
 		});
-		// The visible nav label moved from "Why smrt?" to "Home", but the old
-		// queries stay discoverable via keywords so a returning visitor's habit
-		// still works.
-		// The old hyphenated spelling still finds the page (built from parts so
-		// the product-name guard does not flag this file).
 		const oldName = ['s', 'm', 'r', 't'].join('-');
 		expect(searchDocs(oldName)[0]).toMatchObject({ label: 'Home', href: '/' });
-		expect(searchDocs(`why ${oldName}`)[0]).toMatchObject({ label: 'Home', href: '/' });
-		expect(searchDocs('why smrt')[0]).toMatchObject({ label: 'Home', href: '/' });
-		expect(searchDocs('why smrt')[0]).toMatchObject({ label: 'Home', href: '/' });
-		// The visible H1 ("The smrt application stack") and the lede's subject
-		// are registered as keywords so the page's own words find it.
+		expect(searchDocs(`why ${oldName}`)[0]).toMatchObject({ label: 'Why smrt', href: '/why-smrt' });
+		expect(searchDocs('why smrt')[0]).toMatchObject({ label: 'Why smrt', href: '/why-smrt' });
 		expect(searchDocs('application stack')[0]).toMatchObject({ label: 'Home', href: '/' });
 		expect(searchDocs('agentic software')[0]).toMatchObject({ label: 'Home', href: '/' });
 		expect(searchDocs('features map')[0]).toMatchObject({ label: 'Demo', href: '/demo' });
@@ -45,21 +38,23 @@ describe('Why smrt discovery surfaces', () => {
 
 		const sitemapXml = await (await sitemap({} as never)).text();
 		expect(sitemapXml).toContain(`<loc>${SITE_ORIGIN}</loc>`);
-		expect(sitemapXml).not.toContain('/why-smrt');
+		expect(sitemapXml).toContain(`<loc>${SITE_ORIGIN}/why-smrt</loc>`);
+		expect(sitemapXml).toContain(`<loc>${SITE_ORIGIN}/domains</loc>`);
+		expect(sitemapXml).toContain(`<loc>${SITE_ORIGIN}/start</loc>`);
+		expect(sitemapXml).not.toContain(`<loc>${SITE_ORIGIN}/features</loc>`);
 	});
 
 	it('publishes the thesis, canonical technical routes, and runtime boundary for crawlers', () => {
-		// The lede is the quotable paragraph: the same text as the homepage SEO
-		// description, and it names the three doors and the features -> sections
-		// shape of the site (#361, #366).
 		expect(llms).toContain(
 			'> smrt is an MIT-licensed TypeScript stack for agentic software that people and agents use through the same screens, rules and permissions.'
 		);
-		expect(llms).toContain('four doors: Docs, Features, Tools and Demo');
-		expect(llms).toContain('nine groups');
-		expect(llms).toContain('assembles a working mock-up for a kind of business');
+		expect(llms).toContain('four doors: Why smrt, Domains, Start and Docs');
+		expect(llms).toContain('seven capability areas');
 		expect(llms).not.toMatch(/\bblocks?\b/i);
 		expect(llms).not.toContain('Build a boilerplate');
+		expect(llms).toContain(SITE_ORIGIN + '/why-smrt');
+		expect(llms).toContain(SITE_ORIGIN + '/domains');
+		expect(llms).toContain(SITE_ORIGIN + '/start');
 		expect(llms).toContain(SITE_ORIGIN + '/build-a-boilerplate');
 		expect(llms).toContain(SITE_ORIGIN + '/docs —');
 		expect(llms).toContain(SITE_ORIGIN + '/docs/framework/agents');

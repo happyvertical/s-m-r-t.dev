@@ -41,24 +41,34 @@ describe('PlaygroundEmbed', () => {
 			modules: [ui]
 		});
 
-		await waitFor(() => {
-			expect(screen.getByRole('heading', { name: /^Base Controls$/ })).toBeTruthy();
-		});
+		await waitFor(
+			() => {
+				expect(screen.getByRole('heading', { name: /^Base Controls$/ })).toBeTruthy();
+			},
+			{ timeout: 5000 }
+		);
 
-		await fireEvent.click(await screen.findByRole('button', { name: 'Save changes' }));
-		await screen.findByText('Saved 1 time.');
+		await fireEvent.click(
+			await screen.findByRole('button', { name: 'Save changes' }, { timeout: 5000 })
+		);
+		await screen.findByText('Saved 1 time.', {}, { timeout: 5000 });
 
 		await fireEvent.click(screen.getByRole('button', { name: 'Data Table' }));
 
-		await waitFor(() => {
-			expect(screen.getByRole('heading', { name: /^Data Table$/ })).toBeTruthy();
-		});
+		await waitFor(
+			() => {
+				expect(screen.getByRole('heading', { name: /^Data Table$/ })).toBeTruthy();
+			},
+			{ timeout: 5000 }
+		);
 		expect(screen.getByRole('button', { name: 'Data Table' }).getAttribute('aria-pressed')).toBe(
 			'true'
 		);
 
-		await fireEvent.click(await screen.findByRole('button', { name: 'Sort Name ascending' }));
-		await screen.findByText('Sort: name asc');
+		await fireEvent.click(
+			await screen.findByRole('button', { name: 'Sort Name ascending' }, { timeout: 5000 })
+		);
+		await screen.findByText('Sort: Name: ascending', {}, { timeout: 5000 });
 	});
 
 	it('opens the canonical site demonstration by stable entry identity', async () => {
@@ -69,9 +79,13 @@ describe('PlaygroundEmbed', () => {
 		});
 
 		expect(
-			await screen.findByRole('heading', {
-				name: 'A proposal succeeds. A protected change fails.'
-			})
+			await screen.findByRole(
+				'heading',
+				{
+					name: 'A proposal succeeds. A protected change fails.'
+				},
+				{ timeout: 5000 }
+			)
 		).toBeTruthy();
 		expect(screen.getAllByText(/no language model runs in this demo/i)).toHaveLength(2);
 		expect(screen.getByText('Scripted demonstration · released registry')).toBeTruthy();

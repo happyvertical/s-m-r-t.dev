@@ -1,6 +1,7 @@
 /**
- * The site's own smrt-ui theme (#401): pine green primary, brass secondary,
- * over warm neutral paper in light and green-black in dark.
+ * The site's own smrt-ui theme adopting the official smrt Design Pack (#446):
+ * charcoal-gold palette (`#f5ecdc`/`#171311` grounds, `#8a5300`/`#f2a817`
+ * accents) paired with Space Grotesk, Inter, and JetBrains Mono.
  *
  * This is the app-level mechanism smrt-ui documents (`createTheme()` plus
  * `registerTheme()`, then `<ThemeProvider preset={id}>`), so every smrt-ui
@@ -26,30 +27,26 @@ import type {
 
 export const SITE_THEME_ID = 'smrt-site';
 
-/** Pine as a fill takes white text in both schemes; as text it is `primary`. */
-export const PINE = '#1d6a3c';
-/** Pine bright enough to read on the dark surfaces. */
-export const PINE_BRIGHT = '#22b35e';
-/** Brass: decoration, and text on dark surfaces only. */
-export const BRASS = '#d4a017';
-/** Brass darkened until it reads as text on the light surfaces. */
-export const BRASS_INK = '#7a5900';
+/** Design Pack charcoal-gold accents (`brand/tokens.json`). */
+export const GOLD_INK = '#8a5300';
+export const GOLD = '#f2a817';
+export const GOLD_SOFT = '#f8cf7a';
+export const CHARCOAL_INK = '#6b4000';
 
-const DISPLAY_FONT = 'Gabarito, "Avenir Next", "Segoe UI", sans-serif';
-const BODY_FONT = 'Inter, -apple-system, "Segoe UI", Roboto, sans-serif';
-const MONO_FONT = '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace';
+const DISPLAY_FONT = "'Space Grotesk', system-ui, sans-serif";
+const BODY_FONT = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
+const MONO_FONT = "'JetBrains Mono', ui-monospace, Menlo, monospace";
 
 const light: ColorPalette = {
-	primary: PINE,
+	primary: GOLD_INK,
 	onPrimary: '#ffffff',
-	// Containers are neutral, not a green tint: the palette has no pastels.
-	primaryContainer: '#e4e9e2',
-	onPrimaryContainer: '#14502c',
+	primaryContainer: '#efe0c6',
+	onPrimaryContainer: '#241812',
 
-	secondary: BRASS_INK,
+	secondary: CHARCOAL_INK,
 	onSecondary: '#ffffff',
-	secondaryContainer: '#e9ebe6',
-	onSecondaryContainer: '#17201f',
+	secondaryContainer: '#eee3d0',
+	onSecondaryContainer: '#241812',
 
 	tertiary: '#0d5a6e',
 	onTertiary: '#ffffff',
@@ -61,12 +58,12 @@ const light: ColorPalette = {
 	infoContainer: '#e3e9ea',
 	onInfoContainer: '#0a4453',
 
-	error: '#b3261e',
+	error: '#a8241d',
 	onError: '#ffffff',
 	errorContainer: '#f6e1de',
 	onErrorContainer: '#6b1109',
 
-	warning: '#8f5600',
+	warning: '#854f00',
 	onWarning: '#ffffff',
 	warningContainer: '#f3e8d2',
 	onWarningContainer: '#5c3800',
@@ -76,47 +73,42 @@ const light: ColorPalette = {
 	successContainer: '#e0eae2',
 	onSuccessContainer: '#14502c',
 
-	surface: '#ffffff',
-	onSurface: '#17201f',
-	surfaceVariant: '#f1f2ee',
-	onSurfaceVariant: '#5b6664',
-	surfaceContainer: '#f1f2ee',
-	surfaceContainerLow: '#f7f8f4',
-	surfaceContainerHigh: '#e9ebe6',
-	surfaceContainerHighest: '#e1e4de',
-	surfaceContainerLowest: '#ffffff',
-	surfaceDim: '#e4e7e1',
-	surfaceBright: '#ffffff',
+	surface: '#fcf6ea',
+	onSurface: '#4a3b30',
+	surfaceVariant: '#f1e6d2',
+	onSurfaceVariant: '#66574a',
+	surfaceContainer: '#f1e6d2',
+	surfaceContainerLow: '#f8f0e2',
+	surfaceContainerHigh: '#ede1cc',
+	surfaceContainerHighest: '#e8dac2',
+	surfaceContainerLowest: '#fffaf0',
+	surfaceDim: '#ebe0cc',
+	surfaceBright: '#fffaf0',
 
-	background: '#fafaf7',
-	onBackground: '#17201f',
+	background: '#f5ecdc',
+	onBackground: '#241812',
 
-	// `outline` is a control boundary (3:1 on every light surface);
-	// `outlineVariant` is the hairline.
-	outline: '#737d7a',
-	outlineVariant: '#dfe3de',
+	outline: '#7c6b5b',
+	outlineVariant: '#d3c3a8',
 
-	inverseSurface: '#17201f',
-	inverseOnSurface: '#f1f2ee',
-	inversePrimary: PINE_BRIGHT,
+	inverseSurface: '#241812',
+	inverseOnSurface: '#f5ecdc',
+	inversePrimary: GOLD,
 
-	shadow: 'rgba(16, 24, 23, 0.24)',
-	scrim: 'rgba(0, 0, 0, 0.5)'
+	shadow: 'rgba(36, 24, 18, 0.2)',
+	scrim: 'rgba(23, 19, 17, 0.5)'
 };
 
 const dark: ColorPalette = {
-	// White on the bright pine is under 3:1, so the dark scheme's primary pair
-	// is bright pine under near-black ink. The pine fill with white text is the
-	// site's own `--site-fill` pair in variables.css.
-	primary: PINE_BRIGHT,
-	onPrimary: '#04170b',
-	primaryContainer: '#12301d',
-	onPrimaryContainer: '#86e0a6',
+	primary: GOLD,
+	onPrimary: '#171311',
+	primaryContainer: '#3b2810',
+	onPrimaryContainer: GOLD_SOFT,
 
-	secondary: BRASS,
-	onSecondary: '#1c1400',
-	secondaryContainer: '#27332f',
-	onSecondaryContainer: '#e9efed',
+	secondary: GOLD_SOFT,
+	onSecondary: '#171311',
+	secondaryContainer: '#2f2720',
+	onSecondaryContainer: '#fbf3ea',
 
 	tertiary: '#7fd3ea',
 	onTertiary: '#04212a',
@@ -128,45 +120,45 @@ const dark: ColorPalette = {
 	infoContainer: '#0f2c35',
 	onInfoContainer: '#b6e6f3',
 
-	error: '#ff7a70',
+	error: '#ff8a80',
 	onError: '#2a0a07',
 	errorContainer: '#3a1512',
 	onErrorContainer: '#ffc9c4',
 
 	warning: '#f0b429',
-	onWarning: '#1c1400',
+	onWarning: '#171311',
 	warningContainer: '#33270a',
 	onWarningContainer: '#f7d98a',
 
-	success: PINE_BRIGHT,
+	success: '#59c983',
 	onSuccess: '#04170b',
 	successContainer: '#12301d',
 	onSuccessContainer: '#86e0a6',
 
-	surface: '#141c1b',
-	onSurface: '#e9efed',
-	surfaceVariant: '#1a2422',
-	onSurfaceVariant: '#9aa8a5',
-	surfaceContainer: '#1a2422',
-	surfaceContainerLow: '#111817',
-	surfaceContainerHigh: '#1f2a28',
-	surfaceContainerHighest: '#27332f',
-	surfaceContainerLowest: '#0a0f0e',
-	surfaceDim: '#0d1312',
-	surfaceBright: '#2a3733',
+	surface: '#211b18',
+	onSurface: '#d2c6ba',
+	surfaceVariant: '#27201c',
+	onSurfaceVariant: '#a6988c',
+	surfaceContainer: '#27201c',
+	surfaceContainerLow: '#1b1614',
+	surfaceContainerHigh: '#2d2520',
+	surfaceContainerHighest: '#342b25',
+	surfaceContainerLowest: '#110e0c',
+	surfaceDim: '#171311',
+	surfaceBright: '#3b312a',
 
-	background: '#0d1312',
-	onBackground: '#e9efed',
+	background: '#171311',
+	onBackground: '#fbf3ea',
 
-	outline: '#73807d',
-	outlineVariant: '#27332f',
+	outline: '#8c7d70',
+	outlineVariant: '#40352e',
 
-	inverseSurface: '#e9efed',
-	inverseOnSurface: '#17201f',
-	inversePrimary: PINE,
+	inverseSurface: '#fbf3ea',
+	inverseOnSurface: '#241812',
+	inversePrimary: GOLD_INK,
 
 	shadow: 'rgba(0, 0, 0, 0.8)',
-	scrim: 'rgba(0, 0, 0, 0.7)'
+	scrim: 'rgba(0, 0, 0, 0.72)'
 };
 
 const display = (size: string, lineHeight: string, tracking: string) => ({
@@ -184,7 +176,7 @@ const body = (size: string, lineHeight: string, weight: string, tracking = '0') 
 	fontFamily: 'var(--smrt-font-family)'
 });
 
-/** Gabarito for display and headlines, Inter below them. */
+/** Space Grotesk for display and headlines, Inter below them. */
 const typography: TypographyScale = {
 	displayLarge: display('3.5rem', '1.02', '-0.03em'),
 	displayMedium: display('2.75rem', '1.04', '-0.03em'),
@@ -212,8 +204,6 @@ export const siteTheme: Theme = {
 		light,
 		dark,
 		typography,
-		// Written out so `--smrt-surface-sunken` is the approved sunken colour;
-		// derived, it would be the lowest container, darker than the page in dark.
 		surfaces: {
 			light: {
 				ground: light.background,
@@ -234,7 +224,6 @@ export const siteTheme: Theme = {
 		},
 		fontFamily: BODY_FONT
 	}),
-	// `createTheme()` has no option for the mono face; `Theme` does.
 	fontFamilyMono: MONO_FONT
 };
 

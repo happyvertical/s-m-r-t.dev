@@ -22,8 +22,9 @@ import {
 	toolingPath
 } from '$lib/data/doc-moves';
 import { capabilityGuides, foundationGuides, type Guide } from '$lib/data/guides';
+import { domainPath, domains } from '$lib/data/domains';
 import { interactionContent } from '$lib/data/interaction';
-import { docsNavigation, featureNavigation, searchItems } from '$lib/data/navigation';
+import { docsNavigation, domainNavigation, searchItems } from '$lib/data/navigation';
 import { packages } from '$lib/data/packages';
 import { referenceGuides } from '$lib/data/reference';
 import { taskGuides } from '$lib/data/task-guides';
@@ -61,9 +62,8 @@ const groupByHref = new Map<string, string>([
 	...docsNavigation.flatMap((group) =>
 		group.items.map((item) => [item.href, group.label] as const)
 	),
-	// Feature showcases (#361) sit outside the docs panel; their section is the breadcrumb.
-	...featureNavigation.flatMap((group) =>
-		group.items.map((item) => [item.href, `Features · ${group.label}`] as const)
+	...domainNavigation.flatMap((group) =>
+		group.items.map((item) => [item.href, group.label] as const)
 	)
 ]);
 
@@ -220,9 +220,21 @@ function dedupe(entries: SearchEntry[]): SearchEntry[] {
 	});
 }
 
+const domainSectionEntries: SearchEntry[] = domains.flatMap((domain) =>
+	domain.sections.map((section) => ({
+		label: section.title,
+		href: `${domainPath(domain.slug)}#${toAnchorId(section.title)}`,
+		breadcrumb: `Domains · ${domain.navTitle}`,
+		description: section.summary,
+		keywords: [...section.packages, ...section.points],
+		kind: 'section' as const
+	}))
+);
+
 export const searchEntries: SearchEntry[] = dedupe([
 	...pageEntries,
 	...sectionEntries,
+	...domainSectionEntries,
 	...landingEntries,
 	...packageEntries
 ]);
