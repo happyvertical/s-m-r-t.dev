@@ -72,7 +72,7 @@ configuration in `infra/`. See [infra/README.md](infra/README.md).
 
 ### Release reference
 
-The invoice-email reference is built from exact, lockfile-integrity-pinned
+The invoice-email and workbook-import references are built from exact, lockfile-integrity-pinned
 smrt and SDK packages. The site verifies Node can resolve the public runtime exports and typechecks the
 displayed examples and their declarations without loading package runtime code. The generated data feeds the reference route, package-page links, site
 search, sitemap, and the HTML-based agent exports.
@@ -89,9 +89,9 @@ available for 72 hours.
 The invoice reference covers selected bindings from the site's installed
 releases. The SDK workbook reference reads the exact pinned public JSON export
 of `@happyvertical/sdk-mcp` and checks its digest and release-pinned evidence.
-The [smrt release evidence](https://github.com/happyvertical/smrt/issues/4914)
-will supply the application-import reference after a compatible artifact is
-published and verified from a frozen install. The current project’s dependency tree and the connected host’s
+The [smrt workbook import reference](https://smrt.happyvertical.com/docs/reference/smrt-workbook-import) verifies
+the exact pinned release catalog from `@happyvertical/smrt-cli` against
+`@happyvertical/smrt-spreadsheets/import`. The current project’s dependency tree and the connected host’s
 permissions remain the sources for project and runtime availability.
 
 A failed reference or artifact check stops the build before deployment, leaving

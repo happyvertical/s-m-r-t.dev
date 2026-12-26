@@ -127,6 +127,9 @@ const guideFamily = new Map<string, string>([
 	['terminology', 'terminology'],
 	['versions', 'versions'],
 	['have-sdk', 'api'],
+	['invoice-email', 'api'],
+	['sdk-xlsx-workbook', 'api'],
+	['smrt-workbook-import', 'api'],
 	['ai-and-retrieval', 'api'],
 	['testing', 'api']
 ]);

@@ -96,6 +96,9 @@ importers:
       '@happyvertical/smrt-cli':
         specifier: 0.80.12
         version: 0.80.12(@aws-sdk/client-sqs@3.1045.0)(@google-cloud/tasks@6.2.1)(@happyvertical/speech@0.126.5(@huggingface/transformers@4.3.1(@types/node@26.2.0)))(@huggingface/transformers@4.3.1(@types/node@26.2.0))(@mlc-ai/web-llm@0.2.86)(@modelcontextprotocol/sdk@1.29.0(@cfworker/json-schema@4.1.1)(zod@4.6.7))(@sveltejs/kit@2.50.1(@opentelemetry/api@1.9.0)(@sveltejs/vite-plugin-svelte@7.3.0(svelte@5.57.1(@typescript-eslint/types@8.69.0))(vite@7.3.8(@types/node@26.2.0)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.1(@typescript-eslint/types@8.69.0))(typescript@5.9.3)(vite@7.3.8(@types/node@26.2.0)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(@types/node@26.2.0)(@xenova/transformers@2.17.2)(bull@4.16.5)(bullmq@5.76.6)(pdfjs-dist@6.2.108)(svelte@5.57.1(@typescript-eslint/types@8.69.0))(typescript@5.9.3)(vite@7.3.8(@types/node@26.2.0)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1))(ws@8.23.4)(zod@4.6.7)
+      '@happyvertical/smrt-spreadsheets':
+        specifier: 0.80.12
+        version: 0.80.12
       '@sveltejs/adapter-auto':
         specifier: ^7.0.1
         version: 7.0.1(@sveltejs/kit@2.50.1(@opentelemetry/api@1.9.0)(@sveltejs/vite-plugin-svelte@7.3.0(svelte@5.57.1(@typescript-eslint/types@8.69.0))(vite@7.3.8(@types/node@26.2.0)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))(svelte@5.57.1(@typescript-eslint/types@8.69.0))(typescript@5.9.3)(vite@7.3.8(@types/node@26.2.0)(jiti@2.7.0)(terser@5.49.0)(tsx@4.23.15)(yaml@2.9.1)))
@@ -1206,6 +1209,10 @@ packages:
     resolution: {integrity: sha512-yvaZG2D38UjLl+B0Vas6QY8Tw1c6NU9J3mlDyPaNwFu2BPwTfn36eDawCq/n4Rfj6QJzq0O4G1BmIkdxHl097g==}
     hasBin: true
 
+  '@happyvertical/files@0.126.6':
+    resolution: {integrity: sha512-qNWrvEFlmPhWqGScMI/52WGNeWakWvxVWxqiM2ZJrifVGgXJ1HVR2TXwW2l1LDIYG5bBjehfGQiNzLfKPJWYVg==}
+    hasBin: true
+
   '@happyvertical/geo@0.126.5':
     resolution: {integrity: sha512-BiEyacIaUi1QvlVY4760Bkb7IOKFdYKaVxQtJPzfEkdgh/RMmXm5boIepGkCSdJfJihU0w8bDoAnk/1F/Ectag==}
     hasBin: true
@@ -1586,6 +1593,9 @@ packages:
   '@happyvertical/smrt-secrets@0.80.12':
     resolution: {integrity: sha512-Y7yc96q5tFW4ztP8S3on18ZM1AIaEYOS7WylRwv+xVW6E2vvZkxYld1m0aSe9USpFqAGpuXY1V4QUAdbj1p2iQ==}
 
+  '@happyvertical/smrt-spreadsheets@0.80.12':
+    resolution: {integrity: sha512-BoExyAW17HtuYxVCccpGP0bCJYjVorNCGBRFhAewLxg8bVWOOnu/okHv0SrULl1Q4R/2fY2T5hG2Id2iKPnQGg==}
+
   '@happyvertical/smrt-subscriptions@0.80.12':
     resolution: {integrity: sha512-tWXMKRTRWIxk4zqqEz7Pv5euWdGQCq/K0fL1n09Li+K/Vh2nNnqpNrZNFOp/K3NMuhl07OL/bZqHg4SKpRam9g==}
     peerDependencies:
@@ -1695,6 +1705,9 @@ packages:
       cloakbrowser:
         optional: true
 
+  '@happyvertical/spreadsheets@0.126.6':
+    resolution: {integrity: sha512-OSERCXD5ETBBP9ByNn2SaisozLuXconkXYMkUw80Gc48SMbwYiF/LC3PJkCynkEsIL/f8UQswMNBP1iJLMNYCw==}
+
   '@happyvertical/sql@0.126.5':
     resolution: {integrity: sha512-w2JJZEVRVyQ5FN8gOAT8ACEUIbhhFWdBiHYJaXMFqbZfHqMelkyhqNd4KO0AJPjIOr+y5mV2ZLAKU4pduOsPZA==}
     hasBin: true
@@ -1720,6 +1733,10 @@ packages:
 
   '@happyvertical/utils@0.126.5':
     resolution: {integrity: sha512-40Iuj65oxC8AX7qhnCuQGW5rKySWkoOYpeEKYnzZ2CHCfjmFN1m96lrY+pQQKVUagAK+Wg2smnH1s6RCm66NsQ==}
+    hasBin: true
+
+  '@happyvertical/utils@0.126.6':
+    resolution: {integrity: sha512-A9F3+LE8hs3ls46COONA5MoMf+w95DdX4NMLF2gW5S55KTjBjWc6vBAH9ETD/WFaYtLe4fWb88wLuaJ6xEAYNQ==}
     hasBin: true
 
   '@happyvertical/utils@0.80.6':
@@ -4731,6 +4748,9 @@ packages:
 
   fflate@0.7.5:
     resolution: {integrity: sha512-QieYf//cis6ywHNi5qW1+PXPQ4bC+XVJAtS4AXIML8P76GroEiOxm/oQtn1f02UkJY1+KsXMJcC+R2v/Eg4G3g==}
+
+  fflate@0.8.3:
+    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
 
   figlet@1.11.4:
     resolution: {integrity: sha512-ZU41480OncL+NVLQrT0GVnbO0COL24sLSrzksioDgunmdJNYEUxhJJZ4Y3x1csN8XXqN5OcCZTLG8lKdquNyfQ==}
@@ -9037,6 +9057,15 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@happyvertical/files@0.126.6':
+    dependencies:
+      '@aws-sdk/client-s3': 3.1116.0
+      '@googleapis/drive': 25.0.0
+      '@happyvertical/utils': 0.126.6
+      google-auth-library: 11.4.1
+    transitivePeerDependencies:
+      - supports-color
+
   '@happyvertical/geo@0.126.5(@opentelemetry/api@1.9.0)':
     dependencies:
       '@googlemaps/google-maps-services-js': 3.4.2
@@ -10543,6 +10572,20 @@ snapshots:
       - ws
       - zod
 
+  '@happyvertical/smrt-spreadsheets@0.80.12':
+    dependencies:
+      '@happyvertical/spreadsheets': 0.126.6
+      '@happyvertical/sql': 0.126.5
+    transitivePeerDependencies:
+      - '@electric-sql/pglite'
+      - '@russellthehippo/honker-node'
+      - '@sqliteai/sqlite-vector'
+      - bufferutil
+      - encoding
+      - pg-native
+      - supports-color
+      - utf-8-validate
+
   '@happyvertical/smrt-subscriptions@0.80.12(@happyvertical/speech@0.126.5(@huggingface/transformers@4.3.1(@types/node@26.2.0)))(@huggingface/transformers@4.3.1(@types/node@26.2.0))(@mlc-ai/web-llm@0.2.86)(@modelcontextprotocol/sdk@1.29.0(@cfworker/json-schema@4.1.1)(zod@4.6.7))(@xenova/transformers@2.17.2)(pdfjs-dist@6.2.108)(svelte@5.57.1(@typescript-eslint/types@8.69.0))(typescript@5.9.3)(ws@8.23.4)(zod@4.6.7)':
     dependencies:
       '@happyvertical/smrt-core': 0.80.12(@huggingface/transformers@4.3.1(@types/node@26.2.0))(@mlc-ai/web-llm@0.2.86)(@modelcontextprotocol/sdk@1.29.0(@cfworker/json-schema@4.1.1)(zod@4.6.7))(@xenova/transformers@2.17.2)(ws@8.23.4)(zod@4.6.7)
@@ -10811,6 +10854,13 @@ snapshots:
       - supports-color
       - utf-8-validate
 
+  '@happyvertical/spreadsheets@0.126.6':
+    dependencies:
+      '@happyvertical/files': 0.126.6
+      fflate: 0.8.3
+    transitivePeerDependencies:
+      - supports-color
+
   '@happyvertical/sql@0.126.5':
     dependencies:
       '@duckdb/node-api': 1.4.3-r.3
@@ -10841,6 +10891,14 @@ snapshots:
       uuid: 13.0.2
 
   '@happyvertical/utils@0.126.5':
+    dependencies:
+      '@paralleldrive/cuid2': 3.3.0
+      '@types/pluralize': 0.0.33
+      date-fns: 4.4.0
+      pluralize: 8.0.0
+      uuid: 13.0.2
+
+  '@happyvertical/utils@0.126.6':
     dependencies:
       '@paralleldrive/cuid2': 3.3.0
       '@types/pluralize': 0.0.33
@@ -13814,6 +13872,8 @@ snapshots:
   fflate@0.7.3: {}
 
   fflate@0.7.5: {}
+
+  fflate@0.8.3: {}
 
   figlet@1.11.4:
     dependencies:

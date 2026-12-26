@@ -326,8 +326,10 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
 		const data = path.join(root, 'src/lib/data');
 		const check = process.argv.includes('--check');
 		const sdk = generateSdkReference(root);
+		const smrtWorkbook = generateSmrtWorkbookReference(root);
 		writeReference(path.join(data, 'release-reference.generated.json'), generate(), check);
 		writeReference(path.join(data, 'sdk-reference.generated.json'), sdk, check);
+		writeReference(path.join(data, 'smrt-workbook-reference.generated.json'), smrtWorkbook, check);
 	} catch (error) {
 		console.error(error.message);
 		process.exitCode = 1;

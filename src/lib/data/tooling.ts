@@ -1,5 +1,9 @@
 import type { Guide } from '$lib/data/guides';
-import { releaseReferencePath, sdkReferencePath } from '$lib/release-reference';
+import {
+	releaseReferencePath,
+	sdkReferencePath,
+	smrtWorkbookReferencePath
+} from '$lib/release-reference';
 
 /**
  * Released smrt version every claim in this section was verified against.
@@ -93,6 +97,7 @@ export const toolingGuides: Guide[] = [
 					'Start with the task in site search. For invoice email, open the release reference. Use the persona messaging service to send through a configured route, the SDK email client to inspect the underlying transport, and the Commerce invoice operation to record successful delivery.',
 				links: [
 					{ label: 'Invoice email release reference', href: releaseReferencePath },
+					{ label: 'Workbook import release reference', href: smrtWorkbookReferencePath },
 					{ label: 'SDK workbook release reference', href: sdkReferencePath }
 				]
 			},
@@ -101,7 +106,7 @@ export const toolingGuides: Guide[] = [
 				intro:
 					'From the app directory, use pnpm why for the owning package. Read the installed package exports and declarations, then typecheck the import in the app. An app with no matching dependency can still use the release reference to choose which package to install.',
 				lang: 'bash',
-				code: 'pnpm why @happyvertical/smrt-messages\npnpm why @happyvertical/email\npnpm why @happyvertical/smrt-commerce\npnpm why @happyvertical/spreadsheets'
+				code: 'pnpm why @happyvertical/smrt-messages\npnpm why @happyvertical/email\npnpm why @happyvertical/smrt-commerce\npnpm why @happyvertical/smrt-spreadsheets\npnpm why @happyvertical/spreadsheets'
 			},
 			{
 				title: 'Check current tool permissions',

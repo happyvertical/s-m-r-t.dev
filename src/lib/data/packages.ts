@@ -724,6 +724,10 @@ export const packages: SmrtPackage[] = [
 				{
 					title: 'Move a model or close its surface without a subclass',
 					body: 'A class that moves between packages declares its old qualified names in previousQualifiedNames, and lookups by the old name keep resolving. smrt db:migrate-qualified-names rewrites stored names on request. ObjectRegistry.registerOverride closes the generated API, MCP, or CLI surface of a package model, or makes its tenancy required, at startup. Only complete closures are supported; reopening throws. The browser entry builds and evaluates without Node-only modules.'
+				},
+				{
+					title: 'Worker and HTTP leaf entries',
+					body: 'Use ./app-engine for worker processes that need core bindings without manifest, REST, MCP, or migration planners. Import ./http for bounded body parsing, X-Forwarded-For hop resolution, and rate limits. Opt into postgres-oauth-authority-epochs for durable PostgreSQL OAuth epochs.'
 				}
 			],
 			exampleResource: 'products'
@@ -778,7 +782,7 @@ export const packages: SmrtPackage[] = [
 				},
 				{
 					title: 'Adapters establish the context for their host',
-					body: 'SvelteKit is one adapter. Express applications use createExpressMiddleware and enterTenantContext. CLI work uses createCliContext: run keeps a caller context, runWithTenant selects one tenant, runAsSystem is cross-tenant by explicit system authority, and runAsSuperAdmin is the more privileged explicit path.'
+					body: 'SvelteKit is one adapter. Express applications use createExpressMiddleware and enterTenantContext. CLI work uses createCliContext: run keeps a caller context, runWithTenant selects one tenant, runAsSystem is cross-tenant by explicit system authority, and runAsSuperAdmin is the more privileged explicit path. Adapter excludePaths patterns support glob * (including /) and ? only, never regex.'
 				},
 				{
 					title: 'Scope covers each read path',
@@ -880,6 +884,14 @@ export const packages: SmrtPackage[] = [
 				{
 					title: 'Service principals have no login',
 					body: "ServicePrincipalService makes a user that cannot sign in. It is a trusted seam, not an endpoint: it checks no permission, so the host authorizes the tenant and role and passes its own transaction with transaction: 'caller'. createServicePrincipal is idempotent per tenant and key, with a bot profile, no email or username, and an active membership. The user never holds a session. retireServicePrincipal is permanent: user suspended, membership inactive, sessions revoked, key never reused. isActiveServicePrincipal rechecks one tenant per call."
+				},
+				{
+					title: 'Sessions require tenant membership',
+					body: 'loadSessionContext returns null when a tenant-bound session lacks an active direct or inherited membership in that tenant. Revoking or moving a membership revokes the user sessions for that tenant. Session TTL also supports never and renewOnUse renewal.'
+				},
+				{
+					title: 'Consent, recipient links, and ownership checks',
+					body: 'PersonPermissionService adds can and isInstallationOwner checks. ConsentRecord stores append-only consent entries, while RecipientActionLinkService issues single-use action links and AccountSessionService manages own sessions without exposing session IDs.'
 				}
 			],
 			componentImport: '@happyvertical/smrt-users/svelte',
@@ -905,7 +917,7 @@ export const packages: SmrtPackage[] = [
 				},
 				{
 					title: 'Keep extensible metadata and audit evidence controlled',
-					body: 'ProfileMetafield supplies the validation schema for ProfileMetadata. Profile.addMetadata and getMetadata read and write it for one profile, and ProfileCollection.batchGetMetadata and batchUpdateMetadata do so for many. ProfileAsset is the owned-asset join. AuditLog is a sensitive model with no generated read routes. It records actor, action, reason, before and after changes, resource, source, and delegated identity. createAuditWriter, the consumer-authorized readAuditTrail, and the bounded pruneAuditTrail are its access paths; its super-admin bypass is an explicit policy choice.'
+					body: 'ProfileMetafield supplies the validation schema for ProfileMetadata. Profile.addMetadata and getMetadata read and write it for one profile, and ProfileCollection.batchGetMetadata and batchUpdateMetadata do so for many. ProfileAsset is the owned-asset join. AuditLog is a sensitive model with no generated read routes, recording actor, actorKind, action, reason, changes, resource, source, and delegated identity. createAuditWriter, readAuditTrail, and pruneAuditTrail control access, and guest creates keep profileId nullable.'
 				},
 				{
 					title: 'Links and public figures',
@@ -1038,6 +1050,10 @@ export const packages: SmrtPackage[] = [
 				{
 					title: 'A recipe for form customization',
 					body: 'The package declares the fields.form-customization recipe, emitted into the manifest and knowledge recipes with its own user-facing help. It declares a server runtime.'
+				},
+				{
+					title: 'Localized labels and group headings',
+					body: 'The ./i18n/catalog export ships static English and Spanish catalogs, and literal label or help overrides clear code-origin keys. FieldPolicyEditor preserves blank values unless cleared, and ObjectForm accepts groupLabels.'
 				}
 			],
 			surfaceNote:
@@ -1296,6 +1312,10 @@ export const packages: SmrtPackage[] = [
 				{
 					title: 'Helper preferences are presentation policy',
 					body: 'HelperPreferencesService on the package root loads, saves, and resets a per-profile helper choice under a host-supplied authorize and policy. It is never an identity, persona, or tool authority. Browser code imports the DTO, parser, and field list from the /helper-preferences subpath, which ships no server adapter. HelperControlPanel keeps a local draft apart from the applied snapshot, and FloatingAssistant accepts the saved bottom-corner placement.'
+				},
+				{
+					title: 'Headless turns and off-browser conversations',
+					body: 'Node workers import ./headless for one principal-bound turn with explicit host tools and live RBAC. The ./assistant-conversations and ./assistant-conversations/operations subpaths expose list, create, read, and send to MCP and CLI through the same route handlers. Package localization ships under ./i18n/catalog.'
 				}
 			],
 			exampleResource: 'messages'
@@ -1385,7 +1405,7 @@ export const packages: SmrtPackage[] = [
 				},
 				{
 					title: 'Use canonical tokens and aliases intentionally',
-					body: 'Five presets ship: material, glass, studio, smrt, and happyvertical. Themes use Material 3 names as canonical tokens and retain additive aliases for migration: spacing and radius aliases such as extra-small and sm, plus motion aliases from short1 through long4. Aliases preserve older consumers; new design work should name the canonical semantic token.'
+					body: 'Five presets ship: material, glass, studio, smrt, and happyvertical. Themes use Material 3 names as canonical tokens and retain additive aliases such as extra-small and short1 through long4. Palettes form a third independent dimension alongside preset and scheme; ThemeProvider accepts palette and exposes setPalette and clearPalette. New design work should name the canonical semantic token.'
 				},
 				{
 					title: 'A nested ThemeProvider follows its parent scheme',
@@ -1423,7 +1443,7 @@ export const packages: SmrtPackage[] = [
 				},
 				{
 					title: 'Focused public imports',
-					body: 'Import from /forms, /ui, /feedback, /data, /layout, /calendar, /charts, /chat, /i18n, /registry, and /themes. Each import then identifies the applicable foundation part. The Svelte-free /form-retry, /data-surface, /charts/format, and /themes/presets entries are safe in plain Node. Server adapters take their protocol limits from /data-surface, not from the /data component barrel. The package root remains a compatibility barrel.'
+					body: 'Import from /forms, /ui, /feedback, /data, /layout, /calendar, /charts, /chat, /i18n, /i18n/catalog, /i18n/server, /registry, and /themes. Each import then identifies the applicable foundation part. The Svelte-free /form-retry, /data-surface, /charts/format, /i18n/server, and /themes/presets entries are safe in plain Node. Server adapters take their limits from /data-surface, not /data. The package root remains a compatibility barrel.'
 				}
 			],
 			componentImport: '@happyvertical/smrt-ui/forms'
@@ -1468,7 +1488,7 @@ export const packages: SmrtPackage[] = [
 				},
 				{
 					title: 'Screens derived from recipes',
-					body: 'RecipeScreens, ListScreen, DetailScreen, and EditForm on the /screens subpath derive their views from a generated web definition and the resolved field policy. The /cookbook subpath builds AppShell sections and recipe surfaces from a cookbook document. CommandPalette mounts once as a shell slot item and owns the global shortcut. OverviewGrid joins the shell layout edit mode; ImportExport maps CSV columns against collection definitions.'
+					body: 'RecipeScreens, ListScreen, DetailScreen, and EditForm on the /screens subpath derive views from generated web definitions and field policies. The /cookbook subpath builds AppShell sections from a cookbook document. CommandPalette mounts as a shell item and owns the global shortcut. OverviewGrid adds an activity core widget and joins layout edit mode; /assistant-tools exposes assistant WebMCP tools.'
 				},
 				{
 					title: 'AdminShell replaced the first-generation shells',
@@ -1574,7 +1594,11 @@ export const packages: SmrtPackage[] = [
 				},
 				{
 					title: 'Cookbooks and the kitchen',
-					body: 'smrt cookbook validate checks a cookbook file or URL against the v1 schema and the recipe manifests. smrt cookbook apply creates a project from it and the start template. smrt kitchen serves the planner on localhost, where a person chats a cookbook into shape and sends it to a directory. smrt kitchen apply does the same from a plan URL.'
+					body: 'smrt cookbook validate checks a cookbook file or URL against the v1 schema and the recipe manifests. smrt cookbook apply creates a project from it and the start template. smrt kitchen serves the planner on localhost, where a person chats a cookbook into shape and sends it to a directory. smrt kitchen apply runs the same flow as smrt cookbook apply from a cookbook file or URL.'
+				},
+				{
+					title: 'Orientation, catalog discovery, and permission baseline',
+					body: 'smrt onboard prints a short versioned orientation for coding agents, and smrt catalog commands search shipped releases. smrt users:grant-installation-owner grants installation.owner to a main-tenant member. smrt doctor runs permission shortcut checks with --update-permission-baseline.'
 				}
 			]
 		}
@@ -1633,6 +1657,10 @@ export const packages: SmrtPackage[] = [
 				{
 					title: 'Published work keeps its correction history',
 					body: 'issueCorrectionAction and ContentVersion preserve freeze-on-publish semantics. Published transparency differs from preview transparency. References may pin targetVersion and getReferenceDrift detects when a target moves. ContentFeedSource can parse and sync RSS or Atom feeds; thumbnails can be headline cards, static maps, or AI-generated, and ContentAgentChat scopes editor sessions to tenant and content.'
+				},
+				{
+					title: 'Subtype routes and localized catalogs',
+					body: 'Article, ContentDocument, and Mirror share the contents table and open REST list, get, update, and delete so Content routes serve their rows. Create, MCP, and CLI stay closed on those subtypes. ./i18n/catalog exports static English and Spanish catalogs.'
 				}
 			],
 			exampleResource: 'articles'
@@ -1711,7 +1739,7 @@ export const packages: SmrtPackage[] = [
 			details: [
 				{
 					title: 'Channels and accounts are polymorphic',
-					body: 'Message has Email, Tweet, and SlackMessage subtypes; Account has Email, Twitter, Slack, Zulip, and Telegram subtypes. Import a provider from smrt-messages/providers/email, slack, twitter, or all when needed. The root import remains free of provider SDK weight, and credentialSecretId points to write-only smrt-secrets storage.'
+					body: 'Message has Email, Tweet, and SlackMessage subtypes; Account has Email, Twitter, Slack, Zulip, and Telegram subtypes. Import a provider from smrt-messages/providers/email, slack, telnyx, twitter, or all when needed. The root import remains free of provider SDK weight, and credentialSecretId points to write-only smrt-secrets storage. Attachment.filePath requires configureAttachmentStorage({ root }) at startup and fails closed without it.'
 				},
 				{
 					title: 'Persona routes are wired by a trusted caller',
@@ -1727,7 +1755,7 @@ export const packages: SmrtPackage[] = [
 				},
 				{
 					title: 'Four scopes, each a grant under a tenant permission',
-					body: 'The scopes are read, triage, draft, and send. The read scope opens the emails, folders, and attachments of an owned account. Triage write-back needs read and triage together, and Message.send needs send. The package does not check draft itself; a host can check it with assertMailAccess. A grant is a smrt-users ResourceGrant row on one account, and the grantee also needs the matching tenant permission, such as messages.read. The tenant check and the scopes and accountIds ceilings of a principal apply to every account, including one without an owner.'
+					body: 'The scopes are read, triage, draft, and send. Read opens emails, folders, and attachments on an owned account. Local read and flag edits on stored received, queued, or sent mail require triage, while EmailAccount.triage needs read and triage. Draft covers saving or deleting unsent messages and attachments, while deleting received mail stays open. Send authorizes Message.send plus editing or deleting sent rows; stored sent rows never leave sent. Grants pair a smrt-users ResourceGrant with the tenant permission, and principal ceilings bind owned and unowned accounts.'
 				},
 				{
 					title: 'Without configuration, owned mail stays closed',
@@ -1756,6 +1784,10 @@ export const packages: SmrtPackage[] = [
 				{
 					title: 'Backfill horizon and sync health',
 					body: 'EmailAccount.backfillSince is null by default. When set, syncChanges stores no message dated before it; stored mail is still updated and undated mail is kept. A run can override it with since, and null lifts it. Moving the horizon back, or clearing it, discards the saved cursor and runs a full pass. A failed run writes lastSyncError and a success clears it. Only a refused sign-in changes connectionStatus, to needs_reconnect. backlog is true when a run stopped at maxBatches with changes waiting.'
+				},
+				{
+					title: 'Protected SMS outbox and verified endpoints',
+					body: 'NotificationOutboxService adds enqueueSms for tenant SMS accounts with approval policy and NotificationOptOut suppression. VerifiedSmsEndpointService stores verified recipient SMS bindings with generated REST, MCP, and CLI surfaces off.'
 				}
 			],
 			exampleResource: 'messages'
@@ -1857,6 +1889,10 @@ export const packages: SmrtPackage[] = [
 				{
 					title: 'Default settlement accounts',
 					body: 'ensureTenantSettlementAccounts(db, tenantId, { currency }) seeds or loads a tenant’s settlement ledger for one currency, with accounts for cash 1000, receivables 1200, sales tax payable 2200, and revenue 4000. It is idempotent, never changes an existing row, and refuses a seed row whose tenant, currency, ledger, number, or type differs. It returns the ids. Payment.recordPayment still takes ledgerId, receivablesAccountId, and cashAccountId explicitly, so pass them in.'
+				},
+				{
+					title: 'Seller snapshots, payment reversal, and order actions',
+					body: 'Issued invoices snapshot seller identity for printable records. Workbook sales log row claims alongside historical totals, and manual payment reversal pairs explicit order actions with allocation recovery.'
 				}
 			],
 			exampleResource: 'invoices'
@@ -2076,7 +2112,7 @@ export const packages: SmrtPackage[] = [
 	definePackage(
 		'Business & operations',
 		'smrt-projects',
-		'Provider-neutral projects, repositories, issues, pull requests, and the time workflows re-exported from smrt-timesheets.',
+		'Provider-neutral projects, repositories, work items, pull requests, and the time workflows re-exported from smrt-timesheets.',
 		{
 			status: 'preview',
 			components: [
@@ -2098,8 +2134,12 @@ export const packages: SmrtPackage[] = [
 					body: 'ServiceTimeEntry, ServiceChargeSnapshot, and ServiceCompensationSnapshot are owned by smrt-timesheets and re-exported here unchanged, on the same tables. SubscriptionServiceCommercialResolver prices client work through smrt-subscriptions; provider compensation is a separate resolver and snapshot. The time-entry Svelte components are re-exported from smrt-timesheets too. GitHub is the primary sync provider. The GitLab, Bitbucket, and Azure provider types are declared, but the package marks them as planned. incorporateFeedback can preview or roll back Living Spec changes, while Project.analyzeHealth evaluates the synchronized project.'
 				},
 				{
-					title: 'Issues do not need a repository',
-					body: 'Issue and Label carry an optional repositoryId and an optional projectId, so an issue can belong to a project alone. hasRepository gates every provider call: sync is a no-op, state changes stay local, and getRepository throws. The schema change adds the project columns and relaxes repository_id to nullable; db:migrate generates it.'
+					title: 'Work items and project boards',
+					body: 'WorkItem is the primary model with Issue as a compatibility alias, and PullRequest is a separate record. WorkItem requires a tenant UUID and accepts optional projectId and repositoryId, using getForMutation for claims. ProjectBoard holds tracker metadata while Project holds projectTypeKey presets. Existing databases run smrt db:migrate, then migrateWorkItems(db) and migrateProjectBoards(db) before restarting writers. See WORK_ITEMS_MIGRATION.md and README.md in @happyvertical/smrt-projects for upgrade and rollback steps.'
+				},
+				{
+					title: 'Questions and waiting governance',
+					body: 'The ./questions subpath registers ProjectQuestion, ProjectDecision, ProjectGovernanceEvent, ProjectWaitingItem, and ProjectQuestionEffect without the rest of the package. ProjectQuestionsService, ./questions/operations, ./svelte/questions, and ProjectQuestionTools expose REST, MCP, CLI, and WebMCP parity.'
 				}
 			],
 			exampleResource: 'projects'
@@ -2946,7 +2986,7 @@ export const packages: SmrtPackage[] = [
 				},
 				{
 					title: 'First import into an empty target',
-					body: 'runImport refuses a target that already holds a planned table. If checkPlan reports errors, nothing is written. After a load, an unsuccessful verdict means the caller discards the draft target. The package never repairs.'
+					body: 'runImport refuses a target that already holds a planned table. It reserves verification work under WorkBudget before touching the target. If checkPlan fails, nothing is written, so fix the plan and retry on the same target. Discard the draft target if loading or post-load proof fails.'
 				},
 				{
 					title: 'Entries',

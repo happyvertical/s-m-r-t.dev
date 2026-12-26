@@ -38,6 +38,7 @@
 		"@happyvertical/email": "0.116.8",
 		"@happyvertical/sdk-mcp": "0.124.2",
 		"@happyvertical/smrt-cli": "0.80.12",
+		"@happyvertical/smrt-spreadsheets": "0.80.12",
 		"@sveltejs/adapter-auto": "^7.0.1",
 		"@sveltejs/adapter-static": "^3.0.10",
 		"@sveltejs/kit": "2.50.1",
