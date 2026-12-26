@@ -565,7 +565,7 @@ export const features: Feature[] = [
 		packages: ['smrt-projects'],
 		recipes: ['projects.tracker'],
 		example: still('tasks'),
-		inTheBox: ['issues', 'assignees', 'labels', 'comments']
+		inTheBox: ['work items', 'assignees', 'labels', 'comments']
 	}),
 	feature({
 		id: 'events',
