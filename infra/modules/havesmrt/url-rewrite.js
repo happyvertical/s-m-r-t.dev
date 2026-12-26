@@ -105,10 +105,38 @@ function handler(event) {
 		basics: '/docs/foundations',
 		screens: '/docs/ui'
 	};
+	var KNOWN_FEATURES = {
+		sell: 'customers|orders|invoices|products|quotes|subscriptions|payments',
+		buy: 'vendors|purchase-orders|expenses|inventory',
+		make: 'assemblies|production|stock',
+		team: 'employees|timesheets|qualifications|approvals|roles|hr',
+		publish: 'articles|images|video|voice|comments|social',
+		talk: 'chat|email|slack',
+		grow: 'campaigns|reports',
+		plan: 'projects|tasks|events|places',
+		assistant: 'agents|tools',
+		agents: 'agents|tools',
+		content: 'articles|assets|images|voice|video|comments',
+		messaging: 'chat|email|slack|social',
+		commerce: 'commerce|products|subscriptions',
+		operations: 'inventory|manufacturing|projects|timesheets|expenses|hr',
+		marketing: 'campaigns',
+		world: 'events|places'
+	};
 	if (uri.indexOf('/features/') === 0) {
 		var parts = uri.slice('/features/'.length).split('/');
-		if (Object.prototype.hasOwnProperty.call(SECTION_TARGET, parts[0])) {
-			return redirectResponse(SECTION_TARGET[parts[0]]);
+		var sec = parts[0];
+		if (Object.prototype.hasOwnProperty.call(SECTION_TARGET, sec)) {
+			if (parts.length === 1) {
+				return redirectResponse(SECTION_TARGET[sec]);
+			}
+			if (
+				parts.length === 2 &&
+				Object.prototype.hasOwnProperty.call(KNOWN_FEATURES, sec) &&
+				('|' + KNOWN_FEATURES[sec] + '|').indexOf('|' + parts[1] + '|') !== -1
+			) {
+				return redirectResponse(SECTION_TARGET[sec]);
+			}
 		}
 	}
 

@@ -40,5 +40,11 @@ describe('CloudFront url-rewrite HTTP 301 parity', () => {
 			expect(res.statusCode, `${route.path} did not return 301`).toBe(301);
 			expect(res.headers?.location?.value, route.path).toBe(route.target);
 		}
+
+		// Unknown paths must fall through so S3 serves 404 rather than a bogus 301.
+		for (const unknownPath of ['/features/sell/does-not-exist', '/features/unknown']) {
+			const res = invokeRewrite(unknownPath);
+			expect(res.statusCode, unknownPath).toBeUndefined();
+		}
 	});
 });

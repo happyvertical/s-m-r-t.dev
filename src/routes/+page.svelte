@@ -269,7 +269,7 @@ Scope: widgets.read · Allowlist: ['list', 'create']
 						<pre tabindex="0" role="group" aria-label="Browser WebMCP staged control flow"><code
 								>{`// <Form id="widget-editor" webmcp> registers widget-editor_stage_changes
 // Agent proposals stage into ControlInteractionRegistry for human review
-→ tool call  widget-editor_stage_changes({ changes: { inStock: 45 } })
+→ tool call  widget-editor_stage_changes({ inStock: 45 })
 ← staged for Acme Corp · awaiting person in <StagedControlReview>
    [ Apply ]   [ Clear ]   [ Undo ]`}</code
 							></pre>

@@ -206,7 +206,7 @@ export const domains: DomainOverview[] = [
 					'Required tenant scoping fails closed without an active context across queries and relationship loads, preventing cross-account leaks.',
 				points: [
 					"Use enableTenancy(), @TenantScoped({ mode: 'required' }), @tenantId(), and withTenant() AsyncLocalStorage context propagation across server handlers and background jobs.",
-					"In @TenantScoped({ mode: 'optional' }) mode, reads with no bound tenant context pass through unfiltered unless wrapped in withTenant() or a system context; cross-tenant reads on required models need an explicit reviewed allowCrossTenant path.",
+					"In @TenantScoped({ mode: 'optional' }) mode, reads with no bound tenant context pass through unfiltered unless wrapped in withTenant(); cross-tenant reads on required models need an explicit reviewed allowCrossTenant path.",
 					'Mount OIDC, password, device PIN, and terminal device-code auth flows through createSessionHandler() with PostgreSQL RLS session variables.'
 				]
 			},
@@ -485,11 +485,12 @@ export class ProjectBrief extends SmrtObject {
 		example: {
 			title: 'Prompt resolution, tracked call, evaluation, and CLI comparison',
 			summary:
-				'Resolve a registered prompt by key, invoke core tracked AI inside a run, record an automated or human evaluation by usage id, and inspect hashes in the CLI.',
+				'Resolve a registered prompt by key, invoke core tracked AI inside a run, finish the run, and record an evaluation by usage id.',
 			filename: 'src/ai/summarize-note.ts',
 			lang: 'typescript',
 			code: `import {
   createTrackedAiClient,
+  finishAiRun,
   getRunTrajectory,
   recordAiEvaluation
 } from '@happyvertical/smrt-core';
@@ -510,30 +511,36 @@ export const summarizeNote = definePrompt({
 export async function runSummary(db: DatabaseInterface, tenantId: string, body: string) {
   const tracked = createTrackedAiClient({ db, tenantId });
   const { run, context } = await tracked.openRun({ type: 'note-summary' });
-  const resolved = await resolvePrompt(summarizeNote.key, {
-    db,
-    tenantId,
-    variables: { body }
-  });
-  const client = await tracked.client(trackedPromptCall(resolved), { runContext: context });
-  const reply = await client.chat(
-    [{ role: 'user', content: resolved.text }],
-    promptMessageOptions(resolved)
-  );
-
-  const trajectory = await getRunTrajectory(db, { runId: run.id });
-  const callId = trajectory?.entries[0]?.usage?.id;
-  if (callId) {
-    await recordAiEvaluation(db, {
-      callId,
-      evaluator: 'app',
-      metric: 'length',
-      value: reply.content.length <= 280,
-      label: reply.content.length <= 280 ? 'within-budget' : 'too-long'
+  try {
+    const resolved = await resolvePrompt(summarizeNote.key, {
+      db,
+      tenantId,
+      variables: { body }
     });
-  }
+    const client = await tracked.client(trackedPromptCall(resolved), { runContext: context });
+    const reply = await client.chat(
+      [{ role: 'user', content: resolved.text }],
+      promptMessageOptions(resolved.ai, { routeTier: false })
+    );
+    await finishAiRun(db, run.id, { status: 'done' });
 
-  return { runId: run.id, callId, reply };
+    const trajectory = await getRunTrajectory(db, { runId: run.id });
+    const callId = trajectory?.entries[0]?.usage?.id;
+    if (callId) {
+      await recordAiEvaluation(db, {
+        callId,
+        evaluator: 'app',
+        metric: 'length',
+        value: reply.content.length <= 280,
+        label: reply.content.length <= 280 ? 'within-budget' : 'too-long'
+      });
+    }
+
+    return { runId: run.id, callId, reply };
+  } catch (error) {
+    await finishAiRun(db, run.id, { status: 'failed', stopReason: 'error' });
+    throw error;
+  }
 }
 
 export async function recordHumanReview(db: DatabaseInterface, callId: string, label: string) {
@@ -1049,7 +1056,7 @@ export const POST = mountMcpAppRoute({
 		example: {
 			title: 'Checkpointed workflow step with schema repair',
 			summary:
-				'Register a versioned workflow definition with a JSON Schema validator, start an owner run, and budget repair retries.',
+				'Register a versioned workflow definition with a strict JSON Schema validator and repair variables, then start an owner run.',
 			filename: 'src/workflows/triage-intake.ts',
 			lang: 'typescript',
 			code: `import { createTrackedAiClient } from '@happyvertical/smrt-core';
@@ -1060,7 +1067,8 @@ import type { DatabaseInterface } from '@happyvertical/sql';
 
 export const classifyIntake = definePrompt({
   key: 'intake.classify',
-  template: 'Classify this intake request as JSON: {{input}}',
+  template:
+    'Classify this intake request as JSON matching {{schema}}:\\n{{input}}\\nPrevious output: {{repairOutput}}\\nValidation errors: {{repairErrors}}',
   ai: { profile: 'cheap' }
 });
 
@@ -1088,10 +1096,17 @@ export function registerTriageWorkflow(db: DatabaseInterface, jobs: SmrtJobColle
     definition: triageDefinition,
     configure: (owner) => ({
       ai: createTrackedAiClient({ db, tenantId: owner.tenantId }),
-      validate: (_schema, output) =>
-        typeof output === 'object' && output !== null && 'category' in output
+      validate: (_schema, output) => {
+        if (typeof output !== 'object' || output === null || Array.isArray(output)) {
+          return ['Expected JSON object'];
+        }
+        const record = output as Record<string, unknown>;
+        const extra = Object.keys(record).filter((k) => k !== 'category');
+        if (extra.length > 0) return [\`Unexpected fields: \${extra.join(', ')}\`];
+        return typeof record.category === 'string' && record.category.length > 0
           ? []
-          : ['Missing required category field']
+          : ['category must be a non-empty string'];
+      }
     })
   });
 }
@@ -1947,7 +1962,7 @@ export class ServiceOrder extends SmrtObject {
 </script>
 
 <ThemeProvider preset="studio">
-  <Provider>
+  <Provider webmcp={{ ui: { dataSurfaceRegistry: registry } }}>
     {@render children()}
     <AssistantDock transport={assistantTransport} {registry} />
   </Provider>
