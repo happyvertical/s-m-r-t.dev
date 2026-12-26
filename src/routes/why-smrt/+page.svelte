@@ -36,13 +36,15 @@
 			</div>
 			<ol class="perm-grid">
 				<li class="perm-card">
-					<span class="perm-step">Layer 01 · Opt-in surface</span>
-					<h3>Nothing is exposed by default</h3>
+					<span class="perm-step">Layer 01 · Auth defaults &amp; surface allowlists</span>
+					<h3>Fail-closed requests, explicit surface allowlists</h3>
 					<p>
-						<code>@smrt({`{ api, mcp, cli }`})</code> and
-						<code>ObjectRegistry.registerOverride()</code> select exact allowed actions.
-						<code>@field({`{ sensitive: true, readonly: true, readPermission }`})</code> keeps private
-						fields out of AI serialization, API responses, and filter queries.
+						Generated routes require authentication by default (<code>api.public</code> defaults to
+						<code>false</code>), while leaving <code>api</code> unset still generates standard CRUD
+						when route generation is on. Use <code>@smrt({`{ api: false }`})</code>,
+						<code>include</code> allowlists, or <code>ObjectRegistry.registerOverride()</code> to
+						close unused actions, and mark private fields <code>sensitive</code> or
+						<code>readPermission</code>.
 					</p>
 				</li>
 				<li class="perm-card">
@@ -227,8 +229,9 @@
 					<p class="boundary">Principal + tenant + <code>requiredScopes</code></p>
 					<p>
 						<code>mountMcpAppRoute</code>, <code>mountAssistantRoutes</code>, and
-						<code>runHeadlessToolTurn</code> bind every call to a verified principal and tenant, failing
-						closed when any permission or approval gate is missing.
+						<code>runHeadlessToolTurn</code> bind every call to a verified principal and tenant,
+						failing closed when any auth or scope binding is missing, and can opt into
+						<code>approvals: createApprovalMcpGate(...)</code> when tools need human sign-off.
 					</p>
 					<a href="/docs/tooling/app-mcp">App MCP guide →</a>
 				</li>

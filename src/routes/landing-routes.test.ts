@@ -116,6 +116,8 @@ describe('/ (the landing page)', () => {
 		const harnessPanel = container.querySelector('#panel-harness') as HTMLElement;
 		expect(harnessPanel.hidden).toBe(false);
 		expect(text(harnessPanel)).toContain('runHeadlessToolTurn');
+		expect(text(harnessPanel)).toContain('HarnessOrchestrator');
+		expect(text(container.querySelector('.same'))).toContain('support_cases.read');
 		expect(text(container.querySelector('.same'))).toContain('support_cases.triage');
 	});
 

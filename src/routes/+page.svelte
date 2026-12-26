@@ -116,9 +116,9 @@
 				<li class="problem-card">
 					<h3>How do we control what an agent is allowed to do?</h3>
 					<p>
-						Nothing is open by accident. You pick which actions agents can see, every call runs as a
-						real user or scoped service account inside one customer workspace, browser edits stop
-						for review, and sensitive actions wait for human approval.
+						Requests fail closed by default, and allowlists choose which actions are generated.
+						Every call runs as a real user or scoped service account inside one customer workspace,
+						browser edits stop for review, and sensitive tools can pause for human approval.
 					</p>
 				</li>
 				<li class="problem-card">
@@ -153,9 +153,10 @@
 				<li class="problem-card">
 					<h3>Every AI call disappears into logs you can't learn from</h3>
 					<p>
-						Stop scattering hardcoded prompts and losing track of spend. <b>smrt</b> records every AI
-						call, multi-step run, prompt override, cost, and quality score in your app's database so you
-						can compare models, cap spend, and prepare data for model tuning.
+						Stop scattering hardcoded prompts and losing track of spend. Calls through tracked AI
+						clients record usage, multi-step runs, prompt overrides, and costs in your database, and
+						<code>recordAiEvaluation()</code> saves quality scores so you can compare models, cap spend,
+						and prepare data for model tuning.
 					</p>
 				</li>
 				<li class="problem-card">
@@ -238,11 +239,10 @@
 							<div>
 								<strong>Opt-in actions &amp; hidden fields (<code>smrt-core</code>)</strong>
 								<p>
-									Surfaces start closed. Only actions listed in <code
-										>@smrt({`{ mcp, api, cli }`})</code
-									>
-									exist, and <code>@field({`{ sensitive: true }`})</code> stays out of AI inputs and search
-									filters.
+									API and MCP requests require authentication by default, while
+									<code>@smrt({`{ api: false }`})</code> or <code>include</code> lists narrow which
+									routes and tools are generated. <code>@field({`{ sensitive: true }`})</code> stays out
+									of AI inputs and filters.
 								</p>
 							</div>
 						</li>
@@ -316,7 +316,7 @@ import { TenantScoped, tenantId } from '@happyvertical/smrt-tenancy';
 
 @TenantScoped({ mode: 'required' })
 @smrt({
-  api: { include: ['list', 'get', 'update'] },
+  api: { include: ['list', 'get', 'update', 'triage'] },
   mcp: { include: ['list', 'get', 'triage'] },
   cli: { include: ['list', 'triage'] }
 })
@@ -386,10 +386,10 @@ export class SupportCase extends SmrtObject {
 							tabindex="0"
 							role="group"
 							aria-label="Default-closed opt-in and sensitive field"><code
-								>{`// Fail-closed by default (@happyvertical/smrt-core + @happyvertical/smrt-tenancy):
-// 1. Only list, get, and triage exist on MCP — delete() and create() stay closed.
-// 2. @field({ sensitive: true }) omits internalNotes from API, MCP, and AI serialization,
-//    and refuses where-clause filtering so callers cannot probe secret text.
+								>{`// Fail-closed requests & narrowed surfaces (@happyvertical/smrt-core + @happyvertical/smrt-tenancy):
+// 1. Explicit include lists restrict generated API/MCP/CLI operations (delete/create stay off).
+// 2. Generated API routes require auth unless public is set; @field({ sensitive: true }) omits
+//    internalNotes from API, MCP, and AI serialization and rejects where-clause filters.
 // 3. @TenantScoped({ mode: 'required' }) blocks any query without an active tenant context.`}</code
 							></pre>
 					</div>
@@ -429,15 +429,17 @@ export const { GET, POST } = mountAssistantRoutes({
 							tabindex="0"
 							role="group"
 							aria-label="Background harness and headless tool turn"><code
-								>{`// Worker turn (@happyvertical/smrt-harness [Preview] + @happyvertical/smrt-chat/headless)
+								>{`// Worker tool turn (@happyvertical/smrt-chat/headless) + @happyvertical/smrt-harness (Preview)
 import { runHeadlessToolTurn } from '@happyvertical/smrt-chat/headless';
+import { HarnessOrchestrator } from '@happyvertical/smrt-harness';
 
 const turn = await runHeadlessToolTurn({
-  principal: { runAsUserId: serviceUserId, tenantId, allowedTools: ['support_cases.triage'] },
-  prompt: 'Review new tickets and triage urgent billing outages.',
-  runtime
+  ai,
+  messages: [{ role: 'user', content: 'Triage urgent billing tickets.' }],
+  principal: { runAsUserId: serviceUserId, tenantId, allowedTools: ['triage_case'] },
+  tools: [{ ...triageTool, operation: { collection: 'support_cases', action: 'triage' } }]
 });
-// Checks allowedTools + live RBAC operations; HeadlessForeman gates publishing on authorize().`}</code
+// HarnessOrchestrator checks authorize(job, 'dispatch' | 'publish') before acting or publishing`}</code
 							></pre>
 					</div>
 
@@ -457,8 +459,8 @@ import { SupportCase } from '$lib/objects/SupportCase';
 export const POST = mountMcpAppRoute({
   runtime,
   models: [SupportCase],
-  requiredScopes: ['support_cases.read'],
-  effects: ['read']
+  requiredScopes: ['support_cases.read', 'support_cases.triage'],
+  effects: ['read', 'write']
 });`}</code
 							></pre>
 					</div>
@@ -490,24 +492,28 @@ export const POST = mountMcpAppRoute({
 					>
 						<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 						<pre tabindex="0" role="group" aria-label="Server approval hold and AI spend gate"><code
-								>{`import { ApprovalService, defineApprovalKind } from '@happyvertical/smrt-approvals';
+								>{`import { ApprovalService, createApprovalMcpGate } from '@happyvertical/smrt-approvals';
+import { createMcpAppServer } from '@happyvertical/smrt-app-mcp';
 import { registerHostedInferenceGate } from '@happyvertical/smrt-inference/gate';
 
-export const escalateCase = defineApprovalKind({
-  key: 'support.case.escalate',
-  subject: '@acme/support:SupportCase',
-  permission: 'support_cases.approve-escalation',
-  defaults: { requiredApprovals: 1 }
+const approvals = createApprovalMcpGate({ service: new ApprovalService({ db }) });
+export const mcpServer = createMcpAppServer({
+  smrtOptions: () => ({ db }),
+  allowedClassNames: ['SupportCase'],
+  confirmTools: ['supportcase_triage'],
+  approvals // holds confirmed tool calls as pending until a human approves
 });
-
-registerHostedInferenceGate({ killSwitch, spend }); // checks kill switch + tenant/user caps`}</code
+registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + tenant/user spend caps`}</code
 							></pre>
 					</div>
 				</div>
 
 				<p class="same">
 					<span>Same SupportCase. Same rules.</span>
-					<span>One permission checks every door: <code>support_cases.triage</code></span>
+					<span
+						>Every door checks <code>@TenantScoped</code> plus explicit scopes like
+						<code>support_cases.read</code> and <code>support_cases.triage</code></span
+					>
 				</p>
 			</div>
 		</div>

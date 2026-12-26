@@ -6,18 +6,19 @@
 
 <SEO
 	title="Platform domains"
-	description="Seven platform domains organizing smrt capabilities across core models, AI inference, agent integration, workflows, content, operations modules, and UI platforms."
+	description="Built-in assistant (smrt-chat), background harness (smrt-harness), role-bound agent permissions, and seven platform domains with explicit readiness badges."
 	url={siteUrl('/domains')}
 />
 
 <article class="domains-page">
 	<header class="hero">
 		<p class="kicker">Domains</p>
-		<h1>Seven platform domains, two clear layers</h1>
+		<h1>Built-in assistant, agent permissions, and seven platform domains</h1>
 		<p class="lede">
-			Capabilities sit inside seven coherent domains instead of sprawling feature menus—so you can
-			evaluate core infrastructure, agent boundaries, and opt-in modules with explicit readiness
-			badges.
+			Start with core models, tracked AI, a built-in in-app assistant (<code>smrt-chat</code>),
+			background worker orchestration (<code>smrt-harness</code>), and role-bound agent
+			permissions—then turn on only the capability and operations modules your app needs, each
+			badged by readiness.
 		</p>
 	</header>
 
