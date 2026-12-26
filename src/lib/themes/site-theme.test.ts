@@ -7,10 +7,10 @@ import {
 	smrtTheme
 } from '@happyvertical/smrt-ui/themes';
 import {
-	BRASS,
-	BRASS_INK,
-	PINE,
-	PINE_BRIGHT,
+	CHARCOAL_INK,
+	GOLD,
+	GOLD_INK,
+	GOLD_SOFT,
 	SITE_THEME_ID,
 	siteTheme
 } from '$lib/themes/site-theme';
@@ -41,23 +41,25 @@ describe('site theme', () => {
 		expect(getTheme('smrt')).toBe(smrtTheme);
 	});
 
-	it('carries the approved tokens (#394)', () => {
+	it('carries the Design Pack charcoal-gold tokens (#446)', () => {
 		const { light, dark } = siteTheme;
-		expect([light.background, dark.background]).toEqual(['#fafaf7', '#0d1312']);
-		expect([light.surface, dark.surface]).toEqual(['#ffffff', '#141c1b']);
-		expect([light.surfaceContainer, dark.surfaceContainer]).toEqual(['#f1f2ee', '#1a2422']);
-		expect([light.onBackground, dark.onBackground]).toEqual(['#17201f', '#e9efed']);
-		expect([light.onSurfaceVariant, dark.onSurfaceVariant]).toEqual(['#5b6664', '#9aa8a5']);
-		expect([light.outlineVariant, dark.outlineVariant]).toEqual(['#dfe3de', '#27332f']);
-		expect([light.primary, dark.primary]).toEqual([PINE, PINE_BRIGHT]);
-		expect([PINE, PINE_BRIGHT, BRASS]).toEqual(['#1d6a3c', '#22b35e', '#d4a017']);
-		expect(dark.secondary).toBe(BRASS);
-		expect(light.secondary).toBe(BRASS_INK);
+		expect([light.background, dark.background]).toEqual(['#f5ecdc', '#171311']);
+		expect([light.surface, dark.surface]).toEqual(['#fcf6ea', '#211b18']);
+		expect([light.onBackground, dark.onBackground]).toEqual(['#241812', '#fbf3ea']);
+		expect([light.onSurface, dark.onSurface]).toEqual(['#4a3b30', '#d2c6ba']);
+		expect([light.outlineVariant, dark.outlineVariant]).toEqual(['#d3c3a8', '#40352e']);
+		expect([light.primary, dark.primary]).toEqual([GOLD_INK, GOLD]);
+		expect([GOLD_INK, GOLD, GOLD_SOFT, CHARCOAL_INK]).toEqual([
+			'#8a5300',
+			'#f2a817',
+			'#f8cf7a',
+			'#6b4000'
+		]);
+		expect(dark.secondary).toBe(GOLD_SOFT);
+		expect(light.secondary).toBe(CHARCOAL_INK);
 	});
 
 	it('writes every palette key for both schemes', () => {
-		// createTheme() builds dark as { ...light, ...dark }: a key missing from
-		// the dark palette would silently carry its light value.
 		const { light, dark } = siteTheme;
 		expect(Object.keys(dark).sort()).toEqual(Object.keys(light).sort());
 		const carried = Object.keys(light).filter(
@@ -88,8 +90,7 @@ describe('site theme', () => {
 			[p.onSuccess, p.success],
 			[p.onSuccessContainer, p.successContainer],
 			[p.inverseOnSurface, p.inverseSurface],
-			// The site's own fill pair: white on pine, in both schemes.
-			['#ffffff', PINE]
+			['#ffffff', GOLD_INK]
 		];
 		for (const [text, fill] of pairs) {
 			expect(contrast(text, fill), `${text} on ${fill}`).toBeGreaterThanOrEqual(4.5);
@@ -122,28 +123,26 @@ describe('site theme', () => {
 			for (const text of texts) {
 				expect(contrast(text, surface), `${text} on ${surface}`).toBeGreaterThanOrEqual(4.5);
 			}
-			// A control boundary is non-text: 3:1 (WCAG 1.4.11).
 			expect(contrast(p.outline, surface), `outline on ${surface}`).toBeGreaterThanOrEqual(3);
 		}
 	});
 
-	it('keeps brass off light surfaces as text', () => {
-		expect(contrast(BRASS, siteTheme.light.background)).toBeLessThan(4.5);
-		expect(contrast(BRASS_INK, siteTheme.light.background)).toBeGreaterThanOrEqual(4.5);
-		expect(contrast(BRASS, siteTheme.dark.background)).toBeGreaterThanOrEqual(4.5);
+	it('keeps gold off light surfaces as text and reads cleanly on dark', () => {
+		expect(contrast(GOLD, siteTheme.light.background)).toBeLessThan(4.5);
+		expect(contrast(GOLD_INK, siteTheme.light.background)).toBeGreaterThanOrEqual(4.5);
+		expect(contrast(GOLD, siteTheme.dark.background)).toBeGreaterThanOrEqual(4.5);
 	});
 
-	it('sets Gabarito for display, Inter for body and JetBrains Mono for code', () => {
+	it('sets Space Grotesk for display, Inter for body and JetBrains Mono for code', () => {
 		const vars = generateThemeVariables(siteTheme, false);
 		expect(vars['--smrt-font-family']).toMatch(/^Inter,/);
-		expect(vars['--smrt-font-family-mono']).toMatch(/^"JetBrains Mono",/);
-		expect(vars['--smrt-typography-headline-large-font-family']).toMatch(/^Gabarito,/);
-		expect(vars['--smrt-typography-display-large-font-family']).toMatch(/^Gabarito,/);
+		expect(vars['--smrt-font-family-mono']).toMatch(/^'JetBrains Mono',/);
+		expect(vars['--smrt-typography-headline-large-font-family']).toMatch(/^'Space Grotesk',/);
+		expect(vars['--smrt-typography-display-large-font-family']).toMatch(/^'Space Grotesk',/);
 		expect(vars['--smrt-typography-body-medium-font-family']).toBe('var(--smrt-font-family)');
 	});
 
 	it('matches the static stylesheet the site ships', async () => {
-		// Regenerate after editing the theme: pnpm exec vitest run -u src/lib/themes
 		const css = [
 			'/* Generated from src/lib/themes/site-theme.ts by site-theme.test.ts. Do not edit. */',
 			generateThemeCSS(siteTheme, false),

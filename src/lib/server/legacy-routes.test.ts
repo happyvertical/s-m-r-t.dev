@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { featureSections } from '$lib/data/features';
+import { domainRedirectAliases } from '$lib/data/domains';
 import { legacyFeatureTargets, legacySectionTargets } from '$lib/legacy-features';
 import { packages } from '$lib/data/packages';
 import { movedSlugs, withoutRenamedSlugs } from '$lib/data/doc-moves';
@@ -177,14 +177,14 @@ describe('legacy static routes', () => {
 		throw new Error('expected a redirect');
 	};
 
-	it('redirects the retired /modules index to /features (#355, #366)', async () => {
+	it('redirects the retired /modules index to /domains (#355, #366)', async () => {
 		// /modules/<slug> (counted above) still goes to Reference; the index is a
 		// single non-parametrized route, so there is nothing to enumerate.
 		const { load } = await import('../../routes/modules/+page.server');
 
 		expect(redirectTarget(load as () => never), RESTORE_DONT_RENUMBER).toMatchObject({
 			status: 301,
-			location: '/features'
+			location: '/domains'
 		});
 	});
 
@@ -201,10 +201,10 @@ describe('legacy static routes', () => {
 		const { load: landingLoad } = await import('../../routes/blocks/+page.server');
 		expect(redirectTarget(landingLoad as () => never), RESTORE_DONT_RENUMBER).toMatchObject({
 			status: 301,
-			location: '/features'
+			location: '/domains'
 		});
 
-		// Each target is a live feature or section page, never another redirect.
+		// Each target is a live domain or Docs page, never another redirect.
 		for (const [slug, target] of Object.entries(blockAliases)) {
 			const route = routesByPath.get(target);
 			expect(route, `/blocks/${slug} -> ${target} does not prerender.`).toBeDefined();
@@ -214,15 +214,12 @@ describe('legacy static routes', () => {
 
 	it('prerenders a 301 for every retired pre-#375 /features page (#375)', () => {
 		// #375 regrouped the map from the package tree to Sell, Buy, Make, ... and
-		// froze the nine old sections and forty-nine old features in
-		// `legacy-features.ts`: that table is the only record of those URLs, so a
-		// cleanup there 404s a live URL without a build warning.
+		// froze the nine old sections and fifty-one old features in
+		// `legacy-features.ts`: those tables now resolve directly to /domains/* or /docs/*.
 		expect(Object.keys(legacySectionTargets), RESTORE_DONT_RENUMBER).toHaveLength(9);
 		expect(Object.keys(legacyFeatureTargets), RESTORE_DONT_RENUMBER).toHaveLength(51);
 
-		const liveSections = new Set(featureSections.map((section) => section.id));
 		for (const [section, target] of Object.entries(legacySectionTargets)) {
-			expect(liveSections.has(section as never), `${section} is a live group again`).toBe(false);
 			const route = routesByPath.get(`/features/${section}`);
 			expect(route?.status, `/features/${section}`).toBe(301);
 			expect(route?.target).toBe(target);
@@ -235,6 +232,16 @@ describe('legacy static routes', () => {
 			const destination = routesByPath.get(target);
 			expect(destination, `/features/${key} -> ${target} does not prerender.`).toBeDefined();
 			expect(destination?.isRedirect, `/features/${key} -> ${target} chains.`).toBe(false);
+		}
+	});
+
+	it('prerenders domain alias redirects for /domains/workflows and /domains/operations', () => {
+		expect(Object.keys(domainRedirectAliases)).toEqual(['workflows', 'operations']);
+		for (const [alias, target] of Object.entries(domainRedirectAliases)) {
+			const route = routesByPath.get(`/domains/${alias}`);
+			expect(route?.status, `/domains/${alias}`).toBe(301);
+			expect(route?.target).toBe(target);
+			expect(routesByPath.get(target)?.isRedirect, target).toBe(false);
 		}
 	});
 

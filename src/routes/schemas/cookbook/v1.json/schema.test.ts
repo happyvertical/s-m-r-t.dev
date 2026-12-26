@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { GET } from './+server';
 
-const URL = 'https://s-m-r-t.dev/schemas/cookbook/v1.json';
+const URL = 'https://smrt.happyvertical.com/schemas/cookbook/v1.json';
 
 describe('/schemas/cookbook/v1.json (#307)', () => {
 	it('serves the installed smrt-core cookbook schema at its own $id', async () => {

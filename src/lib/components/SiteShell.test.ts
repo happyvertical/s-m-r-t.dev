@@ -46,10 +46,12 @@ describe('site shell docs sidebar', () => {
 
 	it.each([
 		['/'],
+		['/why-smrt'],
+		['/domains'],
+		['/domains/core-data'],
+		['/start'],
 		['/demo'],
 		['/tools'],
-		['/features'],
-		['/features/sell'],
 		['/build-a-boilerplate'],
 		['/docsish']
 	])('renders no sidebar on %s', (pathname) => {
@@ -77,7 +79,7 @@ describe('site shell docs sidebar', () => {
 		const { rerender } = render(Harness, { props: { pathname: '/docs' } });
 		const content = document.getElementById('main-content');
 
-		await rerender({ pathname: '/features' });
+		await rerender({ pathname: '/domains' });
 
 		expect(sidebar()).toBeNull();
 		expect(document.getElementById('main-content')).toBe(content);

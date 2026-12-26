@@ -1,15 +1,25 @@
 # smrt
 
-> smrt is an MIT-licensed TypeScript stack for agentic software that people and agents use through the same screens, rules and permissions. Describe a record once and the storage, forms, API, command line and agent tools are generated from it. The site has four doors: Docs, Features, Tools and Demo. Features groups what ships by what a person is trying to do, into nine groups (Sell, Buy, Make, Team, Publish, Talk, Grow, Plan and Assistant), and each feature has a showcase with a live example where the packages ship one. Tools lists build-a-boilerplate, which assembles a working mock-up for a kind of business in the browser and exports the plan as a file. Demo is a map of the features that sends a selection into build-a-boilerplate. Docs holds every technical page, for developers and for agents.
+> smrt is an MIT-licensed TypeScript stack for agentic software that people and agents use through the same screens, rules and permissions. Describe a record once and the storage, forms, API, command line and agent tools are generated from it. The site has four doors: Why smrt, Domains, Start and Docs. Domains organizes the platform into seven capability areas with explicit readiness badges (Core model & data, AI calls & inference, Agent integration, Workflows & approvals, Content & communications, Operations modules, and UI & platforms). Start brings together build-a-boilerplate, the live feature map, the component playground, and local scaffolding. Docs holds every technical page, for developers and for agents.
 
 ## Canonical technical documentation
 
-- {{SITE_ORIGIN}}/ — the landing page: what smrt is, and the way into Docs, Features, Tools and Demo
-- {{SITE_ORIGIN}}/demo — the map flow: nine groups and their features on a map, a selection, and the hand-off into build-a-boilerplate
-- {{SITE_ORIGIN}}/tools — the tools index: build-a-boilerplate, and the tooling docs for the command line and agents
-- {{SITE_ORIGIN}}/features — the nine feature sections, each with a showcase page per feature
+- {{SITE_ORIGIN}}/ — the landing page: one typed model for people and agents, interactive six-surface explorer, problems eliminated, and seven domains
+- {{SITE_ORIGIN}}/why-smrt — architectural thesis (SAADL), split stack comparison, three-plane trust boundaries, and readiness badge contract
+- {{SITE_ORIGIN}}/domains — seven horizontal platform and capability domains with explicit Stable, Preview, Experimental, and Roadmap / External badges
+- {{SITE_ORIGIN}}/domains/core-data — typed models, STI, cross-package references, multi-tenancy, field policies, secrets, and local-to-Postgres parity
+- {{SITE_ORIGIN}}/domains/ai-inference — call telemetry (_smrt_ai_*), prompts, tier fallback routing, fusions, spend gates, and human-approved directive proposals
+- {{SITE_ORIGIN}}/domains/agent-integration — dev MCP, principal-bound app MCP, branded CLI, allowlist REST, browser WebMCP, and staged human review
+- {{SITE_ORIGIN}}/domains/workflows-approvals — durable background jobs, checkpointed workflows, webhooks, and Experimental approvals/ingestion
+- {{SITE_ORIGIN}}/domains/content-comms — optional modules for articles, assets, video, voice, chat, messaging, profiles, and knowledge facts
+- {{SITE_ORIGIN}}/domains/operations-modules — optional commerce, ledgers, projects, support, timesheets, HR, inventory, and manufacturing recipes
+- {{SITE_ORIGIN}}/domains/ui-platforms — Svelte 5 UI primitives, Web collections, app runtimes, desktop bundles, and native mobile bridges
+- {{SITE_ORIGIN}}/start — unified evaluation entry: build-a-boilerplate, feature map demo, component playground, and local smrt-start scaffolding
+- {{SITE_ORIGIN}}/demo — interactive feature map that sends selections to build-a-boilerplate
+- {{SITE_ORIGIN}}/tools — tools index: build-a-boilerplate and terminal/agent tooling links
 - {{SITE_ORIGIN}}/docs — the documentation index: getting started for developers, these entry points for agents, then every technical section
 - {{SITE_ORIGIN}}/build-a-boilerplate — assemble a working mock-up for a kind of business in the browser and export the plan as a cookbook file
+- {{SITE_ORIGIN}}/brand — official smrt Design Pack: flame-with-glasses lockups, charcoal-gold palette tokens, typography, and share cards
 - {{SITE_ORIGIN}}/docs/framework/agents — agents as operators: browser agents, MCP agents and the application’s own scheduled and chat agents, all under the same permissions
 - {{SITE_ORIGIN}}/docs/reference/saadl — Software as Agentic Domain Logic and human/agent parity
 - {{SITE_ORIGIN}}/docs/capabilities/agent-legible-applications — manifests, control descriptions, MCP/WebMCP schemas, and bounded runtime awareness

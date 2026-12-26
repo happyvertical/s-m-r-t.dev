@@ -2,20 +2,24 @@
  * The site's doors, written once.
  *
  * Two lists share this module so no page repeats a label or a path by hand:
- *  - `doors`: the three places the demo map leads (BUILD, FEATURES, DOCS), read
+ *  - `doors`: the three places the demo map leads (BUILD, DOMAINS, DOCS), read
  *    by the demo route, its controls and the map's hub.
- *  - `primaryLinks`: the site header, in order: Docs, Features, Tools, Demo.
+ *  - `primaryLinks`: the site header, in order: Why smrt, Domains, Start, Docs.
  */
 
-/** build-a-boilerplate keeps its URL; it is listed under `/tools`. */
+export const WHY_SMRT_PATH = '/why-smrt';
+export const DOMAINS_PATH = '/domains';
+export const START_PATH = '/start';
+export const DOCS_PATH = '/docs';
+
+/** Interactive entry points consolidated under `/start` while keeping their direct URLs. */
 export const BUILD_PATH = '/build-a-boilerplate';
 export const FEATURES_PATH = '/features';
-export const DOCS_PATH = '/docs';
 export const TOOLS_PATH = '/tools';
 export const DEMO_PATH = '/demo';
 
 export interface Door {
-	id: 'build' | 'features' | 'docs';
+	id: 'build' | 'domains' | 'docs';
 	label: string;
 	note: string;
 	href: string;
@@ -25,7 +29,7 @@ export interface Door {
 
 export const doors: readonly Door[] = [
 	{ id: 'build', label: 'Build', note: 'build-a-boilerplate', href: BUILD_PATH, hot: true },
-	{ id: 'features', label: 'Features', note: 'showcases', href: FEATURES_PATH, hot: false },
+	{ id: 'domains', label: 'Domains', note: 'platform domains', href: DOMAINS_PATH, hot: false },
 	{ id: 'docs', label: 'Docs', note: 'for developers and agents', href: DOCS_PATH, hot: false }
 ];
 
@@ -36,8 +40,8 @@ export interface PrimaryLink {
 
 /** The header navigation, in order. */
 export const primaryLinks: readonly PrimaryLink[] = [
-	{ label: 'Docs', href: DOCS_PATH },
-	{ label: 'Features', href: FEATURES_PATH },
-	{ label: 'Tools', href: TOOLS_PATH },
-	{ label: 'Demo', href: DEMO_PATH }
+	{ label: 'Why smrt', href: WHY_SMRT_PATH },
+	{ label: 'Domains', href: DOMAINS_PATH },
+	{ label: 'Start', href: START_PATH },
+	{ label: 'Docs', href: DOCS_PATH }
 ];

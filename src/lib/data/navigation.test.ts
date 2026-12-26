@@ -1,11 +1,11 @@
 import { movedHref } from '$lib/data/doc-moves';
 import { describe, expect, it } from 'vitest';
-import { featurePath, featureSections, features } from '$lib/data/features';
+import { domainPath, domains } from '$lib/data/domains';
 import { taskGuides } from '$lib/data/task-guides';
 import {
 	documentationSectionForPathname,
 	documentationSections,
-	featureNavigation,
+	domainNavigation,
 	isDocsPathname,
 	isNavigationGroupActive,
 	isNavigationItemActive,
@@ -14,12 +14,12 @@ import {
 } from './navigation';
 
 describe('primary navigation', () => {
-	it('lists Docs · Features · Tools · Demo in order (#397)', () => {
+	it('lists Why smrt · Domains · Start · Docs in order', () => {
 		expect(primaryNavigation.map((item) => [item.label, item.href])).toEqual([
-			['Docs', '/docs'],
-			['Features', '/features'],
-			['Tools', '/tools'],
-			['Demo', '/demo']
+			['Why smrt', '/why-smrt'],
+			['Domains', '/domains'],
+			['Start', '/start'],
+			['Docs', '/docs']
 		]);
 	});
 
@@ -29,11 +29,13 @@ describe('primary navigation', () => {
 				.filter((item) => isPrimaryNavigationActive(item, pathname))
 				.map((item) => item.label);
 
-		expect(active('/tools')).toEqual(['Tools']);
-		expect(active('/build-a-boilerplate')).toEqual(['Tools']);
-		expect(active('/demo')).toEqual(['Demo']);
-		expect(active('/features')).toEqual(['Features']);
-		expect(active('/features/team/approvals')).toEqual(['Features']);
+		expect(active('/why-smrt')).toEqual(['Why smrt']);
+		expect(active('/domains')).toEqual(['Domains']);
+		expect(active('/domains/ai-inference')).toEqual(['Domains']);
+		expect(active('/start')).toEqual(['Start']);
+		expect(active('/tools')).toEqual(['Start']);
+		expect(active('/build-a-boilerplate')).toEqual(['Start']);
+		expect(active('/demo')).toEqual(['Start']);
 		for (const pathname of [
 			'/docs',
 			'/docs/foundations/objects-and-collections',
@@ -46,6 +48,7 @@ describe('primary navigation', () => {
 		}
 		expect(active('/')).toEqual([]);
 		expect(active('/playground')).toEqual([]);
+		expect(active('/brand')).toEqual([]);
 		// A lookalike prefix is not inside Docs.
 		expect(active('/docs-other')).toEqual([]);
 	});
@@ -54,7 +57,7 @@ describe('primary navigation', () => {
 		expect(isDocsPathname('/docs')).toBe(true);
 		expect(isDocsPathname('/docs/ui')).toBe(true);
 		expect(isDocsPathname('/')).toBe(false);
-		expect(isDocsPathname('/features/assistant')).toBe(false);
+		expect(isDocsPathname('/domains/agent-integration')).toBe(false);
 		expect(isDocsPathname('/docsx')).toBe(false);
 	});
 });
@@ -129,14 +132,12 @@ describe('contextual navigation', () => {
 		expect(hrefs.filter((href) => /^\/(features|blocks)(\/|$)/.test(href))).toEqual([]);
 	});
 
-	it('registers every feature section and showcase, one group per section', () => {
-		expect(featureNavigation.map((group) => group.label)).toEqual(
-			featureSections.map((section) => section.word)
-		);
-		const hrefs = new Set(featureNavigation.flatMap((group) => group.items.map((i) => i.href)));
-		expect(hrefs.size).toBe(featureSections.length + features.length);
-		for (const item of features) {
-			expect(hrefs.has(featurePath(item)), `${item.id} is not registered`).toBe(true);
+	it('registers the domains overview and all seven domain pages', () => {
+		expect(domainNavigation.map((group) => group.label)).toEqual(['Domains']);
+		const hrefs = new Set(domainNavigation.flatMap((group) => group.items.map((i) => i.href)));
+		expect(hrefs.has('/domains')).toBe(true);
+		for (const domain of domains) {
+			expect(hrefs.has(domainPath(domain.slug)), `${domain.slug} is not registered`).toBe(true);
 		}
 	});
 

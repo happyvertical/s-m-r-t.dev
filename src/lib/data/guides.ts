@@ -563,7 +563,12 @@ export const capabilityGuides: Guide[] = [
 			{
 				title: 'Adaptation stops at a human gate',
 				intro:
-					'Feedback reinforces memory automatically. A reflection runner may draft a DirectiveProposal, but it cannot activate the rewrite. A principal with personas.activate-directive must approve it, and the accepted text becomes a scoped prompt override.'
+					'Feedback reinforces memory automatically. A reflection runner may draft a DirectiveProposal, but it cannot activate the rewrite. A principal with personas.activate-directive must approve it, and the accepted text becomes a scoped prompt override.',
+				callout: {
+					variant: 'note',
+					title: 'Boundaries: directive reflection vs weight fine-tuning',
+					body: 'Persona reflection adapts instructions and prompt overrides under human approval. No weight or adapter tuning workshop ships in the smrt repository today: dataset export contracts (smrt-learning) are tracked in happyvertical/smrt#6185, and offline adapter tuning lives in the separate private smrt-training-studio repository.'
+				}
 			},
 			{
 				title: 'Agents can delegate without widening authority',
@@ -1466,8 +1471,13 @@ export const nextPageIntent = defineIntent({
 					'Keys are stored once, in smrt-secrets, and are bound to the endpoint they were entered for. The server sends a key only to that origin.',
 					'Aliases and fusions are defined by the app. A tenant can pick an allowed one, never define one.',
 					'Each usage row records where the binding came from: the user’s own key, a local model, hosted inference or the app.',
-					'Sign in with ChatGPT is also in the package, for local apps only. Upstream marks it a preview. It is never a default and never a fallback.'
-				]
+					'Sign in with ChatGPT (createChatGPTModel in @happyvertical/smrt-inference/server) is a preview for local OSS apps only — never a server default or fallback.'
+				],
+				callout: {
+					variant: 'note',
+					title: 'Tier binding and routing, not model weight fine-tuning',
+					body: 'This page covers tier binding, fallback chains, fusions, and hosted spend gates. No weight or adapter tuning workshop ships in smrt today (smrt-learning contracts remain open in happyvertical/smrt#6185, and adapter training lives in the private smrt-training-studio repository).'
+				}
 			},
 			{
 				title: 'The settings screen',

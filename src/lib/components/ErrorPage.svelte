@@ -13,11 +13,11 @@
 	</h1>
 	<span>
 		{status === 404
-			? 'The link may be out of date, or the page may have moved. The features map and the docs are good places to pick things back up.'
+			? 'The link may be out of date, or the page may have moved. The platform domains and the docs are good places to pick things back up.'
 			: (page.error?.message ?? 'Try again in a moment, or head back to the home page.')}
 	</span>
 	<div>
-		<a href="/">Home</a><a href="/features">Features</a><a href="/docs">Docs</a><a
+		<a href="/">Home</a><a href="/domains">Domains</a><a href="/docs">Docs</a><a
 			href="/docs/reference/packages">Packages →</a
 		>
 	</div>
