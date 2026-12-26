@@ -1,8 +1,9 @@
 /*
- * The site's one token set (#401). Colours and type come from the site's own
- * smrt-ui theme (src/lib/themes/site-theme.ts), delivered as static CSS on
- * <html> (site-theme.css). Each fallback is that theme's light value, which is
- * what a page paints with before the theme attributes are stamped.
+ * The site's one token set (#446 Design Pack charcoal-gold). Colours and type
+ * come from the site's own smrt-ui theme (src/lib/themes/site-theme.ts),
+ * delivered as static CSS on <html> (site-theme.css). Each fallback is that
+ * theme's light value, which is what a page paints with before the theme
+ * attributes are stamped.
  */
 :root {
 	--grid-columns: 12;
@@ -27,40 +28,39 @@
 	/* The wordmark uses Space Grotesk 700, lowercase, set tight. */
 	--site-font-wordmark: var(--site-font-display);
 	--site-font-mono: var(--smrt-font-family-mono, 'JetBrains Mono', ui-monospace, Menlo, monospace);
-	--site-paper: var(--smrt-color-background, #fafaf7);
-	--site-sunken: var(--smrt-color-surface-container, #f1f2ee);
+	--site-paper: var(--smrt-color-background, #f5ecdc);
+	--site-sunken: var(--smrt-color-surface-container, #f1e6d2);
 	--site-paper-deep: var(--site-sunken);
-	--site-surface: var(--smrt-color-surface, #ffffff);
-	--site-ink: var(--smrt-color-on-background, #17201f);
-	--site-muted: var(--smrt-color-on-surface-variant, #5b6664);
-	--site-line: var(--smrt-color-outline-variant, #dfe3de);
-	--site-line-strong: var(--smrt-color-outline-variant, #dfe3de);
-	--site-grid-line: color-mix(in srgb, var(--smrt-color-outline-variant, #dfe3de) 20%, transparent);
-	/* Pine as text or accent: readable on every surface of its scheme. */
-	--site-accent: var(--smrt-color-primary, #1d6a3c);
-	--site-accent-strong: var(--smrt-color-primary, #1d6a3c);
-	--site-accent-soft: var(--smrt-color-primary-container, #e4e9e2);
-	/* Pine as a fill, with the text that goes on it: the same in both schemes. */
-	--site-fill: #1d6a3c;
+	--site-surface: var(--smrt-color-surface, #fcf6ea);
+	--site-ink: var(--smrt-color-on-background, #241812);
+	--site-muted: var(--smrt-color-on-surface-variant, #66574a);
+	--site-line: var(--smrt-color-outline-variant, #d3c3a8);
+	--site-line-strong: var(--smrt-color-outline-variant, #d3c3a8);
+	--site-grid-line: color-mix(in srgb, var(--smrt-color-outline-variant, #d3c3a8) 28%, transparent);
+	/* Gold ink as text or accent on light, bright gold on dark. */
+	--site-accent: var(--smrt-color-primary, #8a5300);
+	--site-accent-strong: var(--smrt-color-primary, #8a5300);
+	--site-accent-soft: var(--smrt-color-primary-container, #efe0c6);
+	/* Solid fill pair that reads cleanly in both schemes. */
+	--site-fill: #8a5300;
 	--site-on-fill: #ffffff;
-	/* Brass is decoration, and text on dark surfaces. Text on a light surface
-	   takes --site-brass-ink, which is a darker brass in the light scheme. */
-	--site-brass: #d4a017;
-	--site-brass-ink: var(--smrt-color-secondary, #7a5900);
-	/* Code panels are dark in both schemes. */
-	--site-code-bg: #101817;
-	--site-code-ink: #dfe9e6;
-	--site-code-dim: #8fa19d;
-	--site-note: var(--smrt-color-primary, #1d6a3c);
-	--site-note-soft: var(--smrt-color-primary-container, #e4e9e2);
-	--site-warn: var(--smrt-color-warning, #8f5600);
+	/* Gold highlight on dark surfaces, darkened ink on light surfaces. */
+	--site-brass: #f2a817;
+	--site-brass-ink: var(--smrt-color-secondary, #6b4000);
+	/* Code panels stay dark charcoal in both schemes. */
+	--site-code-bg: #171311;
+	--site-code-ink: #fbf3ea;
+	--site-code-dim: #a6988c;
+	--site-note: var(--smrt-color-primary, #8a5300);
+	--site-note-soft: var(--smrt-color-primary-container, #efe0c6);
+	--site-warn: var(--smrt-color-warning, #854f00);
 	--site-warn-soft: var(--smrt-color-warning-container, #f3e8d2);
-	--site-danger: var(--smrt-color-error, #b3261e);
+	--site-danger: var(--smrt-color-error, #a8241d);
 	--site-danger-soft: var(--smrt-color-error-container, #f6e1de);
 	--site-ok: var(--smrt-color-success, #1d6a3c);
 	--site-ok-soft: var(--smrt-color-success-container, #e0eae2);
-	--site-neutral: var(--smrt-color-on-surface-variant, #5b6664);
-	--site-neutral-soft: var(--smrt-color-surface-container, #f1f2ee);
+	--site-neutral: var(--smrt-color-on-surface-variant, #66574a);
+	--site-neutral-soft: var(--smrt-color-surface-container, #f1e6d2);
 	--site-radius-md: var(--smrt-radius-medium, 12px);
 	--site-radius-lg: var(--smrt-radius-large, 20px);
 	--font-sans: var(--site-font-sans);
@@ -68,8 +68,8 @@
 }
 
 html[data-color-scheme='dark'] {
-	--site-code-bg: #080d0c;
-	--site-code-dim: #7f918d;
+	--site-code-bg: #110e0c;
+	--site-code-dim: #9c8f83;
 }
 
 *:focus-visible {

@@ -57,13 +57,13 @@ describe('shared site theme', () => {
 		);
 	});
 
-	it('has one pine fill and one code panel pair, and no stand-in accent tokens', () => {
+	it('has one charcoal-gold fill and one code panel pair, and no stand-in accent tokens', () => {
 		const variables = read('src/lib/styles/variables.css');
-		expect(variables).toContain('--site-fill: #1d6a3c;');
+		expect(variables).toContain('--site-fill: #8a5300;');
 		expect(variables).toContain('--site-on-fill: #ffffff;');
-		expect(variables).toContain('--site-brass: #d4a017;');
-		expect(variables).toMatch(/:root \{[^}]*--site-code-bg: #101817;/);
-		expect(variables).toMatch(/html\[data-color-scheme='dark'\] \{[^}]*--site-code-bg: #080d0c;/);
+		expect(variables).toContain('--site-brass: #f2a817;');
+		expect(variables).toMatch(/:root \{[^}]*--site-code-bg: #171311;/);
+		expect(variables).toMatch(/html\[data-color-scheme='dark'\] \{[^}]*--site-code-bg: #110e0c;/);
 		// Retired with the smrt preset's 3.6:1 pair (#332, smrt#2071).
 		expect(variables).not.toMatch(/--site-accent-ink|--site-on-accent/);
 	});

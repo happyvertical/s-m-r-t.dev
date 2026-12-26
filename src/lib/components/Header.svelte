@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import { Tooltip } from '@happyvertical/smrt-ui/ui';
 	import { getThemeContext } from '@happyvertical/smrt-ui/themes';
 	import { useAdminShell } from '@happyvertical/smrt-svelte/workspace';
@@ -41,7 +42,24 @@
 
 <div class="header-root">
 	<div class="app-bar">
-		<a href="/" class="brand" aria-label="smrt home">smrt</a>
+		<a href="/" class="brand" aria-label="smrt home">
+			<img
+				class="brand-lockup brand-lockup--light"
+				src={asset('/brand/logo/smrt-lockup-light.svg')}
+				alt=""
+				width="90"
+				height="28"
+				aria-hidden="true"
+			/>
+			<img
+				class="brand-lockup brand-lockup--dark"
+				src={asset('/brand/logo/smrt-lockup-dark.svg')}
+				alt=""
+				width="90"
+				height="28"
+				aria-hidden="true"
+			/>
+		</a>
 
 		{#if inDocs}
 			<button
@@ -152,19 +170,32 @@
 		gap: clamp(0.55rem, 1.25vw, 1.15rem);
 	}
 
-	/* The wordmark is the whole mark (#396): Gabarito 800, lowercase, set tight. */
+	/* Official Design Pack flame-with-glasses lockup (#446): min height 24px. */
 	.brand {
 		flex: 0 0 auto;
 		min-height: 44px;
-		display: flex;
+		display: inline-flex;
 		align-items: center;
-		color: var(--site-ink);
-		font-family: var(--site-font-wordmark);
-		font-size: 1.5rem;
-		font-weight: 800;
-		letter-spacing: -0.04em;
-		line-height: 1;
+		padding-inline: 4px;
 		text-decoration: none;
+	}
+
+	.brand-lockup {
+		display: block;
+		height: 28px;
+		width: auto;
+	}
+
+	.brand-lockup--dark {
+		display: none;
+	}
+
+	:global(html[data-color-scheme='dark']) .brand-lockup--light {
+		display: none;
+	}
+
+	:global(html[data-color-scheme='dark']) .brand-lockup--dark {
+		display: block;
 	}
 
 	.panel-toggle,

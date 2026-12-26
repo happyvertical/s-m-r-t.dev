@@ -558,6 +558,12 @@ export const searchItems: NavigationItem[] = [
 	whyItem,
 	demoItem,
 	toolsItem,
+	{
+		label: 'Brand kit',
+		href: '/brand',
+		description: 'smrt lockups, flame mark, charcoal-gold tokens, typography, and share cards.',
+		keywords: ['brand', 'logo', 'icons', 'colours', 'colors', 'charcoal-gold', 'design pack']
+	},
 	...featureNavigation.flatMap((group) => group.items),
 	{
 		label: 'build-a-boilerplate',

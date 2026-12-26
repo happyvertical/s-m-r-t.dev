@@ -1,11 +1,29 @@
 <script lang="ts">
+	import { asset } from '$app/paths';
 	import { primaryLinks } from '$lib/data/doors';
 	import { SMRT_VERSION } from '$lib/version';
 </script>
 
 <footer>
 	<div class="footer-inner">
-		<p class="brand">smrt</p>
+		<a class="brand" href="/" aria-label="smrt home">
+			<img
+				class="brand-lockup brand-lockup--light"
+				src={asset('/brand/logo/smrt-lockup-light.svg')}
+				alt=""
+				width="77"
+				height="24"
+				aria-hidden="true"
+			/>
+			<img
+				class="brand-lockup brand-lockup--dark"
+				src={asset('/brand/logo/smrt-lockup-dark.svg')}
+				alt=""
+				width="77"
+				height="24"
+				aria-hidden="true"
+			/>
+		</a>
 		<p>MIT licensed</p>
 		<p>
 			A <a href="https://happyvertical.com" target="_blank" rel="noreferrer">HappyVertical</a> project
@@ -15,6 +33,7 @@
 			{#each primaryLinks as link (link.href)}
 				<a href={link.href}>{link.label}</a>
 			{/each}
+			<a href="/brand">Brand</a>
 			<a href="/docs/reference/faq">FAQ</a>
 			<a href="https://github.com/happyvertical/smrt" target="_blank" rel="noreferrer">GitHub ↗</a>
 		</nav>
@@ -40,12 +59,27 @@
 	}
 
 	.brand {
-		color: var(--site-ink);
-		font-family: var(--site-font-wordmark);
-		font-size: 1.3rem;
-		font-weight: 800;
-		letter-spacing: -0.04em;
-		line-height: 1;
+		display: inline-flex;
+		align-items: center;
+		text-decoration: none;
+	}
+
+	.brand-lockup {
+		display: block;
+		height: 24px;
+		width: auto;
+	}
+
+	.brand-lockup--dark {
+		display: none;
+	}
+
+	:global(html[data-color-scheme='dark']) .brand-lockup--light {
+		display: none;
+	}
+
+	:global(html[data-color-scheme='dark']) .brand-lockup--dark {
+		display: block;
 	}
 
 	footer nav {

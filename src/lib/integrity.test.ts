@@ -147,10 +147,10 @@ describe('emitted-route inventory (#187 S4)', () => {
 	});
 
 	it('resolves exactly one active primaryNavigation item per emitted content route', () => {
-		// The header links (Docs, Features, Tools, Demo) cover every content
-		// route except the landing page (the brand link) and the standalone
-		// playground, which belong to no door by design, not by omission.
-		const noPrimaryDestination = (path: string) => path === '/' || path === '/playground';
+		// The header links cover every content route except the landing page,
+		// the standalone playground, and the footer brand kit route.
+		const noPrimaryDestination = (path: string) =>
+			path === '/' || path === '/playground' || path === '/brand';
 
 		for (const route of contentRoutes) {
 			const activeCount = primaryNavigation.filter((item) =>
