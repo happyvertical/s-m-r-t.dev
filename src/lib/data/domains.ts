@@ -113,7 +113,7 @@ export const domainLayers: DomainLayerMeta[] = [
 		id: 'core-platform',
 		label: 'Core platform',
 		summary:
-			'Foundational models, tenancy, storage, tracked AI inference, and three-plane agent integration.'
+			'Foundational models, tenancy, storage, tracked AI inference, built-in assistant & harness, and role-bound agent permissions.'
 	},
 	{
 		id: 'capability-platform',
@@ -648,19 +648,24 @@ export async function recordHumanReview(db: DatabaseInterface, callId: string, l
 		layer: 'core-platform',
 		layerLabel: 'Core platform',
 		navTitle: 'Agent integration',
-		seoTitle: 'Agent integration: WebMCP, MCP, CLI, forms and REST',
-		heroHeading: 'connect agents to your app across three clear boundaries',
-		lede: 'smrt gives coding agents, external MCP clients, and in-browser assistants separate doors into the same application logic—so reading code, calling an authenticated server, and staging edits in a user’s open form never collapse into one unsafe privilege level.',
+		seoTitle: 'Built-in assistant, harness, agent permissions, WebMCP and MCP',
+		heroHeading: 'ship a built-in assistant, background harness, and vetted external agent doors',
+		lede: 'smrt gives you an in-app assistant (AssistantDock in smrt-chat), bounded background agent orchestration (smrt-harness), and external WebMCP/MCP/CLI connections—all bound by opt-in actions, user roles, workspace isolation, staged UI review, and human approvals.',
 		readiness: [
 			{
 				status: 'Stable',
 				summary:
-					'Allowlist REST (smrt-core), read-only developer MCP and Agent Plugins 1.0.0 (smrt-dev-mcp), developer CLI (smrt-cli), and plain/progressive forms (smrt-ui, smrt-svelte).'
+					'Built-in in-app assistant (smrt-chat AssistantDock / FloatingAssistant / mountAssistantRoutes), scheduled agents (smrt-agents), role and tenant permissions (smrt-users, smrt-tenancy), allowlist REST (smrt-core), read-only dev MCP (smrt-dev-mcp), CLI (smrt-cli), and staged forms (smrt-ui, smrt-svelte).'
 			},
 			{
 				status: 'Preview',
 				summary:
-					'Browser WebMCP (smrt-web, smrt-svelte), app server MCP (smrt-app-mcp), branded app CLI (smrt-app-cli), embedded MCP Apps (smrt-mcp-apps), and OpenAI MCP adapter (smrt-mcp-openai with M8 host caveat).'
+					'Background job harness (smrt-harness), persona reflection (smrt-personas), AI spend gates (smrt-inference/gate), browser WebMCP (smrt-web, smrt-svelte), app server MCP (smrt-app-mcp), branded app CLI (smrt-app-cli), embedded MCP Apps (smrt-mcp-apps), and OpenAI adapter (smrt-mcp-openai with M8 host caveat).'
+			},
+			{
+				status: 'Experimental',
+				summary:
+					'Revision-bound approval ledgers for server tools and outbound mail (smrt-approvals).'
 			},
 			{
 				status: 'Internal',
@@ -670,26 +675,27 @@ export async function recordHumanReview(db: DatabaseInterface, callId: string, l
 		problems: [
 			{
 				problem:
+					'Worrying that an AI agent will call admin endpoints, leak another customer’s data, or act without user permission.',
+				solution:
+					'Every surface fails closed by default. @smrt({ mcp, api, cli }) opts into exact actions, smrt-users/smrt-tenancy enforce role permissions and row-level tenancy, and mounted MCP/assistant routes require a verified principal.'
+			},
+			{
+				problem:
+					'Having to build an in-app assistant UI, tool loop, and background worker harness from scratch.',
+				solution:
+					'smrt-chat ships AssistantDock, FloatingAssistant, and mountAssistantRoutes (agent id smrt-assistant), while smrt-harness (Preview) coordinates bounded headless and CLI/ACP worker turns.'
+			},
+			{
+				problem:
 					'Rewriting separate REST controllers, OpenAPI specs, CLI subcommands, MCP schemas, and browser tool handlers whenever a field changes.',
 				solution:
 					'One @smrt() model definition generates allowlisted REST, OpenAPI metadata, app MCP tools, branded CLI commands, and browser WebMCP definitions.'
 			},
 			{
 				problem:
-					'Letting an unauthenticated or confused-deputy MCP endpoint expose models you never intended to publish.',
+					'Letting an agent silently overwrite form fields or run sensitive actions with no human review or spend cap.',
 				solution:
-					'mountMcpAppRoute requires explicit models allowlists, requiredScopes, and verified principals via principalFromSessionLocals and runtime.runAsPrincipal.'
-			},
-			{
-				problem:
-					'Letting a browser agent silently submit form changes without the person seeing or approving the diff.',
-				solution:
-					'<Form webmcp> only writes staged proposals into ControlInteractionRegistry so the person explicitly clicks Apply, Clear, or Undo in <StagedControlReview>.'
-			},
-			{
-				problem: 'Conflating coding-agent documentation tools with production runtime credentials.',
-				solution:
-					'Dev MCP runs read-only against static workspace manifests and refuses project mismatches (runtime_project_mismatch), completely separate from runtime app MCP.'
+					'<Form webmcp> stages edits into <StagedControlReview> for human Apply/Clear/Undo, smrt-approvals (Experimental) holds sensitive server calls for sign-off, and smrt-inference/gate caps hosted AI spend.'
 			}
 		],
 		boundaryPlanes: [
@@ -717,6 +723,39 @@ export async function recordHumanReview(db: DatabaseInterface, callId: string, l
 			}
 		],
 		sections: [
+			{
+				title: 'Built-in in-app assistant & background agent harness',
+				status: 'Preview',
+				packages: ['smrt-chat', 'smrt-harness', 'smrt-agents', 'smrt-personas'],
+				summary:
+					'Ship a built-in conversational assistant inside your app shell alongside bounded background agent orchestration and reviewable persona learning.',
+				points: [
+					'@happyvertical/smrt-chat (Stable): AssistantDock, FloatingAssistant, and mountAssistantRoutes serve the built-in assistant (agent id smrt-assistant), seeing mounted DataSurfaceRegistry controls, streaming SSE turns (runAssistantTurn), and supporting AssistantConversationTools (@happyvertical/smrt-svelte/assistant-tools).',
+					'@happyvertical/smrt-chat/headless (Stable): runHeadlessToolTurn executes one principal-bound tool loop requiring an explicit runAsUserId, tenantId, allowedTools list, and live operation RBAC checks.',
+					'@happyvertical/smrt-harness (Preview): Node-only HarnessOrchestrator, HeadlessForeman, FixedWorkerForeman, and HarnessRegistry coordinate CLI and ACP workers over ExternalCodingAgentRuns, runHeadlessToolTurn, and runAgentTurn—checking outputs independently and publishing only after live authorize().',
+					'@happyvertical/smrt-agents (Stable) and @happyvertical/smrt-personas (Preview): run scheduled tenant agents (executeAsPrincipal) and hold ReflectionRunner directive edits in DirectiveReviewQueue for human approval.'
+				]
+			},
+			{
+				title: 'Four-layer agent permissions, staged review & spend gates',
+				status: 'Stable',
+				packages: [
+					'smrt-core',
+					'smrt-users',
+					'smrt-tenancy',
+					'smrt-ui',
+					'smrt-approvals',
+					'smrt-inference'
+				],
+				summary:
+					'Every agent—built-in or external—passes through explicit surface opt-ins, real principal and tenant boundaries, human review, and AI spend limits.',
+				points: [
+					'1. Opt-in surfaces & hidden fields (@happyvertical/smrt-core Stable): @smrt({ api, mcp, cli }) stays fail-closed unless opted in; @field({ sensitive: true, readonly: true, readPermission }) removes private fields from AI inputs, serialization, and filter clauses; ObjectRegistry.registerOverride narrows surfaces monotonically.',
+					'2. Principal, role & workspace isolation (@happyvertical/smrt-users & @happyvertical/smrt-tenancy Stable): PermissionResolver, assertOperationPermission, non-login ServicePrincipalService bot accounts, and PostgreSQL RLS bind every read and write to an authenticated user and tenant.',
+					'3. Browser staging & server approval holds (@happyvertical/smrt-ui Stable & @happyvertical/smrt-approvals Experimental): <Form webmcp> stages browser edits into <StagedControlReview> for human Apply/Clear/Undo, while ApprovalService / defineApprovalKind gates sensitive server MCP or outbound mail calls by revision hash.',
+					'4. Hosted AI spend gates (@happyvertical/smrt-inference/gate Preview): registerHostedInferenceGate enforces kill switches, subscription entitlements, and per-tenant/per-user spend caps before hosted calls run.'
+				]
+			},
 			{
 				title: 'Browser WebMCP: four tool sources & collision lock',
 				status: 'Preview',
@@ -833,12 +872,44 @@ export const POST = mountMcpAppRoute({
 		],
 		packageInventory: [
 			{
+				name: '@happyvertical/smrt-chat',
+				slug: 'smrt-chat',
+				href: packageRefHref('smrt-chat'),
+				provenance: 'Core & upstream',
+				status: 'Stable',
+				role: 'Built-in AssistantDock, FloatingAssistant, mountAssistantRoutes (smrt-assistant), ./headless, and ./assistant-conversations'
+			},
+			{
+				name: '@happyvertical/smrt-agents',
+				slug: 'smrt-agents',
+				href: packageRefHref('smrt-agents'),
+				provenance: 'Core & upstream',
+				status: 'Stable',
+				role: 'Scheduled agents, executeAsPrincipal, PrincipalRun, and ExternalCodingAgentRuns'
+			},
+			{
+				name: '@happyvertical/smrt-users',
+				slug: 'smrt-users',
+				href: packageRefHref('smrt-users'),
+				provenance: 'Core & upstream',
+				status: 'Stable',
+				role: 'PermissionResolver, assertOperationPermission, ServicePrincipalService, and PostgreSQL RLS'
+			},
+			{
+				name: '@happyvertical/smrt-tenancy',
+				slug: 'smrt-tenancy',
+				href: packageRefHref('smrt-tenancy'),
+				provenance: 'Core & upstream',
+				status: 'Stable',
+				role: 'TenantScoped row isolation, @tenantId(), and AsyncLocalStorage tenant context'
+			},
+			{
 				name: '@happyvertical/smrt-core',
 				slug: 'smrt-core',
 				href: packageRefHref('smrt-core'),
 				provenance: 'Core & upstream',
 				status: 'Stable',
-				role: 'Allowlist REST (generators/rest), OpenAPI (generators/swagger), and MCP synthesis (generators/mcp)'
+				role: 'Allowlist REST (generators/rest), OpenAPI (generators/swagger), MCP synthesis, @field policies, and registerOverride'
 			},
 			{
 				name: '@happyvertical/smrt-dev-mcp',
@@ -870,7 +941,31 @@ export const POST = mountMcpAppRoute({
 				href: packageRefHref('smrt-svelte'),
 				provenance: 'Core & upstream',
 				status: 'Stable',
-				role: 'Provider-backed <Form enhance> / <Form webmcp>, <FormScope>, 6 smrt_ui_* tools, useViewIntent, useWebMcpTool'
+				role: 'Provider-backed <Form enhance> / <Form webmcp>, <FormScope>, AssistantConversationTools, 6 smrt_ui_* tools, useViewIntent, useWebMcpTool'
+			},
+			{
+				name: '@happyvertical/smrt-harness',
+				slug: 'smrt-harness',
+				href: packageRefHref('smrt-harness'),
+				provenance: 'Core & upstream',
+				status: 'Preview',
+				role: 'Node-only HarnessOrchestrator, HeadlessForeman, CLI/ACP worker orchestration, and authorize() publish gate'
+			},
+			{
+				name: '@happyvertical/smrt-personas',
+				slug: 'smrt-personas',
+				href: packageRefHref('smrt-personas'),
+				provenance: 'Core & upstream',
+				status: 'Preview',
+				role: 'AgentPersona, ReflectionRunner, and human-approved DirectiveReviewQueue'
+			},
+			{
+				name: '@happyvertical/smrt-inference',
+				slug: 'smrt-inference',
+				href: packageRefHref('smrt-inference'),
+				provenance: 'Core & upstream',
+				status: 'Preview',
+				role: './gate kill switches and per-tenant/per-user hosted spend limits alongside tier routing'
 			},
 			{
 				name: '@happyvertical/smrt-web',
@@ -911,6 +1006,14 @@ export const POST = mountMcpAppRoute({
 				provenance: 'Core & upstream',
 				status: 'Preview',
 				role: 'Optional OpenAI navigation, settings, context, and mention adapters (M8 host acceptance open)'
+			},
+			{
+				name: '@happyvertical/smrt-approvals',
+				slug: 'smrt-approvals',
+				href: packageRefHref('smrt-approvals'),
+				provenance: 'Core & upstream',
+				status: 'Experimental',
+				role: 'ApprovalService, defineApprovalKind, createApprovalMailSendGate, and createApprovalMcpGate'
 			},
 			{
 				name: '@happyvertical/smrt-mcp-conformance-fixture',

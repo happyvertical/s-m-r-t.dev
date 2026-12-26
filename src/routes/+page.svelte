@@ -3,17 +3,17 @@
 	import SEO from '$lib/components/SEO.svelte';
 	import { KITCHEN_COMMAND } from '$lib/commands';
 
-	type SurfaceId = 'db' | 'rest' | 'ui' | 'webmcp' | 'mcp' | 'cli';
+	type SurfaceId = 'model' | 'assistant' | 'harness' | 'mcp' | 'webmcp' | 'approvals';
 
-	let activeSurface = $state<SurfaceId>('db');
+	let activeSurface = $state<SurfaceId>('model');
 
 	const surfaces: { id: SurfaceId; label: string }[] = [
-		{ id: 'db', label: 'Database & migrations' },
-		{ id: 'rest', label: 'REST API' },
-		{ id: 'ui', label: 'Browser UI & forms' },
-		{ id: 'webmcp', label: 'Browser WebMCP' },
+		{ id: 'model', label: 'Opt-in model & fields' },
+		{ id: 'assistant', label: 'Built-in assistant' },
+		{ id: 'harness', label: 'Background harness' },
 		{ id: 'mcp', label: 'App MCP' },
-		{ id: 'cli', label: 'Branded CLI' }
+		{ id: 'webmcp', label: 'Browser review' },
+		{ id: 'approvals', label: 'Approvals & spend gate' }
 	];
 
 	function handleTabKeydown(event: KeyboardEvent, index: number) {
@@ -31,7 +31,7 @@
 
 <SEO
 	title="smrt framework"
-	description="smrt is an MIT-licensed TypeScript stack for agentic software. One @smrt() model generates storage, REST, CLI, MCP, and browser screens under shared rules."
+	description="smrt is an MIT-licensed TypeScript framework for agentic apps where people, a built-in assistant, background harnesses, and external agents share one set of permissions."
 	url={siteUrl()}
 />
 
@@ -40,238 +40,407 @@
 		<div class="wrap hero-grid">
 			<div class="hero-copy">
 				<p class="kicker">TypeScript framework · MIT licensed</p>
-				<h1>One typed model for <em>people and agents</em>.</h1>
+				<h1>Apps where <em>people and agents</em> work safely together.</h1>
 				<p class="sub">
-					Define an application object once with <code>@smrt()</code>. <b>smrt</b> generates the database
-					schema, REST routes, CLI commands, MCP tools, and browser screens under one set of permissions.
+					<b>smrt</b> gives you a built-in in-app assistant, a background agent harness, and clean doors
+					for external agents—all running under the same user roles, customer workspaces, and human approval
+					checks as your screens.
 				</p>
 				<p class="cta">
 					<a class="btn" href="/start">Start building</a>
-					<a class="btn quiet" href="/domains">Explore domains</a>
+					<a class="btn quiet" href="/why-smrt">How agent permissions work</a>
 				</p>
 				<div class="install">
 					<p class="cmd"><code>{`${KITCHEN_COMMAND}`}</code></p>
 					<p class="fine">
-						Opens the planner in your browser. Pick your features, then send them to the kitchen.
+						Opens the planner in your browser. Pick what you need, then generate a working app.
 					</p>
 				</div>
 			</div>
 
+			<aside class="hero-map" aria-label="Built-in agent and permission summary">
+				<p class="map-eyebrow">Built-in + external · one permission model</p>
+				<ul class="map-lanes">
+					<li>
+						<div class="lane-head">
+							<strong>Built-in in-app assistant</strong>
+							<span class="badge stable">Stable</span>
+						</div>
+						<p>
+							<code>AssistantDock</code> and <code>FloatingAssistant</code> (<code>smrt-chat</code>)
+							live inside your app, see the open screen, and answer as the signed-in user.
+						</p>
+					</li>
+					<li>
+						<div class="lane-head">
+							<strong>Background agent harness</strong>
+							<span class="badge preview">Preview</span>
+						</div>
+						<p>
+							<code>smrt-harness</code> and <code>smrt-agents</code> run bounded multi-step worker jobs
+							that verify outputs and require live permission before publishing.
+						</p>
+					</li>
+					<li>
+						<div class="lane-head">
+							<strong>External AI &amp; browser tools</strong>
+							<span class="badge preview">Preview</span>
+						</div>
+						<p>
+							Connect MCP clients (<code>smrt-app-mcp</code>), browser agents (<code
+								>&lt;Form webmcp&gt;</code
+							>), or branded CLIs without rewriting rules.
+						</p>
+					</li>
+				</ul>
+				<div class="map-rule">
+					<span>Every door checks the same four safeguards:</span>
+					<strong>Opt-in actions · User roles &amp; workspace · Human review · AI spend caps</strong
+					>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section class="band" aria-labelledby="problems-eliminated">
+		<div class="wrap">
+			<div class="head">
+				<h2 id="problems-eliminated">Six problems smrt takes off your plate.</h2>
+				<p>
+					Building AI into a real product usually stalls on the same headaches: runaway permissions,
+					reinvented chat loops, duplicated work, and silent mistakes. Here is what smrt removes
+					from day one.
+				</p>
+			</div>
+			<ul class="problems">
+				<li class="problem-card">
+					<h3>How do we control what an agent is allowed to do?</h3>
+					<p>
+						Requests fail closed by default, and allowlists choose which actions are generated.
+						Every call runs as a real user or scoped service account inside one customer workspace,
+						browser edits stop for review, and sensitive tools can pause for human approval.
+					</p>
+				</li>
+				<li class="problem-card">
+					<h3>Do we have to build our own in-app assistant from scratch?</h3>
+					<p>
+						No. <b>smrt</b> includes a built-in assistant (<code>AssistantDock</code> and
+						<code>FloatingAssistant</code> in <code>smrt-chat</code>) that already understands your
+						screens and permitted actions, plus <code>smrt-harness</code> (<span
+							class="inline-badge">Preview</span
+						>) for background agent runs and <code>smrt-agents</code> /
+						<code>smrt-personas</code> for scheduled agents.
+					</p>
+				</li>
+				<li class="problem-card">
+					<h3>Building every feature twice — once for screens, once for AI</h3>
+					<p>
+						Usually teams build forms for users and then hand-wire separate APIs, tool schemas, and
+						prompts for AI that break whenever a field changes. In <b>smrt</b>, one definition
+						powers your database, screens, CLI, and agent tools together.
+					</p>
+				</li>
+				<li class="problem-card">
+					<h3>Agents changing data silently with no review or undo</h3>
+					<p>
+						In the browser, agents fill and stage form changes into
+						<code>&lt;StagedControlReview&gt;</code> so a person sees what changed and clicks Apply,
+						Clear, or Undo. On the server, sensitive actions route through
+						<code>smrt-approvals</code> (<span class="inline-badge">Experimental</span>) with a
+						clear audit trail.
+					</p>
+				</li>
+				<li class="problem-card">
+					<h3>Every AI call disappears into logs you can't learn from</h3>
+					<p>
+						Stop scattering hardcoded prompts and losing track of spend. Tracked AI clients record
+						call usage and costs in your database, tracked run lifecycles link multi-step jobs,
+						<code>smrt-prompts</code> layers versioned overrides, and
+						<code>recordAiEvaluation()</code> saves quality scores for model tuning.
+					</p>
+				</li>
+				<li class="problem-card">
+					<h3>Months of SaaS plumbing before you build your product</h3>
+					<p>
+						Users, logins, roles, customer workspaces, background jobs, database migrations, email
+						and chat channels, and web or mobile shells come ready to compose—and already follow the
+						same agent and permission rules.
+					</p>
+				</li>
+			</ul>
+			<p class="more"><a href="/why-smrt">Read the full guide on architecture and safety →</a></p>
+		</div>
+	</section>
+
+	<section class="band" aria-labelledby="agent-permissions">
+		<div class="wrap">
+			<div class="head">
+				<h2 id="agent-permissions">One built-in agent stack. Clear permissions everywhere.</h2>
+				<p>
+					Whether an action comes from your built-in assistant, a background harness, an external
+					MCP client, or a browser tab, it passes through the same rules.
+				</p>
+			</div>
+
+			<div class="agent-grid">
+				<div class="agent-pillar">
+					<div class="pillar-top">
+						<h3>Built-in assistant vs external agents</h3>
+					</div>
+					<ul class="stack-list">
+						<li>
+							<strong>In-app assistant (<code>smrt-chat</code> · Stable)</strong>
+							<span>
+								<code>AssistantDock</code>, <code>FloatingAssistant</code>, and
+								<code>mountAssistantRoutes</code> ship a conversational assistant (agent id
+								<code>smrt-assistant</code>) wired directly to mounted page surfaces and user
+								sessions.
+							</span>
+						</li>
+						<li>
+							<strong>Background harness (<code>smrt-harness</code> · Preview)</strong>
+							<span>
+								<code>HarnessOrchestrator</code> and <code>HeadlessForeman</code> run bounded
+								headless tool turns (<code>runHeadlessToolTurn</code>) and CLI/ACP workers, checking
+								outputs before publishing.
+							</span>
+						</li>
+						<li>
+							<strong
+								>Scheduled &amp; learning agents (<code>smrt-agents</code> /
+								<code>smrt-personas</code>)</strong
+							>
+							<span>
+								Run scheduled tenant agents (<code>Stable</code>) and review proposed instruction
+								changes in <code>DirectiveReviewQueue</code> (<code>Preview</code>) before anything
+								changes.
+							</span>
+						</li>
+						<li>
+							<strong
+								>External agents (<code>smrt-app-mcp</code>, <code>smrt-web</code>,
+								<code>smrt-app-cli</code>)</strong
+							>
+							<span>
+								Offer the same vetted tools to Claude, ChatGPT (<code>Preview</code>), browser
+								WebMCP, and terminal CLIs without building a second backend.
+							</span>
+						</li>
+					</ul>
+				</div>
+
+				<div class="agent-pillar">
+					<div class="pillar-top">
+						<h3>The four layers of agent permissions</h3>
+					</div>
+					<ol class="layers-list">
+						<li>
+							<span class="layer-num">01</span>
+							<div>
+								<strong>Opt-in actions &amp; hidden fields (<code>smrt-core</code>)</strong>
+								<p>
+									API and MCP requests require authentication by default, while
+									<code>@smrt({`{ api: false }`})</code> or <code>include</code> lists narrow which
+									routes and tools are generated. <code>@field({`{ sensitive: true }`})</code> stays out
+									of AI inputs and filters.
+								</p>
+							</div>
+						</li>
+						<li>
+							<span class="layer-num">02</span>
+							<div>
+								<strong
+									>Real user, role &amp; workspace checks (<code>smrt-users</code>,
+									<code>smrt-tenancy</code>)</strong
+								>
+								<p>
+									Agents act as the signed-in person or a non-login service account, checked by role
+									permissions, <code>requiredScopes</code>, and PostgreSQL row-level isolation.
+								</p>
+							</div>
+						</li>
+						<li>
+							<span class="layer-num">03</span>
+							<div>
+								<strong>Human review in browser &amp; approvals on server</strong>
+								<p>
+									<code>&lt;Form webmcp&gt;</code> stages edits in
+									<code>&lt;StagedControlReview&gt;</code>
+									for Apply/Undo, while <code>smrt-approvals</code> (<span class="inline-badge"
+										>Experimental</span
+									>) holds sensitive server actions for sign-off.
+								</p>
+							</div>
+						</li>
+						<li>
+							<span class="layer-num">04</span>
+							<div>
+								<strong
+									>AI spend limits &amp; full run audit (<code>smrt-inference/gate</code>)</strong
+								>
+								<p>
+									<code>registerHostedInferenceGate</code> enforces kill switches and
+									per-user/workspace spend caps before a hosted model call runs, while
+									<code>_smrt_ai_runs</code> logs every step.
+								</p>
+							</div>
+						</li>
+					</ol>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="band" aria-labelledby="code-showcase">
+		<div class="wrap">
+			<div class="head">
+				<h2 id="code-showcase">See the built-in agent and permission wiring in real code.</h2>
+				<p>
+					Here is how one <code>SupportCase</code> model connects to the built-in assistant, background
+					harness, external MCP, staged browser forms, server approvals, and spend caps—using shipped
+					APIs.
+				</p>
+			</div>
+
 			<div class="panel">
 				<div class="panel-top">
-					<p class="file">src/lib/objects/Widget.ts</p>
+					<p class="file">src/lib/objects/SupportCase.ts</p>
 					<!-- A scrollable region must be focusable (axe scrollable-region-focusable). -->
 					<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-					<pre tabindex="0" role="group" aria-label="The Widget model"><code
-							>{`import { TenantScoped, tenantId } from '@happyvertical/smrt-tenancy';
+					<pre
+						tabindex="0"
+						role="group"
+						aria-label="The SupportCase model with opt-in agent rules"><code
+							>{`import { field, smrt, SmrtObject } from '@happyvertical/smrt-core';
+import { TenantScoped, tenantId } from '@happyvertical/smrt-tenancy';
 
 @TenantScoped({ mode: 'required' })
-@smrt({ api: { include: ['list', 'create'] }, mcp: true, cli: true })
-export class Widget extends SmrtObject {
+@smrt({
+  api: { include: ['list', 'get', 'update', 'triage'] },
+  mcp: { include: ['list', 'get', 'triage'] },
+  cli: { include: ['list', 'triage'] }
+})
+export class SupportCase extends SmrtObject {
   @tenantId()
   tenantId = '';
 
-  name = '';
-  inStock = 0;
-  leftHanded = false;
+  summary = '';
+  priority = 'normal';
+
+  @field({ sensitive: true })
+  internalNotes = '';
+
+  async triage(priority: 'normal' | 'urgent') {
+    this.priority = priority;
+    await this.save();
+  }
 }`}</code
 						></pre>
 				</div>
 
 				<div class="surfaces-bar">
-					<span id="surface-label" class="bar-label">Six generated surfaces</span>
+					<span id="surface-label" class="bar-label">Six agent &amp; permission layers</span>
 					<div class="tabs" role="tablist" aria-labelledby="surface-label">
-						<button
-							id="tab-db"
-							type="button"
-							role="tab"
-							aria-selected={activeSurface === 'db'}
-							aria-controls="panel-db"
-							tabindex={activeSurface === 'db' ? 0 : -1}
-							onclick={() => (activeSurface = 'db')}
-							onkeydown={(e) => handleTabKeydown(e, 0)}
-						>
-							Database &amp; migrations
-						</button>
-						<button
-							id="tab-rest"
-							type="button"
-							role="tab"
-							aria-selected={activeSurface === 'rest'}
-							aria-controls="panel-rest"
-							tabindex={activeSurface === 'rest' ? 0 : -1}
-							onclick={() => (activeSurface = 'rest')}
-							onkeydown={(e) => handleTabKeydown(e, 1)}
-						>
-							REST API
-						</button>
-						<button
-							id="tab-ui"
-							type="button"
-							role="tab"
-							aria-selected={activeSurface === 'ui'}
-							aria-controls="panel-ui"
-							tabindex={activeSurface === 'ui' ? 0 : -1}
-							onclick={() => (activeSurface = 'ui')}
-							onkeydown={(e) => handleTabKeydown(e, 2)}
-						>
-							Browser UI &amp; forms
-						</button>
-						<button
-							id="tab-webmcp"
-							type="button"
-							role="tab"
-							aria-selected={activeSurface === 'webmcp'}
-							aria-controls="panel-webmcp"
-							tabindex={activeSurface === 'webmcp' ? 0 : -1}
-							onclick={() => (activeSurface = 'webmcp')}
-							onkeydown={(e) => handleTabKeydown(e, 3)}
-						>
-							Browser WebMCP
-						</button>
-						<button
-							id="tab-mcp"
-							type="button"
-							role="tab"
-							aria-selected={activeSurface === 'mcp'}
-							aria-controls="panel-mcp"
-							tabindex={activeSurface === 'mcp' ? 0 : -1}
-							onclick={() => (activeSurface = 'mcp')}
-							onkeydown={(e) => handleTabKeydown(e, 4)}
-						>
-							App MCP
-						</button>
-						<button
-							id="tab-cli"
-							type="button"
-							role="tab"
-							aria-selected={activeSurface === 'cli'}
-							aria-controls="panel-cli"
-							tabindex={activeSurface === 'cli' ? 0 : -1}
-							onclick={() => (activeSurface = 'cli')}
-							onkeydown={(e) => handleTabKeydown(e, 5)}
-						>
-							Branded CLI
-						</button>
+						{#each surfaces as surface, index (surface.id)}
+							<button
+								id={`tab-${surface.id}`}
+								type="button"
+								role="tab"
+								aria-selected={activeSurface === surface.id}
+								aria-controls={`panel-${surface.id}`}
+								tabindex={activeSurface === surface.id ? 0 : -1}
+								onclick={() => (activeSurface = surface.id)}
+								onkeydown={(e) => handleTabKeydown(e, index)}
+							>
+								{surface.label}
+							</button>
+						{/each}
 					</div>
 				</div>
 
 				<p class="sr" role="status">
-					{#if activeSurface === 'db'}
-						Showing Database and migrations surface
-					{:else if activeSurface === 'rest'}
-						Showing REST API surface
-					{:else if activeSurface === 'ui'}
-						Showing Browser UI and forms surface
-					{:else if activeSurface === 'webmcp'}
-						Showing Browser WebMCP surface
+					{#if activeSurface === 'model'}
+						Showing Opt-in model and fields layer
+					{:else if activeSurface === 'assistant'}
+						Showing Built-in assistant layer
+					{:else if activeSurface === 'harness'}
+						Showing Background harness layer
 					{:else if activeSurface === 'mcp'}
-						Showing App MCP surface
+						Showing App MCP layer
+					{:else if activeSurface === 'webmcp'}
+						Showing Browser review layer
 					{:else}
-						Showing Branded CLI surface
+						Showing Approvals and spend gate layer
 					{/if}
 				</p>
 
 				<div class="answer">
 					<div
-						id="panel-db"
+						id="panel-model"
 						role="tabpanel"
-						aria-labelledby="tab-db"
-						hidden={activeSurface !== 'db'}
+						aria-labelledby="tab-model"
+						hidden={activeSurface !== 'model'}
 					>
 						<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-						<pre tabindex="0" role="group" aria-label="Generated schema and migration check"><code
-								>{`$ smrt db:generate && smrt db:status --parity
-
--- SQLite / PostgreSQL / DuckDB
-CREATE TABLE widgets (
-  id TEXT PRIMARY KEY,
-  tenant_id TEXT NOT NULL,
-  name TEXT NOT NULL DEFAULT '',
-  in_stock INTEGER NOT NULL DEFAULT 0,
-  left_handed BOOLEAN NOT NULL DEFAULT false
-);`}</code
+						<pre
+							tabindex="0"
+							role="group"
+							aria-label="Default-closed opt-in and sensitive field"><code
+								>{`// Fail-closed requests & narrowed surfaces (@happyvertical/smrt-core + @happyvertical/smrt-tenancy):
+// 1. Explicit include lists restrict generated API/MCP/CLI operations (delete/create stay off).
+// 2. Generated API routes require auth unless public is set; @field({ sensitive: true }) omits
+//    internalNotes from API, MCP, and AI serialization and rejects where-clause filters.
+// 3. @TenantScoped({ mode: 'required' }) blocks any query without an active tenant context.`}</code
 							></pre>
 					</div>
 
 					<div
-						id="panel-rest"
+						id="panel-assistant"
 						role="tabpanel"
-						aria-labelledby="tab-rest"
-						hidden={activeSurface !== 'rest'}
+						aria-labelledby="tab-assistant"
+						hidden={activeSurface !== 'assistant'}
 					>
 						<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-						<pre tabindex="0" role="group" aria-label="Generated REST API response"><code
-								>{`GET /api/widgets
-Authorization: Bearer <principal-token>
-Scope: widgets.read · Allowlist: ['list', 'create']
+						<pre
+							tabindex="0"
+							role="group"
+							aria-label="Built-in in-app assistant routes and UI"><code
+								>{`// src/routes/api/assistant/[...path]/+server.ts (@happyvertical/smrt-chat/sveltekit)
+import { mountAssistantRoutes } from '@happyvertical/smrt-chat/sveltekit';
+import { runtime } from '$lib/server/smrt';
 
-200 OK
-[
-  { "name": "Left-handed doodad", "inStock": 40, "leftHanded": true },
-  { "name": "Gizmo, regular", "inStock": 400, "leftHanded": false },
-  { "name": "Nick-nack, assorted", "inStock": 12, "leftHanded": false }
-]`}</code
+export const { GET, POST } = mountAssistantRoutes({
+  allowedTools: ['support_cases.read', 'support_cases.triage'],
+  runtime
+});
+
+// +layout.svelte: <FloatingAssistant {transport} {registry} contextMode="server" />`}</code
 							></pre>
 					</div>
 
 					<div
-						id="panel-ui"
+						id="panel-harness"
 						role="tabpanel"
-						aria-labelledby="tab-ui"
-						hidden={activeSurface !== 'ui'}
-					>
-						<div class="screen">
-							<table>
-								<caption>
-									<b>Widgets</b>
-									<span>Acme Corp · 3 of 3</span>
-								</caption>
-								<thead class="sr">
-									<tr>
-										<th scope="col">Name</th>
-										<th scope="col">Kind</th>
-										<th scope="col">In stock</th>
-									</tr>
-								</thead>
-								<tbody>
-									<tr>
-										<td>Left-handed doodad</td>
-										<td class="kind">left-handed</td>
-										<td class="count">40</td>
-									</tr>
-									<tr>
-										<td>Gizmo, regular</td>
-										<td class="kind"></td>
-										<td class="count">400</td>
-									</tr>
-									<tr>
-										<td>Nick-nack, assorted</td>
-										<td class="kind"></td>
-										<td class="count">12</td>
-									</tr>
-								</tbody>
-							</table>
-							<p class="screen-foot">
-								Rendered with <code>&lt;Form enhance&gt;</code> and a reactive
-								<code>smrt-web</code> collection.
-							</p>
-						</div>
-					</div>
-
-					<div
-						id="panel-webmcp"
-						role="tabpanel"
-						aria-labelledby="tab-webmcp"
-						hidden={activeSurface !== 'webmcp'}
+						aria-labelledby="tab-harness"
+						hidden={activeSurface !== 'harness'}
 					>
 						<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-						<pre tabindex="0" role="group" aria-label="Browser WebMCP staged control flow"><code
-								>{`// <Form id="widget-editor" webmcp> registers widget-editor_stage_changes
-// Agent proposals stage into ControlInteractionRegistry for human review
-→ tool call  widget-editor_stage_changes({ inStock: 45 })
-← staged for Acme Corp · awaiting person in <StagedControlReview>
-   [ Apply ]   [ Clear ]   [ Undo ]`}</code
+						<pre
+							tabindex="0"
+							role="group"
+							aria-label="Background harness and headless tool turn"><code
+								>{`// Worker tool turn (@happyvertical/smrt-chat/headless) + @happyvertical/smrt-harness (Preview)
+import { runHeadlessToolTurn } from '@happyvertical/smrt-chat/headless';
+import { HarnessOrchestrator } from '@happyvertical/smrt-harness';
+
+const turn = await runHeadlessToolTurn({
+  ai,
+  db,
+  messages: [{ role: 'user', content: 'Triage urgent billing tickets.' }],
+  principal: { runAsUserId: serviceUserId, tenantId, allowedTools: ['triage_case'] },
+  tools: [{ ...triageTool, operation: { collection: 'support_cases', action: 'triage' } }]
+});
+// HarnessOrchestrator checks authorize(job, 'dispatch' | 'publish') before acting or publishing`}</code
 							></pre>
 					</div>
 
@@ -282,85 +451,74 @@ Scope: widgets.read · Allowlist: ['list', 'create']
 						hidden={activeSurface !== 'mcp'}
 					>
 						<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-						<pre tabindex="0" role="group" aria-label="App MCP tool call and result"><code
-								>{`// mountMcpAppRoute binds principal, tenant, and requiredScopes
-→ tool call  widget_list  (widgets.read)
+						<pre tabindex="0" role="group" aria-label="Principal-bound App MCP route"><code
+								>{`// src/routes/api/mcp/+server.ts (@happyvertical/smrt-app-mcp/sveltekit)
+import { mountMcpAppRoute } from '@happyvertical/smrt-app-mcp/sveltekit';
+import { runtime } from '$lib/server/smrt';
+import { SupportCase } from '$lib/objects/SupportCase';
 
-← result
-[
-  { "name": "Left-handed doodad", "inStock": 40, "leftHanded": true },
-  { "name": "Gizmo, regular", "inStock": 400, "leftHanded": false },
-  { "name": "Nick-nack, assorted", "inStock": 12, "leftHanded": false }
-]`}</code
+export const POST = mountMcpAppRoute({
+  runtime,
+  models: [SupportCase],
+  requiredScopes: ['support_cases.read', 'support_cases.triage'],
+  effects: ['read', 'write', 'destructive']
+});`}</code
 							></pre>
 					</div>
 
 					<div
-						id="panel-cli"
+						id="panel-webmcp"
 						role="tabpanel"
-						aria-labelledby="tab-cli"
-						hidden={activeSurface !== 'cli'}
+						aria-labelledby="tab-webmcp"
+						hidden={activeSurface !== 'webmcp'}
 					>
 						<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-						<pre tabindex="0" role="group" aria-label="Branded CLI output"><code
-								>{`$ smrt widget list    # generated with @happyvertical/smrt-app-cli
+						<pre tabindex="0" role="group" aria-label="Browser WebMCP staged form review"><code
+								>{`<!-- @happyvertical/smrt-svelte/forms + @happyvertical/smrt-ui/forms -->
+<Form formId="case-editor" webmcp method="POST" action="?/save" {enhance} stagedReview>
+  <TextInput name="summary" label="Summary" />
+  <TextInput name="priority" label="Priority" />
+</Form>
 
-NAME                   IN STOCK  LEFT HANDED
-Left-handed doodad           40  true
-Gizmo, regular              400  false
-Nick-nack, assorted          12  false`}</code
+<!-- Tool call stages changes for Acme Corp; never auto-submits: -->
+<!-- <StagedControlReview /> renders [ Apply ] [ Clear ] [ Undo ] for the person -->`}</code
+							></pre>
+					</div>
+
+					<div
+						id="panel-approvals"
+						role="tabpanel"
+						aria-labelledby="tab-approvals"
+						hidden={activeSurface !== 'approvals'}
+					>
+						<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+						<pre tabindex="0" role="group" aria-label="Server approval hold and AI spend gate"><code
+								>{`import { ApprovalService, createApprovalMcpGate } from '@happyvertical/smrt-approvals';
+import { createMcpAppServer } from '@happyvertical/smrt-app-mcp';
+import { mountMcpRoute } from '@happyvertical/smrt-app-mcp/sveltekit';
+import { registerHostedInferenceGate } from '@happyvertical/smrt-inference/gate';
+
+const approvals = createApprovalMcpGate({ service: new ApprovalService({ db }) });
+const mcpServer = createMcpAppServer({
+  smrtOptions: () => ({ db }),
+  allowedClassNames: ['SupportCase'],
+  confirmTools: ['supportcase_triage'],
+  approvals // holds confirmed tool calls as pending until a human approves
+});
+export const POST = mountMcpRoute(mcpServer);
+registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + tenant/user spend caps`}</code
 							></pre>
 					</div>
 				</div>
 
 				<p class="same">
-					<span>Same widgets. Same rules.</span>
-					<span>One permission across every surface: <code>widgets.read</code></span>
+					<span>Same SupportCase. Same rules.</span>
+					<span
+						>Every door checks <code>@TenantScoped</code> plus explicit scopes like
+						<code>support_cases.read</code> and <code>support_cases.triage</code></span
+					>
 				</p>
 			</div>
-		</div>
-	</section>
-
-	<section class="band" aria-labelledby="problems-eliminated">
-		<div class="wrap">
-			<div class="head">
-				<h2 id="problems-eliminated">Four problems smrt removes from day one.</h2>
-				<p>
-					Most teams spend months wiring separate validators, agent wrappers, AI loggers, and tenant
-					filters. smrt handles them from one model.
-				</p>
-			</div>
-			<ul class="problems">
-				<li class="problem-card">
-					<h3>Stop rewriting interfaces per surface</h3>
-					<p>
-						Change one field on <code>SmrtObject</code> and update your migrations, REST allowlists, CLI
-						commands, MCP tools, and browser forms together.
-					</p>
-				</li>
-				<li class="problem-card">
-					<h3>Stop flying blind on AI calls and prompts</h3>
-					<p>
-						Every model call records a <code>_smrt_ai_usage</code> row, links multi-call runs, layers
-						tenant prompt overrides, and routes tier fallbacks across providers.
-					</p>
-				</li>
-				<li class="problem-card">
-					<h3>Stop letting agents edit UI without review</h3>
-					<p>
-						Browser WebMCP starts read-only. <code>&lt;Form webmcp&gt;</code> stages proposed edits
-						into <code>&lt;StagedControlReview&gt;</code> so a person clicks Apply, Clear, or Undo.
-					</p>
-				</li>
-				<li class="problem-card">
-					<h3>Stop fighting tenant leaks and schema drift</h3>
-					<p>
-						Enforce row-level tenant isolation, Single Table Inheritance, cross-package links, and
-						explicit migration parity with zero runtime schema mutations.
-					</p>
-				</li>
-			</ul>
-			<p class="more"><a href="/why-smrt">Read the full architecture thesis →</a></p>
 		</div>
 	</section>
 
@@ -397,7 +555,7 @@ Nick-nack, assorted          12  false`}</code
 						<h3>AI Calls, Prompts, Inference &amp; Learning</h3>
 						<p>
 							<code>_smrt_ai_*</code> usage and run telemetry, prompt overrides, quality-tier fallback
-							chains, fusions, and reviewable persona directives.
+							chains, spend gates, and reviewable persona directives.
 						</p>
 					</a>
 				</li>
@@ -408,10 +566,10 @@ Nick-nack, assorted          12  false`}</code
 							<span class="badge stable">Stable</span>
 							<span class="badge preview">Preview</span>
 						</div>
-						<h3>Agent Integration: WebMCP, MCP, CLI &amp; Forms</h3>
+						<h3>Built-in Assistant, Harness, Permissions &amp; MCP</h3>
 						<p>
-							Read-only dev MCP, principal-bound app MCP, branded CLI, browser WebMCP staging, and
-							governed chat docks.
+							Built-in <code>AssistantDock</code>, <code>smrt-harness</code> orchestration, role/tenant
+							agent permissions, browser WebMCP staging, and principal-bound MCP/CLI.
 						</p>
 					</a>
 				</li>
@@ -424,8 +582,8 @@ Nick-nack, assorted          12  false`}</code
 						</div>
 						<h3>Workflows, Jobs, Ingestion &amp; Approvals</h3>
 						<p>
-							Background jobs and workflows alongside experimental ingestion and human-in-the-loop
-							approval holds.
+							Background jobs and workflows alongside <code>smrt-harness</code> orchestration and experimental
+							human-in-the-loop approval ledgers.
 						</p>
 					</a>
 				</li>
@@ -508,8 +666,8 @@ Nick-nack, assorted          12  false`}</code
 					<span class="tag">from scratch</span>
 					<h3>Clone smrt-start</h3>
 					<p>
-						Begin with the minimal template: local SQLite, one owner, a notes model, an assistant
-						dock, and read-only dev MCP.
+						Begin with the minimal template: local SQLite, one owner, a notes model, read-only dev
+						MCP, and WebMCP starter wiring.
 					</p>
 					<a class="go" href="/docs/getting-started/smrt-start">Get smrt-start →</a>
 				</li>
@@ -551,10 +709,6 @@ Nick-nack, assorted          12  false`}</code
 
 <style>
 	.landing {
-		--screen-bg: #fbfcfa;
-		--screen-ink: #17201f;
-		--screen-muted: #5b6664;
-		--screen-line: #e3e7e2;
 		--panel-line: rgb(255 255 255 / 10%);
 		color: var(--site-ink);
 		font-family: var(--site-font-sans);
@@ -577,11 +731,11 @@ Nick-nack, assorted          12  false`}</code
 	}
 
 	.hero {
-		padding-block: 68px 76px;
+		padding-block: 68px 72px;
 	}
 	.hero-grid {
 		display: grid;
-		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
 		gap: 44px;
 		align-items: start;
 	}
@@ -599,7 +753,7 @@ Nick-nack, assorted          12  false`}</code
 	}
 	h1 {
 		font-family: var(--site-font-display);
-		font-size: clamp(2.3rem, 4.9vw, 3.7rem);
+		font-size: clamp(2.3rem, 4.9vw, 3.65rem);
 		font-weight: 700;
 		letter-spacing: -0.03em;
 		line-height: 1.03;
@@ -615,17 +769,13 @@ Nick-nack, assorted          12  false`}</code
 		text-decoration-skip-ink: none;
 	}
 	.sub {
-		max-width: 33em;
+		max-width: 34em;
 		color: var(--site-muted);
 		font-size: 1.08rem;
 	}
 	.sub b {
 		color: var(--site-ink);
 		font-weight: 600;
-	}
-	.sub code {
-		font-family: var(--site-font-mono);
-		font-size: 0.92em;
 	}
 	.cta {
 		display: flex;
@@ -685,7 +835,249 @@ Nick-nack, assorted          12  false`}</code
 		font-size: 0.85rem;
 	}
 
-	/* 6-surface interactive explorer panel */
+	/* Above-the-fold built-in + external agent summary card */
+	.hero-map {
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		padding: 22px;
+		border: 1px solid var(--panel-line);
+		border-radius: 16px;
+		background: var(--site-code-bg);
+		color: var(--site-code-ink);
+	}
+	.map-eyebrow {
+		color: var(--site-brass);
+		font-family: var(--site-font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+	.map-lanes {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		list-style: none;
+	}
+	.map-lanes li {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 14px 16px;
+		border: 1px solid rgb(255 255 255 / 12%);
+		border-radius: 12px;
+		background: rgb(255 255 255 / 4%);
+	}
+	.lane-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+	.lane-head strong {
+		font-family: var(--site-font-display);
+		font-size: 1.02rem;
+		font-weight: 700;
+	}
+	.map-lanes p {
+		color: var(--site-code-dim);
+		font-size: 0.88rem;
+		line-height: 1.5;
+	}
+	.map-lanes code {
+		font-family: var(--site-font-mono);
+		font-size: 0.86em;
+		color: var(--site-code-ink);
+	}
+	.map-rule {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding-top: 12px;
+		border-top: 1px solid var(--panel-line);
+		font-size: 0.84rem;
+	}
+	.map-rule span {
+		color: var(--site-code-dim);
+	}
+	.map-rule strong {
+		color: var(--site-brass);
+		font-family: var(--site-font-mono);
+		font-size: 0.8rem;
+		font-weight: 600;
+	}
+
+	/* bands */
+	.band {
+		padding-block: 68px;
+		border-top: 1px solid var(--site-line);
+	}
+	.band.solid {
+		border-top-color: transparent;
+		background: var(--site-fill);
+		color: var(--site-on-fill);
+	}
+	.head {
+		max-width: 44em;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin-bottom: 32px;
+	}
+	h2 {
+		font-family: var(--site-font-display);
+		font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+		font-weight: 700;
+		letter-spacing: -0.025em;
+		line-height: 1.08;
+		text-wrap: balance;
+	}
+	.head p {
+		color: var(--site-muted);
+		font-size: 1.02rem;
+	}
+	.head code {
+		font-family: var(--site-font-mono);
+		font-size: 0.9em;
+		color: var(--site-ink);
+	}
+	.band.solid .head p {
+		color: var(--site-on-fill);
+	}
+	.band.solid .head::before {
+		content: '';
+		width: 56px;
+		height: 6px;
+		border-radius: 3px;
+		background: var(--site-brass);
+	}
+	ul {
+		list-style: none;
+	}
+
+	/* 6 human-word problem cards */
+	.problems {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 14px;
+	}
+	.problem-card {
+		padding: 22px 24px;
+		border: 1px solid var(--site-line);
+		border-top: 3px solid var(--site-brass);
+		border-radius: 14px;
+		background: var(--site-surface);
+	}
+	.problem-card h3 {
+		font-family: var(--site-font-display);
+		font-size: 1.18rem;
+		font-weight: 700;
+		line-height: 1.25;
+	}
+	.problem-card p {
+		margin-top: 8px;
+		color: var(--site-muted);
+		font-size: 0.95rem;
+	}
+	.problem-card code,
+	.agent-pillar code {
+		font-family: var(--site-font-mono);
+		font-size: 0.87em;
+		color: var(--site-ink);
+	}
+	.inline-badge {
+		display: inline-block;
+		padding: 1px 6px;
+		border-radius: 999px;
+		background: var(--site-warn-soft);
+		color: var(--site-warn);
+		font-family: var(--site-font-mono);
+		font-size: 0.72em;
+		font-weight: 700;
+		vertical-align: baseline;
+	}
+
+	/* Built-in agent & 4-layer permissions section */
+	.agent-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 18px;
+	}
+	.agent-pillar {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		padding: 24px;
+		border: 1px solid var(--site-line);
+		border-radius: 14px;
+		background: var(--site-surface);
+	}
+	.pillar-top h3 {
+		font-family: var(--site-font-display);
+		font-size: 1.24rem;
+		font-weight: 700;
+		letter-spacing: -0.015em;
+	}
+	.stack-list,
+	.layers-list {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		list-style: none;
+	}
+	.stack-list li {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding-top: 12px;
+		border-top: 1px solid var(--site-line);
+	}
+	.stack-list li:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+	.stack-list strong,
+	.layers-list strong {
+		font-size: 0.96rem;
+		font-weight: 700;
+		color: var(--site-ink);
+	}
+	.stack-list span,
+	.layers-list p {
+		color: var(--site-muted);
+		font-size: 0.9rem;
+		line-height: 1.55;
+	}
+	.layers-list li {
+		display: grid;
+		grid-template-columns: 2.2rem minmax(0, 1fr);
+		gap: 12px;
+		align-items: start;
+		padding-top: 12px;
+		border-top: 1px solid var(--site-line);
+	}
+	.layers-list li:first-child {
+		padding-top: 0;
+		border-top: 0;
+	}
+	.layer-num {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 8px;
+		background: var(--site-sunken);
+		border: 1px solid var(--site-line-strong);
+		color: var(--site-accent);
+		font-family: var(--site-font-mono);
+		font-size: 0.78rem;
+		font-weight: 700;
+	}
+
+	/* Below-the-fold agentic & permission code explorer */
 	.panel {
 		min-width: 0;
 		display: flex;
@@ -760,58 +1152,8 @@ Nick-nack, assorted          12  false`}</code
 		font-weight: 600;
 	}
 	.answer {
-		min-height: 224px;
+		min-height: 170px;
 		padding: 18px 20px 20px;
-	}
-	.screen {
-		padding: 14px 16px;
-		border-radius: 10px;
-		background: var(--screen-bg);
-		color: var(--screen-ink);
-		font-size: 0.85rem;
-	}
-	table {
-		width: 100%;
-		border-collapse: collapse;
-	}
-	caption {
-		padding-bottom: 8px;
-		text-align: start;
-	}
-	caption b {
-		font-family: var(--site-font-display);
-		font-size: 1.05rem;
-	}
-	caption span {
-		float: inline-end;
-		padding-top: 0.3em;
-		color: var(--screen-muted);
-		font-size: 0.78rem;
-	}
-	td {
-		padding: 7px 0;
-		border-top: 1px solid var(--screen-line);
-	}
-	td.kind {
-		padding-inline: 16px;
-		color: var(--screen-muted);
-		text-align: end;
-	}
-	td.count {
-		width: 1%;
-		font-variant-numeric: tabular-nums;
-		text-align: end;
-	}
-	.screen-foot {
-		margin-top: 10px;
-		padding-top: 8px;
-		border-top: 1px solid var(--screen-line);
-		color: var(--screen-muted);
-		font-size: 0.78rem;
-	}
-	.screen-foot code {
-		font-family: var(--site-font-mono);
-		color: var(--screen-ink);
 	}
 	.same {
 		display: flex;
@@ -825,79 +1167,6 @@ Nick-nack, assorted          12  false`}</code
 	.same code {
 		color: var(--site-brass);
 		font-family: var(--site-font-mono);
-	}
-
-	/* bands */
-	.band {
-		padding-block: 68px;
-		border-top: 1px solid var(--site-line);
-	}
-	.band.solid {
-		border-top-color: transparent;
-		background: var(--site-fill);
-		color: var(--site-on-fill);
-	}
-	.head {
-		max-width: 42em;
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-		margin-bottom: 32px;
-	}
-	h2 {
-		font-family: var(--site-font-display);
-		font-size: clamp(1.65rem, 3.2vw, 2.35rem);
-		font-weight: 700;
-		letter-spacing: -0.025em;
-		line-height: 1.08;
-		text-wrap: balance;
-	}
-	.head p {
-		color: var(--site-muted);
-		font-size: 1.02rem;
-	}
-	.band.solid .head p {
-		color: var(--site-on-fill);
-	}
-	.band.solid .head::before {
-		content: '';
-		width: 56px;
-		height: 6px;
-		border-radius: 3px;
-		background: var(--site-brass);
-	}
-	ul {
-		list-style: none;
-	}
-
-	/* 4 problem cards */
-	.problems {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 14px;
-	}
-	.problem-card {
-		padding: 20px 22px;
-		border: 1px solid var(--site-line);
-		border-top: 3px solid var(--site-brass);
-		border-radius: 14px;
-		background: var(--site-surface);
-	}
-	.problem-card h3 {
-		font-family: var(--site-font-display);
-		font-size: 1.18rem;
-		font-weight: 700;
-		line-height: 1.25;
-	}
-	.problem-card p {
-		margin-top: 8px;
-		color: var(--site-muted);
-		font-size: 0.94rem;
-	}
-	.problem-card code {
-		font-family: var(--site-font-mono);
-		font-size: 0.88em;
-		color: var(--site-ink);
 	}
 
 	/* 7 domain cards */
@@ -1073,6 +1342,7 @@ Nick-nack, assorted          12  false`}</code
 
 	@media (max-width: 960px) {
 		.hero-grid,
+		.agent-grid,
 		.agents {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 32px;

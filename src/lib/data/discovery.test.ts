@@ -46,7 +46,7 @@ describe('Why smrt discovery surfaces', () => {
 
 	it('publishes the thesis, canonical technical routes, and runtime boundary for crawlers', () => {
 		expect(llms).toContain(
-			'> smrt is an MIT-licensed TypeScript stack for agentic software that people and agents use through the same screens, rules and permissions.'
+			'> smrt is an MIT-licensed TypeScript framework for agentic software where people, a built-in in-app assistant (smrt-chat), background worker harnesses (smrt-harness), and external agents share one set of user permissions, tenant walls, and human approvals.'
 		);
 		expect(llms).toContain('four doors: Why smrt, Domains, Start and Docs');
 		expect(llms).toContain('seven capability areas');

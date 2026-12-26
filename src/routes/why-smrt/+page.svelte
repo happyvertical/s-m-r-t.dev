@@ -4,19 +4,19 @@
 </script>
 
 <SEO
-	title="Architecture and agentic thesis"
-	description="Why smrt combines application logic, human screens, AI observability, and agent tools under one TypeScript model."
+	title="Architecture and agent permissions"
+	description="Why smrt ships a built-in assistant, background agent harness, and external MCP/WebMCP connections under one set of user roles, tenant rules, and human approvals."
 	url={siteUrl('/why-smrt')}
 />
 
 <article class="why-page">
 	<header class="wrap hero">
-		<p class="kicker">Architecture &amp; agentic thesis</p>
+		<p class="kicker">Architecture &amp; agent permissions</p>
 		<h1>Why smrt</h1>
 		<p class="sub">
-			Most agent tooling fails because it is bolted onto a separate API that lacks the UI's rules,
-			field policies, and permissions. <b>smrt</b> models Software as Agentic Domain Logic (SAADL), so
-			people and agents share one typed TypeScript model.
+			Most AI integrations break down because permissions, prompts, and UI rules live in separate
+			places. <b>smrt</b> models Software as Agentic Domain Logic (SAADL), so people, your built-in assistant,
+			background agent harnesses, and external agents share one TypeScript model and one set of rules.
 		</p>
 		<p class="cta">
 			<a class="btn" href="/domains">Explore platform domains</a>
@@ -24,28 +24,101 @@
 		</p>
 	</header>
 
-	<section class="band" aria-labelledby="saadl-thesis">
+	<section class="band" aria-labelledby="agent-permissions-deep-dive">
+		<div class="wrap">
+			<div class="head">
+				<h2 id="agent-permissions-deep-dive">How agent permissions work.</h2>
+				<p>
+					Discovery never grants permission. Whether an action comes from the built-in assistant, a
+					background harness, an external MCP client, or a browser tab, four checks enforce what an
+					agent can see and change.
+				</p>
+			</div>
+			<ol class="perm-grid">
+				<li class="perm-card">
+					<span class="perm-step">Layer 01 · Auth defaults &amp; surface allowlists</span>
+					<h3>Fail-closed requests, explicit surface allowlists</h3>
+					<p>
+						Generated routes require authentication by default (<code>api.public</code> defaults to
+						<code>false</code>), while leaving <code>api</code> unset still generates standard CRUD
+						when route generation is on. Use <code>@smrt({`{ api: false }`})</code>,
+						<code>include</code> allowlists, or <code>ObjectRegistry.registerOverride()</code> to
+						close unused actions, and mark private fields <code>sensitive</code> or
+						<code>readPermission</code>.
+					</p>
+				</li>
+				<li class="perm-card">
+					<span class="perm-step">Layer 02 · Identity &amp; tenancy</span>
+					<h3>Agents act as real principals inside one workspace</h3>
+					<p>
+						<code>smrt-users</code> and <code>smrt-tenancy</code> resolve a signed-in user or a
+						non-login <code>ServicePrincipalService</code> bot account.
+						<code>mountMcpAppRoute</code> checks <code>requiredScopes</code>, role permissions, and
+						PostgreSQL RLS down to each row.
+					</p>
+				</li>
+				<li class="perm-card">
+					<span class="perm-step">Layer 03 · Review &amp; approvals</span>
+					<h3>Browser changes wait for a click; sensitive server calls pause</h3>
+					<p>
+						In the browser, <code>&lt;Form webmcp&gt;</code> stages edits into
+						<code>&lt;StagedControlReview&gt;</code> so a person clicks Apply, Clear, or Undo. On
+						the server, <code>smrt-approvals</code> (<code>Experimental</code>) holds sensitive
+						actions behind revision-bound sign-off.
+					</p>
+				</li>
+				<li class="perm-card">
+					<span class="perm-step">Layer 04 · AI spend &amp; audit</span>
+					<h3>Kill switches, caps, and recorded run trails</h3>
+					<p>
+						<code>registerHostedInferenceGate</code> (<code>@happyvertical/smrt-inference/gate</code
+						>) checks kill switches, entitlements, and per-user/workspace spend caps before every
+						hosted call, while <code>_smrt_ai_usage</code> and <code>_smrt_ai_runs</code> audit every
+						step.
+					</p>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="band" aria-labelledby="builtin-agent-stack">
 		<div class="wrap split">
 			<div class="head">
-				<h2 id="saadl-thesis">One model, not a bolted-on agent wrapper.</h2>
+				<h2 id="builtin-agent-stack">
+					Built-in assistant, background harness, and scheduled agents.
+				</h2>
 				<p>
-					When your database schema, REST endpoints, CLI flags, browser forms, and MCP tools live in
-					different places, every rule gets written twice and enforced differently.
+					You do not have to bolt on a separate AI service to give your users an assistant or run
+					autonomous background workflows.
 				</p>
 			</div>
 			<div class="prose-card">
 				<p>
-					In a typical app, people interact through validated browser forms while agents call a
-					separate wrapper API. Over time, permissions drift, tenant filters are missed on one
-					route, and browser assistants act outside the controls a user can see.
+					<strong>In-app assistant (<code>@happyvertical/smrt-chat</code> · Stable):</strong>
+					<code>AssistantDock</code>, <code>FloatingAssistant</code>, and
+					<code>mountAssistantRoutes</code> ship an embedded assistant (default id
+					<code>smrt-assistant</code>) that sees mounted page surfaces and asks structured follow-up
+					questions while obeying the signed-in user's permissions.
 				</p>
 				<p>
-					With <code>SmrtObject</code> and <code>@smrt()</code>, one TypeScript class generates
-					storage migrations, allowlist-scoped REST routes, branded CLI commands, principal-bound
-					app MCP tools, and browser WebMCP tools. Every surface obeys the same tenant, scope, and
-					field policies.
+					<strong
+						>Background orchestration (<code>@happyvertical/smrt-harness</code> · Preview):</strong
+					>
+					<code>HarnessOrchestrator</code> and <code>HeadlessForeman</code> coordinate CLI and ACP
+					workers plus <code>runHeadlessToolTurn</code> (<code
+						>@happyvertical/smrt-chat/headless</code
+					>) with independent verification before publishing results.
+				</p>
+				<p>
+					<strong
+						>Scheduled &amp; learning agents (<code>smrt-agents</code> · Stable /
+						<code>smrt-personas</code> · Preview):</strong
+					>
+					Run tenant-scoped scheduled agents and review proposed prompt improvements inside
+					<code>DirectiveReviewQueue</code> before behavior changes.
 				</p>
 				<p class="inline-links">
+					<a href="/domains/agent-integration">Explore agent integration →</a>
 					<a href="/docs/reference/saadl">Read the SAADL specification →</a>
 					<a href="/docs/reference/security">Read security defaults →</a>
 				</p>
@@ -83,22 +156,25 @@
 							</td>
 						</tr>
 						<tr>
-							<th scope="row">REST routes &amp; clients</th>
-							<td>Hand-maintained API controllers, OpenAPI specs, and separate client fetchers.</td>
+							<th scope="row">Built-in assistant &amp; harness</th>
+							<td>Custom chat threads, ad-hoc tool runners, and fragile prompt glue code.</td>
 							<td>
-								Allowlist-scoped REST endpoints from <code>@smrt({`{ api }`})</code> paired with
-								typed <code>SmrtCollection</code> reads and writes.
+								<code>AssistantDock</code> / <code>mountAssistantRoutes</code> (<code
+									>smrt-chat</code
+								>) plus <code>smrt-harness</code> (<span class="inline-tag">Preview</span>) bounded
+								worker orchestration.
 							</td>
 						</tr>
 						<tr>
-							<th scope="row">MCP server tools</th>
+							<th scope="row">Agent permissions &amp; MCP</th>
 							<td
 								>A separate MCP server duplicating auth checks, input schemas, and application
 								rules.</td
 							>
 							<td>
-								<code>mountMcpAppRoute</code> exposes selected model actions with principal, tenant,
-								and <code>requiredScopes</code> enforced.
+								<code>mountMcpAppRoute</code> enforces authenticated principals, tenant isolation,
+								and
+								<code>requiredScopes</code> on every allowlisted action.
 							</td>
 						</tr>
 						<tr>
@@ -107,7 +183,7 @@
 							<td>
 								Automatic <code>_smrt_ai_usage</code> and <code>_smrt_ai_runs</code> rows,
 								<code>@happyvertical/smrt-prompts</code> overrides, and
-								<code>@happyvertical/smrt-inference</code> tier fallbacks.
+								<code>@happyvertical/smrt-inference</code> spend gates &amp; fallbacks.
 							</td>
 						</tr>
 						<tr>
@@ -145,13 +221,19 @@
 					<a href="/docs/tooling/dev-mcp">Dev MCP guide →</a>
 				</li>
 				<li class="plane-card">
-					<span class="plane-tag">Plane 2 · Server runtime</span>
-					<h3>Runtime Server MCP (<code>smrt-app-mcp</code>)</h3>
+					<span class="plane-tag">Plane 2 · Server runtime &amp; built-in agents</span>
+					<h3>
+						App MCP &amp; Assistant (<code>smrt-app-mcp</code>, <code>smrt-chat</code>,
+						<code>smrt-harness</code>)
+					</h3>
 					<p class="boundary">Principal + tenant + <code>requiredScopes</code></p>
 					<p>
-						<code>mountMcpAppRoute</code> runs every tool call inside
-						<code>runtime.runAsPrincipal</code> with explicit tenant isolation and scope checks, failing
-						closed when any binding is missing.
+						<code>mountMcpAppRoute</code>, <code>mountAssistantRoutes</code>, and
+						<code>runHeadlessToolTurn</code> bind calls to a verified principal and tenant, failing
+						closed on missing auth or scope checks—with opt-in
+						<code>createApprovalMcpGate</code> for App MCP, <code>OwnerApprovalAuthority</code> for
+						assistant routes, and explicit <code>allowedTools</code> plus live RBAC checks in headless
+						workers.
 					</p>
 					<a href="/docs/tooling/app-mcp">App MCP guide →</a>
 				</li>
@@ -170,55 +252,54 @@
 		</div>
 	</section>
 
-	<section class="band" aria-labelledby="five-problems">
+	<section class="band" aria-labelledby="six-problems">
 		<div class="wrap">
 			<div class="head">
-				<h2 id="five-problems">Five concrete problems eliminated.</h2>
-				<p>Every claim maps directly to shipped modules and checks in the framework.</p>
+				<h2 id="six-problems">Six problems smrt removes in human terms.</h2>
+				<p>Every guarantee maps directly to shipped packages and tests in the framework.</p>
 			</div>
 			<ul class="problems">
 				<li>
-					<h3>1. Drift between DB, API, CLI, MCP, and UI</h3>
+					<h3>1. Control what agents can see and touch</h3>
 					<p>
-						Stop rewriting validators, OpenAPI schemas, CLI flags, and agent tool wrappers every
-						time a model changes. <code>SmrtObject</code>, <code>SmrtCollection</code>,
-						<code>@smrt({`{ api, mcp, cli }`})</code>, <code>smrt-app-mcp</code>,
-						<code>smrt-app-cli</code>, and <code>smrt-web</code> keep one definition.
+						No accidental public endpoints or ambient admin tokens. Opt into actions explicitly,
+						bind agents to user or service principals with PostgreSQL RLS, and gate hosted spend.
 					</p>
 				</li>
 				<li>
-					<h3>2. Blind AI spend, outages, and unmeasured prompt edits</h3>
+					<h3>2. Ship a built-in assistant and worker harness without boilerplate</h3>
 					<p>
-						Stop hardcoding vendor model IDs and losing cost visibility. Every call writes
-						<code>_smrt_ai_usage</code>, links <code>_smrt_ai_runs</code>, supports
-						<code>smrt ai:compare</code>, layers <code>smrt-prompts</code> overrides, and routes
-						<code>smrt-inference</code> quality tiers and fusions.
+						Mount <code>AssistantDock</code> / <code>FloatingAssistant</code> in your app shell and
+						run <code>smrt-harness</code> (<span class="inline-tag">Preview</span>) or
+						<code>smrt-agents</code> for background tasks.
 					</p>
 				</li>
 				<li>
-					<h3>3. Unsafe browser edits and confused-deputy MCP endpoints</h3>
+					<h3>3. Stop building screens and AI tools separately</h3>
 					<p>
-						Stop exposing unauthenticated server routes or letting browser scripts mutate forms
-						silently. Combine read-only <code>smrt-dev-mcp</code>, principal-bound
-						<code>smrt-app-mcp</code>, and <code>&lt;StagedControlReview&gt;</code>.
+						One <code>SmrtObject</code> updates your database, REST routes, branded CLI, app MCP tools,
+						and browser screens together.
 					</p>
 				</li>
 				<li>
-					<h3>4. Multi-tenant leaks, STI hacks, and brittle foreign keys</h3>
+					<h3>4. Review edits and approve risky actions before they stick</h3>
 					<p>
-						Stop relying on manual <code>WHERE tenant_id = ?</code> clauses. Use
-						<code>@happyvertical/smrt-tenancy</code> with PostgreSQL RLS, qualified
-						<code>@scope/pkg:Class</code> STI discriminators, <code>@crossPackageRef</code>, and
-						<code>@happyvertical/smrt-fields</code> policies.
+						Browser forms stage proposed values in <code>&lt;StagedControlReview&gt;</code> for
+						Apply, Clear, or Undo; server workflows pause behind <code>smrt-approvals</code>.
 					</p>
 				</li>
 				<li>
-					<h3>5. Local-to-production DB mismatch and runtime DDL</h3>
+					<h3>5. Keep every AI call, prompt version, and cost observable</h3>
 					<p>
-						Stop discovering schema differences in production. Test in isolated SQLite, DuckDB, or
-						PGlite with <code>@happyvertical/smrt-vitest</code>, generate explicit migrations with
-						<code>smrt db:generate</code>, and verify parity with
-						<code>smrt db:status --parity</code>.
+						Record <code>_smrt_ai_usage</code> and <code>_smrt_ai_runs</code>, compare prompt
+						variants with <code>smrt ai:compare</code>, and prepare labeled evaluations for tuning.
+					</p>
+				</li>
+				<li>
+					<h3>6. Skip months of SaaS plumbing and schema mismatch</h3>
+					<p>
+						Users, roles, customer workspaces, jobs, migrations, and email/chat channels arrive
+						wired together and tested from local SQLite to PostgreSQL.
 					</p>
 				</li>
 			</ul>
@@ -325,7 +406,7 @@
 		line-height: 1.05;
 	}
 	.sub {
-		max-width: 40em;
+		max-width: 42em;
 		color: var(--site-muted);
 		font-size: 1.1rem;
 	}
@@ -375,7 +456,7 @@
 		color: var(--site-on-fill);
 	}
 	.head {
-		max-width: 42em;
+		max-width: 44em;
 		display: flex;
 		flex-direction: column;
 		gap: 10px;
@@ -395,6 +476,38 @@
 	}
 	.band.solid .head p {
 		color: var(--site-on-fill);
+	}
+
+	.perm-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 14px;
+		list-style: none;
+	}
+	.perm-card {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding: 22px;
+		border: 1px solid var(--site-line);
+		border-top: 3px solid var(--site-brass);
+		border-radius: 14px;
+		background: var(--site-surface);
+	}
+	.perm-step {
+		color: var(--site-accent);
+		font-family: var(--site-font-mono);
+		font-size: 0.74rem;
+		font-weight: 700;
+	}
+	.perm-card h3 {
+		font-family: var(--site-font-display);
+		font-size: 1.15rem;
+		font-weight: 700;
+	}
+	.perm-card p {
+		color: var(--site-muted);
+		font-size: 0.94rem;
 	}
 
 	.split {
@@ -419,7 +532,11 @@
 		color: var(--site-muted);
 		font-size: 0.96rem;
 	}
+	.prose-card strong {
+		color: var(--site-ink);
+	}
 	.prose-card code,
+	.perm-card code,
 	table code,
 	.planes code,
 	.problems code,
@@ -427,6 +544,16 @@
 		font-family: var(--site-font-mono);
 		font-size: 0.88em;
 		color: var(--site-ink);
+	}
+	.inline-tag {
+		display: inline-block;
+		padding: 1px 6px;
+		border-radius: 999px;
+		background: var(--site-warn-soft);
+		color: var(--site-warn);
+		font-family: var(--site-font-mono);
+		font-size: 0.72em;
+		font-weight: 700;
 	}
 	.inline-links {
 		display: flex;
@@ -655,6 +782,7 @@
 		.band {
 			padding-block: 48px;
 		}
+		.perm-grid,
 		.problems {
 			grid-template-columns: minmax(0, 1fr);
 		}
