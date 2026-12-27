@@ -80,6 +80,17 @@ describe('ScreenshotModal', () => {
 			'true'
 		);
 
+		const img = screen.getByAltText('User List preview');
+		expect(img.getAttribute('draggable')).toBe('false');
+		const stage = img.closest('.modal-stage') as HTMLElement;
+		stage.scrollLeft = 20;
+		stage.scrollTop = 30;
+		await fireEvent.pointerDown(stage, { button: 0, clientX: 100, clientY: 120, pointerId: 1 });
+		await fireEvent.pointerMove(stage, { clientX: 70, clientY: 95, pointerId: 1 });
+		await fireEvent.pointerUp(stage, { pointerId: 1 });
+		expect(stage.scrollLeft).toBe(50);
+		expect(stage.scrollTop).toBe(55);
+
 		await fireEvent.click(screen.getByRole('button', { name: 'Close screenshot preview' }));
 		expect(onclose).toHaveBeenCalledTimes(1);
 	});

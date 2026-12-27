@@ -20,7 +20,10 @@
 	} = $props();
 
 	let dialogEl: HTMLDialogElement | undefined = $state();
+	let stageEl: HTMLDivElement | undefined = $state();
 	let nativeZoom = $state(false);
+	let dragging = $state(false);
+	let dragOrigin = { x: 0, y: 0, scrollLeft: 0, scrollTop: 0 };
 	const current = $derived(
 		activeIndex !== null && activeIndex >= 0 && activeIndex < shots.length
 			? shots[activeIndex]
@@ -60,6 +63,30 @@
 
 	function handleBackdropClick(event: MouseEvent) {
 		if (event.target === dialogEl) onclose();
+	}
+
+	function handleStagePointerDown(event: PointerEvent) {
+		if (!nativeZoom || !stageEl || event.button !== 0) return;
+		dragging = true;
+		dragOrigin = {
+			x: event.clientX,
+			y: event.clientY,
+			scrollLeft: stageEl.scrollLeft,
+			scrollTop: stageEl.scrollTop
+		};
+		stageEl.setPointerCapture?.(event.pointerId);
+	}
+
+	function handleStagePointerMove(event: PointerEvent) {
+		if (!dragging || !stageEl) return;
+		stageEl.scrollLeft = dragOrigin.scrollLeft - (event.clientX - dragOrigin.x);
+		stageEl.scrollTop = dragOrigin.scrollTop - (event.clientY - dragOrigin.y);
+	}
+
+	function handleStagePointerEnd(event: PointerEvent) {
+		if (!dragging) return;
+		dragging = false;
+		stageEl?.releasePointerCapture?.(event.pointerId);
 	}
 </script>
 
@@ -121,8 +148,20 @@
 				</div>
 			</header>
 
-			<div class="modal-stage" class:native-zoom={nativeZoom}>
-				<img src={current.src} alt={current.alt} />
+			<!-- Native-resolution panning uses pointer drag; keyboard users scroll via native dialog/overflow scrollbars. -->
+			<div
+				bind:this={stageEl}
+				class="modal-stage"
+				class:native-zoom={nativeZoom}
+				class:dragging
+				role="region"
+				aria-label={current.chromeTitle}
+				onpointerdown={handleStagePointerDown}
+				onpointermove={handleStagePointerMove}
+				onpointerup={handleStagePointerEnd}
+				onpointercancel={handleStagePointerEnd}
+			>
+				<img src={current.src} alt={current.alt} draggable="false" />
 			</div>
 
 			<footer class="modal-caption">
@@ -251,13 +290,18 @@
 	}
 	.modal-stage.native-zoom {
 		-webkit-overflow-scrolling: touch;
+		user-select: none;
+		touch-action: pan-x pan-y;
 		cursor: grab;
+	}
+	.modal-stage.native-zoom.dragging {
+		cursor: grabbing;
 	}
 	.modal-stage.native-zoom img {
 		width: auto;
 		max-width: none;
-		min-width: 100%;
 		height: auto;
+		margin: 0 auto;
 	}
 	.modal-caption {
 		padding: 13px 18px;
