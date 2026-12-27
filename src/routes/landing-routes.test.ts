@@ -47,21 +47,25 @@ describe.each(Object.keys(pages) as (keyof typeof pages)[])('%s', (path) => {
 const text = (node: Element | null | undefined) => node?.textContent?.replace(/\s+/g, ' ') ?? '';
 
 describe('/ (the landing page)', () => {
-	it('carries the agentic headline, above-the-fold summary card, and calls to action', () => {
+	it('carries the full-stack SaaS + agentic headline, compatible package stack card, and calls to action', () => {
 		const { container } = render(Landing);
 
 		expect(text(container.querySelector('h1'))).toBe(
-			'Apps where people and agents work safely together.'
+			'Ship full-stack apps where people and agents share the same product.'
 		);
 		expect([...container.querySelectorAll('h1 em')].map(text)).toEqual(['people and agents']);
-		expect(text(container.querySelector('.sub'))).toContain('built-in in-app assistant');
-		expect(text(container.querySelector('.hero-map'))).toContain('Built-in in-app assistant');
-		expect(text(container.querySelector('.hero-map'))).toContain('Background agent harness');
+		expect(text(container.querySelector('.sub'))).toContain('mutually compatible SaaS');
+		expect(text(container.querySelector('.hero-map'))).toContain(
+			'Compatible packages, already wired together'
+		);
+		expect(text(container.querySelector('.hero-map'))).toContain('SaaS Foundations');
+		expect(text(container.querySelector('.hero-map'))).toContain('Product & Business Modules');
+		expect(text(container.querySelector('.hero-map'))).toContain('AI & Built-in Teammates');
 		expect(
 			[...container.querySelectorAll('.cta a')].map((a) => [text(a), a.getAttribute('href')])
 		).toEqual([
 			['Start building', '/start'],
-			['How agent permissions work', '/why-smrt']
+			['Explore domains', '/domains']
 		]);
 	});
 
@@ -84,6 +88,9 @@ describe('/ (the landing page)', () => {
 			'Agents are welcome here too.'
 		]);
 		expect(container.querySelectorAll('.problems .problem-card')).toHaveLength(6);
+		expect(text(container.querySelector('.problems .problem-card:first-child h3'))).toBe(
+			'Months of SaaS plumbing before you build your actual product'
+		);
 		expect(container.querySelectorAll('.layers-list li')).toHaveLength(4);
 		expect(container.querySelectorAll('.domains .domain-card')).toHaveLength(7);
 		expect(container.querySelectorAll('.ways .way')).toHaveLength(3);

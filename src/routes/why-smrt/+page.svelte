@@ -4,19 +4,20 @@
 </script>
 
 <SEO
-	title="Architecture and agent permissions"
-	description="Why smrt ships a built-in assistant, background agent harness, and external MCP/WebMCP connections under one set of user roles, tenant rules, and human approvals."
+	title="Full-stack SaaS architecture and agent permissions"
+	description="Why smrt combines compatible SaaS packages (auth, tenancy, commerce, content, chat, jobs, UI) with a built-in assistant, background harness, and shared permissions under one TypeScript model."
 	url={siteUrl('/why-smrt')}
 />
 
 <article class="why-page">
 	<header class="wrap hero">
-		<p class="kicker">Architecture &amp; agent permissions</p>
+		<p class="kicker">Full-stack SaaS &amp; agentic architecture</p>
 		<h1>Why smrt</h1>
 		<p class="sub">
-			Most AI integrations break down because permissions, prompts, and UI rules live in separate
-			places. <b>smrt</b> models Software as Agentic Domain Logic (SAADL), so people, your built-in assistant,
-			background agent harnesses, and external agents share one TypeScript model and one set of rules.
+			Most teams either piece together half a dozen incompatible SaaS libraries or bolt an external
+			AI wrapper onto a brittle API. <b>smrt</b> is a full-stack application and SaaS framework of mutually
+			compatible packages—auth, customer workspaces, billing, content, messaging, jobs, and UI—already
+			wired for human screens, a built-in assistant, and external agents under one TypeScript model.
 		</p>
 		<p class="cta">
 			<a class="btn" href="/domains">Explore platform domains</a>
@@ -260,14 +261,29 @@
 			</div>
 			<ul class="problems">
 				<li>
-					<h3>1. Control what agents can see and touch</h3>
+					<h3>1. Skip months of SaaS plumbing with compatible packages</h3>
+					<p>
+						Users, roles, customer workspaces, commerce, content, jobs, migrations, and UI shells
+						share one model, permissions, forms, AI tables, and agent tools instead of stitching
+						incompatible vendors together.
+					</p>
+				</li>
+				<li>
+					<h3>2. Stop building screens and AI tools separately</h3>
+					<p>
+						One <code>SmrtObject</code> updates your database, REST routes, branded CLI, app MCP tools,
+						and browser screens together.
+					</p>
+				</li>
+				<li>
+					<h3>3. Control what agents can see and touch</h3>
 					<p>
 						No accidental public endpoints or ambient admin tokens. Opt into actions explicitly,
 						bind agents to user or service principals with PostgreSQL RLS, and gate hosted spend.
 					</p>
 				</li>
 				<li>
-					<h3>2. Ship a built-in assistant and worker harness without boilerplate</h3>
+					<h3>4. Ship a built-in assistant and worker harness without boilerplate</h3>
 					<p>
 						Mount <code>AssistantDock</code> / <code>FloatingAssistant</code> in your app shell and
 						run <code>smrt-harness</code> (<span class="inline-tag">Preview</span>) or
@@ -275,31 +291,17 @@
 					</p>
 				</li>
 				<li>
-					<h3>3. Stop building screens and AI tools separately</h3>
-					<p>
-						One <code>SmrtObject</code> updates your database, REST routes, branded CLI, app MCP tools,
-						and browser screens together.
-					</p>
-				</li>
-				<li>
-					<h3>4. Review edits and approve risky actions before they stick</h3>
+					<h3>5. Review edits and approve risky actions before they stick</h3>
 					<p>
 						Browser forms stage proposed values in <code>&lt;StagedControlReview&gt;</code> for
 						Apply, Clear, or Undo; server workflows pause behind <code>smrt-approvals</code>.
 					</p>
 				</li>
 				<li>
-					<h3>5. Keep every AI call, prompt version, and cost observable</h3>
+					<h3>6. Keep every tracked AI call, prompt version, and evaluation</h3>
 					<p>
 						Record <code>_smrt_ai_usage</code> and <code>_smrt_ai_runs</code>, compare prompt
-						variants with <code>smrt ai:compare</code>, and prepare labeled evaluations for tuning.
-					</p>
-				</li>
-				<li>
-					<h3>6. Skip months of SaaS plumbing and schema mismatch</h3>
-					<p>
-						Users, roles, customer workspaces, jobs, migrations, and email/chat channels arrive
-						wired together and tested from local SQLite to PostgreSQL.
+						variants with <code>smrt ai:compare</code>, and store evaluations for tuning.
 					</p>
 				</li>
 			</ul>
