@@ -20,6 +20,7 @@
 	} = $props();
 
 	let dialogEl: HTMLDialogElement | undefined = $state();
+	let nativeZoom = $state(false);
 	const current = $derived(
 		activeIndex !== null && activeIndex >= 0 && activeIndex < shots.length
 			? shots[activeIndex]
@@ -29,14 +30,19 @@
 	$effect(() => {
 		if (!dialogEl) return;
 		if (current) {
-			if (!dialogEl.open) dialogEl.showModal();
+			if (!dialogEl.open) {
+				nativeZoom = false;
+				dialogEl.showModal();
+			}
 		} else if (dialogEl.open) {
+			nativeZoom = false;
 			dialogEl.close();
 		}
 	});
 
 	function step(delta: number) {
 		if (activeIndex === null || shots.length < 2) return;
+		nativeZoom = false;
 		const next = (activeIndex + delta + shots.length) % shots.length;
 		onselect?.(next);
 	}
@@ -77,6 +83,14 @@
 					{/if}
 				</div>
 				<div class="bar-controls">
+					<button
+						type="button"
+						class="nav-btn"
+						aria-pressed={nativeZoom}
+						onclick={() => (nativeZoom = !nativeZoom)}
+					>
+						{nativeZoom ? 'Fit width' : 'Actual size (1:1)'}
+					</button>
 					{#if shots.length > 1 && activeIndex !== null}
 						<span class="counter">{activeIndex + 1} / {shots.length}</span>
 						<button
@@ -107,7 +121,7 @@
 				</div>
 			</header>
 
-			<div class="modal-stage">
+			<div class="modal-stage" class:native-zoom={nativeZoom}>
 				<img src={current.src} alt={current.alt} />
 			</div>
 
@@ -221,6 +235,11 @@
 	.close-btn:hover {
 		filter: brightness(1.08);
 	}
+	.nav-btn[aria-pressed='true'] {
+		border-color: var(--site-accent);
+		background: var(--site-accent-soft);
+		color: var(--site-accent-strong);
+	}
 	.modal-stage {
 		overflow: auto;
 		background: var(--site-paper);
@@ -228,6 +247,16 @@
 	.modal-stage img {
 		display: block;
 		width: 100%;
+		height: auto;
+	}
+	.modal-stage.native-zoom {
+		-webkit-overflow-scrolling: touch;
+		cursor: grab;
+	}
+	.modal-stage.native-zoom img {
+		width: auto;
+		max-width: none;
+		min-width: 100%;
 		height: auto;
 	}
 	.modal-caption {

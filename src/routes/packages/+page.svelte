@@ -9,14 +9,55 @@
 		type PackageCategory
 	} from '$lib/data/packages';
 	import { getPlaygroundEntries } from '$lib/data/playgrounds';
+	import type { CanonicalReadiness } from '$lib/data/readiness';
 	import { SMRT_VERSION } from '$lib/version';
+
+	type SurfaceFilter = 'components' | 'playground' | 'rest' | 'mcp' | 'webmcp' | 'cli';
+
+	const readinessOptions: readonly CanonicalReadiness[] = [
+		'Stable',
+		'Preview',
+		'Experimental',
+		'Deprecated',
+		'Internal'
+	];
+
+	const surfaceOptions: { id: SurfaceFilter; label: string }[] = [
+		{ id: 'components', label: 'Has components' },
+		{ id: 'playground', label: 'Has playground' },
+		{ id: 'rest', label: 'REST' },
+		{ id: 'mcp', label: 'MCP' },
+		{ id: 'webmcp', label: 'WebMCP' },
+		{ id: 'cli', label: 'CLI' }
+	];
 
 	let query = $state('');
 	let activeCategory = $state<'All' | PackageCategory>('All');
+	let activeReadiness = $state<'All' | CanonicalReadiness>('All');
+	let activeSurface = $state<'All' | SurfaceFilter>('All');
 	const normalizedQuery = $derived(query.trim().toLowerCase());
+
+	function matchesSurfaceFilter(pkg: (typeof packages)[number], surface: SurfaceFilter): boolean {
+		const hasGenerated = Boolean(pkg.exampleResource);
+		switch (surface) {
+			case 'components':
+				return pkg.components.length > 0;
+			case 'playground':
+				return getPlaygroundEntries(pkg.slug).length > 0;
+			case 'rest':
+			case 'mcp':
+			case 'cli':
+				return hasGenerated;
+			case 'webmcp':
+				return hasGenerated || pkg.slug === 'smrt-web' || pkg.slug === 'smrt-core';
+		}
+	}
+
 	const visiblePackages = $derived(
 		packages.filter((pkg) => {
 			const matchesCategory = activeCategory === 'All' || pkg.category === activeCategory;
+			const matchesReadiness = activeReadiness === 'All' || pkg.readiness === activeReadiness;
+			const matchesSurface = activeSurface === 'All' || matchesSurfaceFilter(pkg, activeSurface);
 			const matchesQuery =
 				!normalizedQuery ||
 				pkg.name.toLowerCase().includes(normalizedQuery) ||
@@ -25,7 +66,7 @@
 				getPlaygroundEntries(pkg.slug).some((entry) =>
 					entry.toLowerCase().includes(normalizedQuery)
 				);
-			return matchesCategory && matchesQuery;
+			return matchesCategory && matchesReadiness && matchesSurface && matchesQuery;
 		})
 	);
 </script>
@@ -67,7 +108,7 @@
 				<span>Search</span>
 				<input bind:value={query} placeholder="Search packages, capabilities, or components…" />
 			</label>
-			<div class="category-filters">
+			<div class="category-filters" role="group" aria-label="Filter by category">
 				<button
 					type="button"
 					class:active={activeCategory === 'All'}
@@ -84,6 +125,50 @@
 						{category} <span>{packagesInCategory(category).length}</span>
 					</button>
 				{/each}
+			</div>
+			<div class="secondary-filters">
+				<div class="category-filters" role="group" aria-label="Filter by readiness">
+					<button
+						type="button"
+						class:active={activeReadiness === 'All'}
+						onclick={() => (activeReadiness = 'All')}
+					>
+						All readiness
+					</button>
+					{#each readinessOptions as readiness (readiness)}
+						<button
+							type="button"
+							class:active={activeReadiness === readiness}
+							onclick={() => (activeReadiness = readiness)}
+						>
+							{readiness}
+							<span>{packages.filter((pkg) => pkg.readiness === readiness).length}</span>
+						</button>
+					{/each}
+				</div>
+				<div
+					class="category-filters"
+					role="group"
+					aria-label="Filter by capabilities and interfaces"
+				>
+					<button
+						type="button"
+						class:active={activeSurface === 'All'}
+						onclick={() => (activeSurface = 'All')}
+					>
+						All capabilities
+					</button>
+					{#each surfaceOptions as surface (surface.id)}
+						<button
+							type="button"
+							class:active={activeSurface === surface.id}
+							onclick={() => (activeSurface = surface.id)}
+						>
+							{surface.label}
+							<span>{packages.filter((pkg) => matchesSurfaceFilter(pkg, surface.id)).length}</span>
+						</button>
+					{/each}
+				</div>
 			</div>
 		</section>
 
@@ -246,6 +331,11 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 8px;
+	}
+	.secondary-filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px 18px;
 	}
 	.category-filters button {
 		padding: 6px 12px;

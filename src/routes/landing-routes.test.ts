@@ -204,9 +204,45 @@ describe('/why/building-blocks and /why/[slug]', () => {
 			}
 			if (slug === 'ai-tuning') {
 				expect(container.querySelector('#try-directive-queue')).toBeTruthy();
+				const textarea = container.querySelector('textarea') as HTMLTextAreaElement;
+				expect(textarea).toBeTruthy();
+				const initialValue = textarea.value;
+				await fireEvent.input(textarea, { target: { value: 'Edited directive instruction' } });
+				await fireEvent.click(
+					within(container.querySelector('.live-widget') as HTMLElement).getByRole('button', {
+						name: 'Approve'
+					})
+				);
+				await fireEvent.click(
+					within(container.querySelector('.live-widget') as HTMLElement).getByRole('button', {
+						name: 'Reset proposal'
+					})
+				);
+				expect((container.querySelector('textarea') as HTMLTextAreaElement).value).toBe(
+					initialValue
+				);
 			}
 		}
 	);
+});
+
+describe('/packages filters', () => {
+	it('filters packages by readiness and capability/interface pills', async () => {
+		const { container } = render(PackagesOverview);
+		const readinessGroup = within(
+			container.querySelector('[aria-label="Filter by readiness"]') as HTMLElement
+		);
+		await fireEvent.click(readinessGroup.getByRole('button', { name: /Experimental/ }));
+		expect(container.textContent).toContain('smrt-approvals');
+		expect(container.textContent).not.toContain('smrt-core');
+
+		await fireEvent.click(readinessGroup.getByRole('button', { name: 'All readiness' }));
+		const surfaceGroup = within(
+			container.querySelector('[aria-label="Filter by capabilities and interfaces"]') as HTMLElement
+		);
+		await fireEvent.click(surfaceGroup.getByRole('button', { name: /^MCP\b/ }));
+		expect(container.textContent).toContain('packages matching');
+	});
 });
 
 describe('/tools', () => {

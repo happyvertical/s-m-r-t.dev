@@ -19,22 +19,23 @@
 	);
 
 	let modalIndex = $state<number | null>(null);
+	let directiveResetKey = $state(0);
 
-	let liveProposals = $state<DirectiveProposalView[]>([
-		{
-			id: 'demo-prop-1',
-			personaName: 'Support Triage Teammate',
-			agentClass: 'SupportTriageAgent',
-			status: 'pending',
-			confidence: 0.92,
-			rationale:
-				'Across 28 reviewer corrections this week, enterprise annual invoices with failed ACH retries were upgraded from normal to urgent.',
-			currentInstructions:
-				'Escalate tickets to urgent only when production access is down for multiple users.',
-			proposedInstructions:
-				'Escalate tickets to urgent when production access is down OR when an annual enterprise invoice hits a second failed ACH retry.'
-		}
-	]);
+	const initialProposal = (): DirectiveProposalView => ({
+		id: `demo-prop-${directiveResetKey}`,
+		personaName: 'Support Triage Teammate',
+		agentClass: 'SupportTriageAgent',
+		status: 'pending',
+		confidence: 0.92,
+		rationale:
+			'Across 28 reviewer corrections this week, enterprise annual invoices with failed ACH retries were upgraded from normal to urgent.',
+		currentInstructions:
+			'Escalate tickets to urgent only when production access is down for multiple users.',
+		proposedInstructions:
+			'Escalate tickets to urgent when production access is down OR when an annual enterprise invoice hits a second failed ACH retry.'
+	});
+
+	let liveProposals = $state<DirectiveProposalView[]>([initialProposal()]);
 	let directiveDecisionNote = $state(
 		'Try editing the proposed instructions above, then click Approve or Reject.'
 	);
@@ -62,14 +63,8 @@
 	}
 
 	function resetDirectiveDemo() {
-		liveProposals = [
-			{
-				...liveProposals[0],
-				status: 'pending',
-				proposedInstructions:
-					'Escalate tickets to urgent when production access is down OR when an annual enterprise invoice hits a second failed ACH retry.'
-			}
-		];
+		directiveResetKey += 1;
+		liveProposals = [initialProposal()];
 		directiveDecisionNote =
 			'Reset to pending. Edit the proposed instructions, then click Approve or Reject.';
 	}
@@ -156,11 +151,13 @@
 					</p>
 				</div>
 				<div class="live-widget">
-					<DirectiveReviewQueue
-						proposals={liveProposals}
-						onApprove={handleApproveDirective}
-						onReject={handleRejectDirective}
-					/>
+					{#key directiveResetKey}
+						<DirectiveReviewQueue
+							proposals={liveProposals}
+							onApprove={handleApproveDirective}
+							onReject={handleRejectDirective}
+						/>
+					{/key}
 					<div class="widget-bar">
 						<p role="status">{directiveDecisionNote}</p>
 						{#if liveProposals[0]?.status !== 'pending'}

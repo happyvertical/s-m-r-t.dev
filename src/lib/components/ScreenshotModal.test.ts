@@ -73,6 +73,13 @@ describe('ScreenshotModal', () => {
 		await fireEvent.keyDown(window, { key: 'ArrowLeft' });
 		expect(onselect).toHaveBeenLastCalledWith(1);
 
+		const zoomBtn = screen.getByRole('button', { name: 'Actual size (1:1)' });
+		expect(zoomBtn.getAttribute('aria-pressed')).toBe('false');
+		await fireEvent.click(zoomBtn);
+		expect(screen.getByRole('button', { name: 'Fit width' }).getAttribute('aria-pressed')).toBe(
+			'true'
+		);
+
 		await fireEvent.click(screen.getByRole('button', { name: 'Close screenshot preview' }));
 		expect(onclose).toHaveBeenCalledTimes(1);
 	});

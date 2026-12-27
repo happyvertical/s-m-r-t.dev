@@ -111,11 +111,11 @@ export const whyTopics: readonly WhyTopic[] = [
 		screenshots: [
 			{
 				src: '/screenshots/why/one-model-surfaces.png',
-				alt: 'Generated ObjectForm in smrt-fields beside the derived MCP tool schema and CLI output',
-				chromeTitle: 'One model → Generated UI form + MCP tool schema + CLI command',
+				alt: 'Generated ObjectForm in smrt-fields beside the derived SupportCase MCP tool schema and CLI command',
+				chromeTitle: 'Generated UI form (ObjectForm) + SupportCase MCP & CLI surfaces',
 				badge: 'Shipped UI & generated interfaces',
 				caption:
-					'Left: the real Generated ObjectForm from @happyvertical/smrt-fields rendered in the playground. Right: the matching MCP tool schema and terminal command generated from the same class metadata.'
+					'Left: the live Generated ObjectForm component from @happyvertical/smrt-fields rendered for a Product record in the playground. Right: the MCP tool schema and CLI command generated from a SupportCase class manifest.'
 			}
 		],
 		stages: [
@@ -271,7 +271,7 @@ export const POST = mountMcpAppRoute({
 				bullets: [
 					"`@TenantScoped({ mode: 'required' })` refuses queries that lack an active workspace context.",
 					'Relationship loads preserve workspace isolation automatically; cross-workspace reads require an explicit reviewed `allowCrossTenant` path.',
-					'On PostgreSQL, session context pairs with row-level security (RLS) policies as defense in depth.'
+					'On PostgreSQL, install the generated policies with `applyPostgresPermissionPolicies(db)`, connect as a non-superuser role without `BYPASSRLS`, and enable `postgresRls: true` on `createSessionHandler` so session context pairs with row-level security (RLS) policies.'
 				]
 			},
 			{
@@ -350,6 +350,8 @@ export const POST = mountMcpAppRoute({
   import { enhance } from '$app/forms';
   import { Form } from '@happyvertical/smrt-svelte/forms';
   import { FormGroup, Input } from '@happyvertical/smrt-ui/forms';
+
+  let summary = $state('');
 </script>
 
 <Form formId="case-editor" webmcp method="POST" action="?/save" {enhance} stagedReview>
@@ -373,7 +375,7 @@ export const POST = mountMcpAppRoute({
 				step: 'Mechanism 03',
 				title: 'Server-side approval gates for external MCP and background workflows',
 				plain:
-					'For sensitive server operations across MCP or background jobs, `@happyvertical/smrt-approvals` (`Preview`) records revision-bound approval requests in an auditable ledger.',
+					'For sensitive server operations across MCP or background jobs, `@happyvertical/smrt-approvals` (`Experimental`) records revision-bound approval requests in an auditable ledger.',
 				bullets: [
 					'`createApprovalMcpGate` wraps `confirmTools` on `createMcpAppServer` so external Claude/ChatGPT/MCP clients cannot bypass human sign-off.',
 					'Approvals bind to the target record revision so stale approvals fail closed if the underlying data changed while waiting.',
@@ -587,7 +589,11 @@ export const triagePrompt = definePrompt({
 });
 
 // At call time: resolves workspace or app override if present, otherwise code default
-const rendered = await resolvePrompt(triagePrompt, { tenantId }, { summary, tenantName });`
+const rendered = await resolvePrompt(triagePrompt.key, {
+  db,
+  tenantId,
+  variables: { summary, tenantName }
+});`
 			},
 			{
 				step: 'Stage 03',
