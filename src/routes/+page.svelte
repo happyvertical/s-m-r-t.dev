@@ -109,20 +109,21 @@
 					<li>
 						<div class="lane-head">
 							<strong><a href="/domains/ui-platforms">Every App Surface</a></strong>
-							<span class="badge stable">Web + Desktop + Mobile</span>
+							<span class="badge neutral">Web · Desktop · Mobile</span>
 						</div>
 						<p>
-							<code>smrt-svelte</code> · <code>smrt-ui</code> · <code>smrt-app-shell</code> ·
-							<code>smrt-desktop</code> · <code>smrt-mobile</code>
-							<span class="status-note">(KMP source)</span>
+							<code>smrt-svelte</code> · <code>smrt-ui</code>
+							<span class="status-note">(Stable)</span> · <code>smrt-app-shell</code> ·
+							<code>smrt-desktop</code> <span class="status-note">(Preview)</span> ·
+							<code>smrt-mobile</code> <span class="status-note">(Internal, KMP source)</span>
 						</p>
 					</li>
 				</ul>
 				<div class="map-rule">
-					<span>Every compatible package gets the same <code>@smrt()</code> wiring:</span>
+					<span>Shared <code>@smrt()</code> wiring across compatible packages:</span>
 					<strong
-						>Database migrations · Svelte forms &amp; screens · REST &amp; CLI · Built-in assistant
-						&amp; MCP/WebMCP · Shared permissions</strong
+						>Database migrations · Opted-in REST, CLI &amp; MCP · Host-mounted assistant &amp;
+						WebMCP · Shared permissions &amp; AI run tables</strong
 					>
 				</div>
 			</aside>
@@ -1273,6 +1274,10 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 	.badge.experimental {
 		background: var(--site-danger-soft);
 		color: var(--site-danger);
+	}
+	.badge.neutral {
+		background: rgb(255 255 255 / 12%);
+		color: var(--site-code-ink);
 	}
 	.domain-card h3 {
 		font-family: var(--site-font-display);
