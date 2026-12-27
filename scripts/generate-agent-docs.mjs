@@ -215,7 +215,9 @@ export async function generate(directory = 'build', check = false, source = sour
 				? 'Components'
 				: family === 'domains'
 					? 'Domains'
-					: ['start', 'tools', 'demo', 'build-a-boilerplate', 'playground'].includes(family)
+					: ['build', 'start', 'tools', 'demo', 'build-a-boilerplate', 'playground'].includes(
+								family
+						  )
 						? 'Start and tools'
 						: ['docs', 'foundations', 'capabilities', 'guides', 'tooling', 'reference'].includes(
 									family

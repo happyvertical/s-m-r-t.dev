@@ -6,6 +6,7 @@ import {
 	toolingPath
 } from '$lib/data/doc-moves';
 import { domainPath, domains } from '$lib/data/domains';
+import { whyTopics } from '$lib/data/why-topics';
 import { capabilityGuides, foundationGuides } from '$lib/data/guides';
 import { packages } from '$lib/data/packages';
 import { referenceGuides } from '$lib/data/reference';
@@ -21,9 +22,11 @@ const baseUrl = SITE_ORIGIN;
 
 const staticRoutes = [
 	{ path: '', priority: '1.0', changefreq: 'weekly' },
-	{ path: '/why-smrt', priority: '0.95', changefreq: 'weekly' },
+	{ path: '/why', priority: '0.95', changefreq: 'weekly' },
+	{ path: '/why/building-blocks', priority: '0.9', changefreq: 'weekly' },
+	{ path: '/packages', priority: '0.9', changefreq: 'weekly' },
 	{ path: '/domains', priority: '0.95', changefreq: 'weekly' },
-	{ path: '/start', priority: '0.95', changefreq: 'weekly' },
+	{ path: '/build', priority: '0.95', changefreq: 'weekly' },
 	{ path: '/demo', priority: '0.7', changefreq: 'monthly' },
 	{ path: '/tools', priority: '0.8', changefreq: 'weekly' },
 	{ path: '/brand', priority: '0.6', changefreq: 'monthly' },
@@ -50,13 +53,14 @@ function entry(path: string, priority: string, changefreq: string): string {
 export const GET: RequestHandler = () => {
 	const urls = [
 		...staticRoutes.map((route) => entry(route.path, route.priority, route.changefreq)),
+		...whyTopics.map((topic) => entry(`/why/${topic.slug}`, '0.9', 'weekly')),
 		...domains.map((domain) => entry(domainPath(domain.slug), '0.9', 'weekly')),
 		...foundationGuides.map((guide) => entry(foundationPath(guide), '0.8', 'monthly')),
 		...capabilityGuides.map((guide) => entry(capabilityPath(guide), '0.85', 'weekly')),
 		...taskGuides.map((guide) => entry(taskPath(guide), '0.85', 'monthly')),
 		...toolingGuides.map((guide) => entry(toolingPath(guide), '0.8', 'monthly')),
 		...referenceGuides.map((guide) => entry(referencePath(guide), '0.75', 'monthly')),
-		// /features*, /packages*, /faq, /blocks* and every pre-#365 path outside /docs are
+		// /why-smrt, /start, /features*, /packages/<slug>, /faq, /blocks* and every pre-#365 path outside /docs are
 		// redirects to canonical URLs and are intentionally absent here — a sitemap must not list
 		// a redirecting URL.
 		entry('/docs/reference/api', '0.8', 'monthly'),

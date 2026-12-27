@@ -245,17 +245,22 @@ describe('legacy static routes', () => {
 		}
 	});
 
-	it('redirects the legacy /packages and /faq singular pages to Reference', async () => {
-		const { load: packagesLoad } = await import('../../routes/packages/+page.server');
+	it('redirects /faq to Reference and /why-smrt + /start to /why and /build', async () => {
 		const { load: faqLoad } = await import('../../routes/faq/+page.server');
+		const { load: whySmrtLoad } = await import('../../routes/why-smrt/+page.server');
+		const { load: startLoad } = await import('../../routes/start/+page.server');
 
-		expect(redirectTarget(packagesLoad as () => never)).toMatchObject({
-			status: 301,
-			location: '/docs/reference/packages'
-		});
 		expect(redirectTarget(faqLoad as () => never)).toMatchObject({
 			status: 301,
 			location: '/docs/reference/faq'
+		});
+		expect(redirectTarget(whySmrtLoad as () => never)).toMatchObject({
+			status: 301,
+			location: '/why'
+		});
+		expect(redirectTarget(startLoad as () => never)).toMatchObject({
+			status: 301,
+			location: '/build'
 		});
 	});
 

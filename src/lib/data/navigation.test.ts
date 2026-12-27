@@ -14,11 +14,10 @@ import {
 } from './navigation';
 
 describe('primary navigation', () => {
-	it('lists Why smrt · Domains · Start · Docs in order', () => {
+	it('lists Why? · Build · Docs in order', () => {
 		expect(primaryNavigation.map((item) => [item.label, item.href])).toEqual([
-			['Why smrt', '/why-smrt'],
-			['Domains', '/domains'],
-			['Start', '/start'],
+			['Why?', '/why'],
+			['Build', '/build'],
 			['Docs', '/docs']
 		]);
 	});
@@ -29,20 +28,23 @@ describe('primary navigation', () => {
 				.filter((item) => isPrimaryNavigationActive(item, pathname))
 				.map((item) => item.label);
 
-		expect(active('/why-smrt')).toEqual(['Why smrt']);
-		expect(active('/domains')).toEqual(['Domains']);
-		expect(active('/domains/ai-inference')).toEqual(['Domains']);
-		expect(active('/start')).toEqual(['Start']);
-		expect(active('/tools')).toEqual(['Start']);
-		expect(active('/build-a-boilerplate')).toEqual(['Start']);
-		expect(active('/demo')).toEqual(['Start']);
+		expect(active('/why')).toEqual(['Why?']);
+		expect(active('/why/building-blocks')).toEqual(['Why?']);
+		expect(active('/why/ai-tuning')).toEqual(['Why?']);
+		expect(active('/build')).toEqual(['Build']);
+		expect(active('/tools')).toEqual(['Build']);
+		expect(active('/build-a-boilerplate')).toEqual(['Build']);
+		expect(active('/demo')).toEqual(['Build']);
 		for (const pathname of [
 			'/docs',
 			'/docs/foundations/objects-and-collections',
 			'/docs/capabilities/webmcp',
 			'/docs/guides/testing-your-app',
 			'/docs/getting-started/smrt-start',
-			'/docs/reference/packages/smrt-ui'
+			'/docs/reference/packages/smrt-ui',
+			'/domains',
+			'/domains/ai-inference',
+			'/packages'
 		]) {
 			expect(active(pathname), pathname).toEqual(['Docs']);
 		}

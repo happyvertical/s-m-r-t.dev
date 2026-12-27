@@ -9,12 +9,14 @@ import {
 	toolingPath
 } from '$lib/data/doc-moves';
 import {
+	BUILD_DOOR_PATH,
 	BUILD_PATH,
 	DEMO_PATH,
+	DOCS_PATH,
 	DOMAINS_PATH,
-	START_PATH,
+	PACKAGES_PATH,
 	TOOLS_PATH,
-	WHY_SMRT_PATH,
+	WHY_PATH,
 	primaryLinks
 } from '$lib/data/doors';
 import { domainPath, domains } from '$lib/data/domains';
@@ -169,19 +171,71 @@ const whyItem: NavigationItem = {
 };
 
 const whySmrtItem: NavigationItem = {
-	label: 'Why smrt',
-	href: WHY_SMRT_PATH,
+	label: 'Why?',
+	href: WHY_PATH,
 	description:
-		'SAADL thesis, stack comparison, three-plane trust boundaries, and the readiness contract.',
-	keywords: ['why smrt', 'why s-m-r-t', 'architecture', 'trust boundaries', 'SAADL']
+		'How smrt eliminates common headaches, governs agent permissions, and connects AI calls to model tuning.',
+	keywords: ['why', 'why smrt', 'why s-m-r-t', 'architecture', 'trust boundaries', 'SAADL']
 };
 
+const whyTopicItems: NavigationItem[] = [
+	{
+		label: 'Six building-block families',
+		href: '/why/building-blocks',
+		description:
+			'Ready-to-compose families for accounts, commerce, content, messaging, jobs, AI, and UI—with clickable component screenshots.',
+		keywords: ['building blocks', 'plumbing', 'modules', 'families', 'screenshots']
+	},
+	{
+		label: 'Browse all packages',
+		href: PACKAGES_PATH,
+		description:
+			'Search and filter every package in the smrt framework by category, readiness badge, components, and interfaces.',
+		keywords: ['packages', 'catalog', 'index', 'filter', 'search']
+	},
+	{
+		label: 'One model, every door',
+		href: '/why/one-model',
+		description:
+			'How one TypeScript model drives database migrations, screens, forms, REST, CLI, MCP, and browser WebMCP together.',
+		keywords: ['one model', 'twice', 'surfaces', 'forms', 'cli', 'mcp', 'webmcp']
+	},
+	{
+		label: 'How agent permissions work',
+		href: '/why/agent-permissions',
+		description:
+			'Closed-by-default auth, allowlists, private fields, real user or bot principals, workspace isolation, and three trust planes.',
+		keywords: ['permissions', 'authorization', 'tenants', 'rls', 'sensitive', 'security']
+	},
+	{
+		label: 'Staged forms, approvals & undo',
+		href: '/why/human-review',
+		description:
+			'How browser forms hold agent proposals for human Apply or Undo, and how server approvals gate risky actions.',
+		keywords: ['staged review', 'approvals', 'undo', 'forms', 'webmcp', 'human in the loop']
+	},
+	{
+		label: 'Built-in assistant & agent runner',
+		href: '/why/built-in-agents',
+		description:
+			'Dock an in-app assistant into your UI, run supervised background work with smrt-harness, and connect external MCP agents.',
+		keywords: ['assistant', 'harness', 'agents', 'chat', 'dock', 'background']
+	},
+	{
+		label: 'From AI calls to tuned models',
+		href: '/why/ai-tuning',
+		description:
+			'Capture every AI call, prompt version, run, cost, and evaluation in your database—and feed real traffic into task-specific model tuning.',
+		keywords: ['tuning', 'ai usage', 'prompts', 'arena', 'inference', 'spend gate', 'learning']
+	}
+];
+
 const startItem: NavigationItem = {
-	label: 'Start',
-	href: START_PATH,
+	label: 'Build',
+	href: BUILD_DOOR_PATH,
 	description:
 		'Plan in build-a-boilerplate, inspect live controls in the playground, or scaffold locally.',
-	keywords: ['start', 'quickstart', 'smrt-start', 'playground', 'build-a-boilerplate']
+	keywords: ['build', 'start', 'quickstart', 'smrt-start', 'playground', 'build-a-boilerplate']
 };
 
 /** The map flow (map, selection, warp into build-a-boilerplate), moved from `/`. */
@@ -492,15 +546,26 @@ export function documentationSectionForPathname(pathname: string): Documentation
 }
 
 export function isPrimaryNavigationActive(item: PrimaryNavigationItem, pathname: string): boolean {
-	// Start consolidates /start, /demo, /tools, and /build-a-boilerplate.
-	if (
-		item.href === START_PATH &&
-		(underPath(pathname, START_PATH) ||
+	// Why? owns /why and every /why/* headache deep dive.
+	if (item.href === WHY_PATH) {
+		return underPath(pathname, WHY_PATH);
+	}
+	// Build consolidates /build, /demo, /tools, and /build-a-boilerplate.
+	if (item.href === BUILD_DOOR_PATH) {
+		return (
+			underPath(pathname, BUILD_DOOR_PATH) ||
 			underPath(pathname, DEMO_PATH) ||
 			underPath(pathname, TOOLS_PATH) ||
-			underPath(pathname, BUILD_PATH))
-	) {
-		return true;
+			underPath(pathname, BUILD_PATH)
+		);
+	}
+	// Docs owns /docs, /docs/*, /packages, and the technical /domains/* inventory pages.
+	if (item.href === DOCS_PATH) {
+		return (
+			underPath(pathname, DOCS_PATH) ||
+			underPath(pathname, DOMAINS_PATH) ||
+			underPath(pathname, PACKAGES_PATH)
+		);
 	}
 	return underPath(pathname, item.href);
 }
@@ -578,6 +643,7 @@ export const searchItems: NavigationItem[] = [
 	// for the palette here, like the package entries below.
 	whyItem,
 	whySmrtItem,
+	...whyTopicItems,
 	startItem,
 	demoItem,
 	toolsItem,

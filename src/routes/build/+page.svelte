@@ -5,30 +5,30 @@
 </script>
 
 <SEO
-	title="Start building"
-	description="Try build-a-boilerplate in the browser, inspect live components in the playground, or scaffold a local project with smrt-start and dev MCP."
-	url={siteUrl('/start')}
+	title="Build"
+	description="Plan your app visually in build-a-boilerplate, inspect live controls in the playground, or scaffold a local project with smrt-start and dev MCP."
+	url={siteUrl('/build')}
 />
 
 <article class="start-page">
 	<header class="wrap hero">
-		<p class="kicker">Start</p>
-		<h1>Start building in five minutes.</h1>
+		<p class="kicker">Build</p>
+		<h1>Build a running app in five minutes.</h1>
 		<p class="sub">
-			Pick the evaluation path that fits your workflow: shape a mockup in the browser, inspect
-			governed components in the playground, or scaffold a local SvelteKit project.
+			Pick the track that fits how you work: assemble a mockup in your browser, try real components
+			in the playground, or generate a project on your machine.
 		</p>
 	</header>
 
 	<section class="wrap tracks-section" aria-labelledby="evaluator-tracks">
-		<h2 id="evaluator-tracks" class="sr">Three evaluation tracks</h2>
+		<h2 id="evaluator-tracks" class="sr">Three ways to build</h2>
 		<div class="tracks">
 			<section class="track-card" aria-labelledby="track-browser">
 				<span class="tag">01 · Plan in the browser</span>
 				<h3 id="track-browser">build-a-boilerplate</h3>
 				<p>
-					Assemble capabilities on the feature map, test a live mockup in your browser, and export a
-					cookbook JSON file or a structured coding-agent prompt with nothing to install.
+					Tick the capabilities you want, test a live mockup right in your browser, and export a
+					cookbook file or a structured coding-agent prompt with nothing to install.
 				</p>
 				<div class="actions">
 					<a class="btn" href="/build-a-boilerplate">Open build-a-boilerplate</a>
@@ -43,10 +43,9 @@
 				<span class="tag">02 · Inspect live UI &amp; views</span>
 				<h3 id="track-playground">Component playground</h3>
 				<p>
-					Try real <code>smrt-ui</code> controls and governed application views directly in the
-					browser, including <code>Interactive Controls</code>,
-					<code>Agent-aware form: success and refusal</code>, <code>Policy-Driven Form</code>,
-					<code>Agent Dashboard</code>, <code>Room List</code>, and <code>Report detail</code>.
+					Try real controls and application views directly in the browser—including staged
+					agent-assisted forms, policy-driven forms, agent dashboards, chat rooms, invoices, and
+					reports.
 				</p>
 				<div class="actions">
 					<a class="btn" href="/playground">Open /playground</a>
@@ -58,9 +57,9 @@
 
 			<section class="track-card local" aria-labelledby="track-local">
 				<span class="tag">03 · Scaffold locally</span>
-				<h3 id="track-local">smrt-start &amp; smrt-dev-mcp</h3>
+				<h3 id="track-local">Kitchen CLI, cookbooks &amp; smrt-start</h3>
 				<p>
-					Start the browser planner locally with the CLI, apply a library cookbook, clone the
+					Open the visual planner locally with one command, apply a library cookbook, clone the
 					minimal starter template, or connect read-only dev MCP to your coding agent.
 				</p>
 				<p class="cmd"><code>{`${KITCHEN_COMMAND}`}</code></p>
@@ -88,20 +87,20 @@
 	<section class="wrap follow-on" aria-labelledby="next-steps">
 		<div class="follow-grid">
 			<div class="head">
-				<h2 id="next-steps">Still comparing or automating?</h2>
+				<h2 id="next-steps">Still comparing or exploring?</h2>
 				<p>
-					Review the architecture thesis, browse the seven domain overviews, or hand your coding
-					agent the machine-readable site index.
+					Read how smrt eliminates common headaches, browse every ready-made building block, or hand
+					your coding agent the machine-readable site index.
 				</p>
 			</div>
 			<ul class="next-list">
 				<li>
-					<a href="/why-smrt">Why smrt</a>
-					<span>SAADL thesis, stack comparison, and three-plane trust boundaries.</span>
+					<a href="/why">Why?</a>
+					<span>How permissions, staged forms, built-in agents, and model tuning work.</span>
 				</li>
 				<li>
-					<a href="/domains">Platform domains</a>
-					<span>Core layers, optional capability modules, and readiness badges.</span>
+					<a href="/packages">Packages &amp; building blocks</a>
+					<span>Every ready-to-compose capability and its component/interface support.</span>
 				</li>
 				<li>
 					<a href="/llms.txt"><code>/llms.txt</code></a>
@@ -180,40 +179,35 @@
 		font-family: var(--site-font-display);
 		font-size: 1.35rem;
 		font-weight: 700;
-		letter-spacing: -0.015em;
 		line-height: 1.2;
 	}
 	.track-card p {
 		color: var(--site-muted);
-		font-size: 0.94rem;
-	}
-	.track-card code {
-		font-family: var(--site-font-mono);
-		font-size: 0.88em;
-		color: var(--site-ink);
+		font-size: 0.95rem;
 	}
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 10px;
-		margin-top: 4px;
+		margin-top: auto;
+		padding-top: 6px;
 	}
 	.btn {
 		display: inline-flex;
 		align-items: center;
 		min-height: 42px;
-		padding: 0 18px;
+		padding: 0 16px;
 		border: 1px solid var(--site-fill);
 		border-radius: 10px;
 		background: var(--site-fill);
 		color: var(--site-on-fill);
-		font-size: 0.93rem;
+		font-size: 0.92rem;
 		font-weight: 600;
 		text-decoration: none;
 	}
 	.btn.quiet {
 		border-color: var(--site-line-strong);
-		background: transparent;
+		background: var(--site-sunken);
 		color: var(--site-ink);
 	}
 	.btn:hover {
@@ -224,10 +218,7 @@
 		filter: none;
 	}
 	.track-note {
-		margin-top: auto;
-		padding-top: 8px;
-		border-top: 1px solid var(--site-line);
-		font-size: 0.86rem;
+		font-size: 0.85rem !important;
 	}
 	.track-note a,
 	.local-links a,
@@ -241,81 +232,73 @@
 	.next-list a:hover {
 		text-decoration: underline;
 	}
-
 	.cmd {
-		padding: 10px 14px;
+		padding: 10px 12px;
+		border: 1px solid var(--site-line);
 		border-radius: 10px;
-		background: var(--site-code-bg);
-		color: var(--site-code-ink);
+		background: var(--site-sunken);
 		font-family: var(--site-font-mono);
-		font-size: 0.83rem;
+		font-size: 0.8rem;
+		color: var(--site-ink) !important;
 		overflow-wrap: anywhere;
 	}
 	.cmd::before {
 		content: '$ ';
-		color: var(--site-code-dim);
+		color: var(--site-muted);
 	}
-	.track-card .cmd code {
+	.cmd code {
 		font: inherit;
-		color: inherit;
 	}
-
-	.local-links {
+	.local-links,
+	.next-list {
+		list-style: none;
 		display: flex;
 		flex-direction: column;
 		gap: 8px;
-		list-style: none;
-		padding-top: 4px;
 	}
-	.local-links a {
-		font-size: 0.91rem;
+	.local-links li {
+		font-size: 0.92rem;
 	}
 
 	.follow-on {
-		margin-top: 64px;
-		padding-top: 56px;
+		margin-top: 56px;
+		padding-top: 44px;
 		border-top: 1px solid var(--site-line);
 	}
 	.follow-grid {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-		gap: 44px;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		gap: 40px;
 		align-items: start;
 	}
 	.head {
 		display: flex;
 		flex-direction: column;
-		gap: 10px;
+		gap: 8px;
 	}
-	.head h2 {
+	h2 {
 		font-family: var(--site-font-display);
-		font-size: clamp(1.5rem, 2.8vw, 2rem);
+		font-size: clamp(1.5rem, 2.8vw, 2.1rem);
 		font-weight: 700;
-		letter-spacing: -0.025em;
 		line-height: 1.12;
 	}
 	.head p {
 		color: var(--site-muted);
-		font-size: 0.98rem;
-	}
-	.next-list {
-		list-style: none;
-		border-top: 1px solid var(--site-line);
 	}
 	.next-list li {
 		display: grid;
-		grid-template-columns: minmax(0, 11em) minmax(0, 1fr);
-		gap: 16px;
-		padding: 14px 0;
+		grid-template-columns: minmax(0, 13em) minmax(0, 1fr);
+		gap: 14px;
+		padding: 12px 0;
 		border-bottom: 1px solid var(--site-line);
 		font-size: 0.94rem;
 	}
-	.next-list code {
-		font-family: var(--site-font-mono);
-		font-size: 0.88em;
-	}
 	.next-list span {
 		color: var(--site-muted);
+	}
+	.next-list code {
+		font-family: var(--site-font-mono);
+		font-size: 0.88rem;
 	}
 
 	@media (max-width: 960px) {
@@ -323,14 +306,8 @@
 		.follow-grid {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		.follow-grid {
-			gap: 28px;
-		}
 	}
 	@media (max-width: 600px) {
-		.hero {
-			padding-block: 40px 28px;
-		}
 		.next-list li {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 4px;

@@ -31,303 +31,243 @@
 
 <SEO
 	title="smrt framework"
-	description="smrt is an MIT-licensed full-stack TypeScript and SaaS framework of compatible domain packages—auth, workspaces, commerce, content, chat, jobs, UI, AI tracking, and built-in or external agents under one permission model."
+	description="smrt is an MIT-licensed TypeScript framework for agentic software—giving you compatible building blocks for accounts, permissions, commerce, content, chat, workflows, and UI that work for people and agents under the same rules."
 	url={siteUrl()}
 />
 
 <div class="landing">
 	<section class="hero">
-		<div class="wrap hero-grid">
-			<div class="hero-copy">
-				<p class="kicker">Full-stack TypeScript &amp; SaaS framework · MIT licensed</p>
-				<h1>Ship full-stack apps where <em>people and agents</em> share the same product.</h1>
-				<p class="sub">
-					<b>smrt</b> gives you mutually compatible SaaS and product packages—auth, customer workspaces,
-					commerce, content, messaging, jobs, and UI—already wired for human screens, a built-in assistant,
-					and external agents under one permission model.
-				</p>
-				<p class="cta">
-					<a class="btn" href="/start">Start building</a>
-					<a class="btn quiet" href="/domains">Explore domains</a>
-				</p>
-				<div class="install">
-					<p class="cmd"><code>{`${KITCHEN_COMMAND}`}</code></p>
-					<p class="fine">
-						Pick the SaaS and AI packages you need in the browser planner, then generate a working
-						app.
+		<div class="wrap">
+			<div class="hero-top">
+				<div class="hero-copy">
+					<p class="kicker">TypeScript framework for agentic software · MIT licensed</p>
+					<h1>
+						Build <em>agentic software</em> — a brain for your app, and dashboards people can talk to.
+					</h1>
+					<p class="sub">
+						Instead of bolting a chat widget onto half a dozen disconnected libraries, <b>smrt</b>
+						refactors the wheel: logins, permissions, commerce, content, messaging, workflows, and UI
+						across web, desktop, and mobile already fit together—so your built-in assistant knows your
+						data and procedures, operates every form, and plays by the same rules as people and outside
+						agents.
 					</p>
+				</div>
+				<div class="hero-actions">
+					<p class="cta">
+						<a class="btn" href="/build">Start building</a>
+						<a class="btn quiet" href="/why">Why smrt?</a>
+					</p>
+					<div class="install">
+						<p class="cmd"><code>{`${KITCHEN_COMMAND}`}</code></p>
+						<p class="fine">
+							Opens the visual planner in your browser. Pick the parts you want, then generate a
+							real project.
+						</p>
+					</div>
 				</div>
 			</div>
 
-			<aside class="hero-map" aria-label="Compatible smrt packages already wired together">
-				<p class="map-eyebrow">Compatible packages, already wired together</p>
-				<ul class="map-lanes">
+			<div class="lead-problems" aria-labelledby="problems-eliminated">
+				<div class="lead-head">
+					<h2 id="problems-eliminated">Six headaches smrt takes off your plate.</h2>
+					<a class="lead-link" href="/why">Explore every answer in depth →</a>
+				</div>
+				<ul class="problems">
 					<li>
-						<div class="lane-head">
-							<strong><a href="/domains/core-data">SaaS Foundations</a></strong>
-							<span class="badge stable">Stable</span>
-						</div>
-						<p>
-							<code>smrt-users</code> · <code>smrt-tenancy</code> · <code>smrt-jobs</code> ·
-							<code>smrt-events</code> · <code>smrt-config</code>
-						</p>
+						<a class="problem-card" href="/why/building-blocks">
+							<h3>Months of plumbing before you start the part that's yours</h3>
+							<p>
+								Accounts, roles, workspaces, orders, invoices, pages, media, email, chat, background
+								jobs, and web, desktop, or mobile apps are already built to fit together—instead of
+								gluing half a dozen separate libraries, services, and schemas together.
+							</p>
+							<span class="card-cta">Explore the six building-block families →</span>
+						</a>
 					</li>
 					<li>
-						<div class="lane-head">
-							<strong
-								><a href="/domains/operations-modules">Product &amp; Business Modules</a></strong
-							>
-							<span class="badge preview">Stable + Preview</span>
-						</div>
-						<p>
-							<code>smrt-commerce</code> · <code>smrt-sales</code> · <code>smrt-ledgers</code> ·
-							<code>smrt-products</code> · <code>smrt-projects</code> ·
-							<code>smrt-approvals</code> <span class="status-note">(Experimental)</span>
-						</p>
+						<a class="problem-card" href="/why/one-model">
+							<h3>Building everything twice — once for screens, once for agents</h3>
+							<p>
+								Describe a feature once. <b>smrt</b> turns it into your database table, the screens and
+								forms people use, terminal commands, and the tools agents call—and every form comes with
+								real actions so nothing drifts apart.
+							</p>
+							<span class="card-cta">See how one model powers every door →</span>
+						</a>
 					</li>
 					<li>
-						<div class="lane-head">
-							<strong><a href="/domains/content-comms">Content, Support &amp; Comms</a></strong>
-							<span class="badge stable">Stable</span>
-						</div>
-						<p>
-							<code>smrt-content</code> · <code>smrt-assets</code> · <code>smrt-messages</code> ·
-							<code>smrt-chat</code> <span class="status-note">(email, threads, chat)</span>
-						</p>
+						<a class="problem-card" href="/why/agent-permissions">
+							<h3>"How do we control what an agent is allowed to do?"</h3>
+							<p>
+								An agent never gets free rein. Requests require sign-in by default, you choose which
+								actions are exposed, every agent works as a real user or scoped bot account inside
+								one workspace, and private fields stay hidden from AI prompts.
+							</p>
+							<span class="card-cta">See the 4 permission layers →</span>
+						</a>
 					</li>
 					<li>
-						<div class="lane-head">
-							<strong><a href="/domains/agent-integration">AI &amp; Built-in Teammates</a></strong>
-							<span class="badge preview">Stable + Preview</span>
-						</div>
-						<p>
-							<code>smrt-inference</code> · <code>smrt-prompts</code> · <code>smrt-personas</code> ·
-							<code>smrt-agents</code> · <code>smrt-harness</code>
-							<span class="status-note">(Preview)</span> · built-in <code>smrt-chat</code> assistant
-						</p>
+						<a class="problem-card" href="/why/human-review">
+							<h3>Agents changing data behind a person's back</h3>
+							<p>
+								On a web page, an agent fills in the actual form on screen and stops so a person can
+								look it over, click Apply, or Undo. On the server, sensitive actions can wait for
+								someone to say yes—and every answer leaves a record.
+							</p>
+							<span class="card-cta">See staged forms &amp; approvals →</span>
+						</a>
 					</li>
 					<li>
-						<div class="lane-head">
-							<strong><a href="/domains/ui-platforms">Every App Surface</a></strong>
-							<span class="badge neutral">Web · Desktop · Mobile</span>
-						</div>
-						<p>
-							<span class="status-note">Stable:</span> <code>smrt-svelte</code>,
-							<code>smrt-ui</code> · <span class="status-note">Preview:</span>
-							<code>smrt-app-shell</code>, <code>smrt-desktop</code> ·
-							<span class="status-note">Internal:</span> <code>smrt-mobile</code>
-							<span class="status-note">(KMP source)</span>
-						</p>
+						<a class="problem-card" href="/why/built-in-agents">
+							<h3>Building your own assistant and agent runner from scratch</h3>
+							<p>
+								<b>smrt</b> gives your software a built-in brain: a docked assistant that already knows
+								your data and procedures, sees the active screen, and can operate every form—paired with
+								a background agent runner and open MCP/CLI doors.
+							</p>
+							<span class="card-cta">Meet the built-in brain &amp; runner →</span>
+						</a>
+					</li>
+					<li>
+						<a class="problem-card" href="/why/ai-tuning">
+							<h3>AI calls vanishing into logs you can't learn from</h3>
+							<p>
+								Every prompt version, model call, multi-step run, token count, cost, and quality
+								score is saved in your database—so you can set spend limits, compare models, and use
+								real runs from your software to tune smaller, task-specific models.
+							</p>
+							<span class="card-cta">Follow an AI call to a tuned model →</span>
+						</a>
 					</li>
 				</ul>
-				<div class="map-rule">
-					<span>Shared <code>@smrt()</code> wiring across compatible packages:</span>
-					<strong
-						>Database migrations · Opted-in REST, CLI &amp; MCP · Host-mounted assistant &amp;
-						WebMCP · Shared permissions &amp; AI run tables</strong
-					>
-				</div>
-			</aside>
+			</div>
 		</div>
 	</section>
 
-	<section class="band" aria-labelledby="problems-eliminated">
+	<section id="domains" class="band" aria-labelledby="platform-domains">
 		<div class="wrap">
 			<div class="head">
-				<h2 id="problems-eliminated">Six problems smrt takes off your plate.</h2>
+				<h2 id="platform-domains">
+					What's in the box — and the shared wiring every part inherits.
+				</h2>
 				<p>
-					Building a modern SaaS product usually means stitching together incompatible auth,
-					billing, UI, and AI tools. Here is what smrt removes from day one.
+					Switch on only the capabilities your software needs. Every area below shares the same
+					migrations, staged-review forms, built-in assistant, external MCP/CLI doors, and AI
+					history—with exact packages and readiness badges one click deeper.
 				</p>
 			</div>
-			<ul class="problems">
-				<li class="problem-card">
-					<h3>Months of SaaS plumbing before you build your actual product</h3>
-					<p>
-						Users, logins, roles, customer workspaces, billing, background jobs, migrations, email
-						and chat channels, and web or desktop shells come as mutually compatible
-						packages—already sharing the same permissions, forms, AI tables, and agent tools instead
-						of wiring six separate vendors together.
-					</p>
+
+			<ol class="wiring-strip" aria-label="Shared wiring across every capability">
+				<li>
+					<span>01</span>
+					<strong>SQLite, DuckDB &amp; Postgres</strong>
 				</li>
-				<li class="problem-card">
-					<h3>Building every feature twice — once for screens, once for AI</h3>
-					<p>
-						Usually teams build forms for users and then hand-wire separate APIs, tool schemas, and
-						prompts for AI that break whenever a field changes. In <b>smrt</b>, one definition
-						powers your database, screens, CLI, and agent tools together.
-					</p>
+				<li>
+					<span>02</span>
+					<strong>Forms with staged human review</strong>
 				</li>
-				<li class="problem-card">
-					<h3>How do we control what an agent is allowed to do?</h3>
-					<p>
-						Requests fail closed by default, and allowlists choose which actions are generated.
-						Every call runs as a real user or scoped service account inside one customer workspace,
-						browser edits stop for review, and sensitive tools can pause for human approval.
-					</p>
+				<li>
+					<span>03</span>
+					<strong>Built-in assistant &amp; agent runner</strong>
 				</li>
-				<li class="problem-card">
-					<h3>Do we have to build our own in-app assistant from scratch?</h3>
-					<p>
-						No. <b>smrt</b> includes a built-in assistant (<code>AssistantDock</code> and
-						<code>FloatingAssistant</code> in <code>smrt-chat</code>) that already understands your
-						screens and permitted actions, plus <code>smrt-harness</code> (<span
-							class="inline-badge">Preview</span
-						>) for background agent runs and <code>smrt-agents</code> /
-						<code>smrt-personas</code> for scheduled agents.
-					</p>
+				<li>
+					<span>04</span>
+					<strong>Opt-in API, CLI, MCP &amp; WebMCP</strong>
 				</li>
-				<li class="problem-card">
-					<h3>Agents changing data silently with no review or undo</h3>
-					<p>
-						In the browser, agents fill and stage form changes into
-						<code>&lt;StagedControlReview&gt;</code> so a person sees what changed and clicks Apply,
-						Clear, or Undo. On the server, sensitive actions route through
-						<code>smrt-approvals</code> (<span class="inline-badge">Experimental</span>) with a
-						clear audit trail.
-					</p>
+				<li>
+					<span>05</span>
+					<strong>One permission check &amp; AI run history</strong>
 				</li>
-				<li class="problem-card">
-					<h3>Every AI call disappears into logs you can't learn from</h3>
-					<p>
-						Stop scattering hardcoded prompts and losing track of spend. Tracked AI clients record
-						call usage and costs in your database, tracked run lifecycles link multi-step jobs,
-						<code>smrt-prompts</code> layers versioned overrides, and
-						<code>recordAiEvaluation()</code> saves quality scores for model tuning.
-					</p>
+			</ol>
+
+			<ul class="domains">
+				<li>
+					<a class="domain-card core" href="/domains/core-data">
+						<span class="layer-tag">Foundation</span>
+						<h3>Core Data, Accounts &amp; Workspaces</h3>
+						<p>
+							Define your data once in TypeScript with explicit migrations, sign-in, role
+							permissions, scoped bot accounts, encrypted secrets, and workspace isolation.
+						</p>
+					</a>
+				</li>
+				<li>
+					<a class="domain-card core" href="/domains/ai-inference">
+						<span class="layer-tag">AI &amp; learning</span>
+						<h3>AI Calls, Prompts, Inference &amp; Tuning Data</h3>
+						<p>
+							Record every model call, prompt override, multi-step run, cost, and evaluation in your
+							database—with model fallback tiers, spend caps, and data ready for model tuning.
+						</p>
+					</a>
+				</li>
+				<li>
+					<a class="domain-card core" href="/domains/agent-integration">
+						<span class="layer-tag">Agents &amp; permissions</span>
+						<h3>Built-in Assistant, Agent Runner &amp; MCP</h3>
+						<p>
+							Ship an in-app assistant and supervised background runner alongside browser page
+							tools, staged form review, CLI commands, and external MCP servers under one permission
+							model.
+						</p>
+					</a>
+				</li>
+				<li>
+					<a class="domain-card" href="/domains/workflows-approvals">
+						<span class="layer-tag">Automation &amp; control</span>
+						<h3>Workflows, Background Jobs &amp; Approvals</h3>
+						<p>
+							Run scheduled jobs, process incoming files and emails as reviewable suggestions, and
+							hold sensitive actions until a person approves.
+						</p>
+					</a>
+				</li>
+				<li>
+					<a class="domain-card" href="/domains/content-comms">
+						<span class="layer-tag">Publishing &amp; messaging</span>
+						<h3>Content, Media, Email &amp; Chat</h3>
+						<p>
+							Manage structured pages, images, video, voice, shared email inboxes, and chat rooms on
+							the same user and workspace model.
+						</p>
+					</a>
+				</li>
+				<li>
+					<a class="domain-card" href="/domains/operations-modules">
+						<span class="layer-tag">Ready-made modules</span>
+						<h3>Commerce, Invoicing, Sales &amp; Projects</h3>
+						<p>
+							Turn on optional catalogs, orders, double-entry ledgers, customer pipelines, support
+							cases, and project tracking without starting from a blank database.
+						</p>
+					</a>
+				</li>
+				<li>
+					<a class="domain-card" href="/domains/ui-platforms">
+						<span class="layer-tag">Every screen</span>
+						<h3>Browser, Desktop &amp; Mobile Apps</h3>
+						<p>
+							Build responsive Svelte web apps, packaged local-first desktop apps, and native mobile
+							clients from shared components and themes.
+						</p>
+					</a>
 				</li>
 			</ul>
-			<p class="more"><a href="/why-smrt">Read the full guide on architecture and safety →</a></p>
-		</div>
-	</section>
-
-	<section class="band" aria-labelledby="agent-permissions">
-		<div class="wrap">
-			<div class="head">
-				<h2 id="agent-permissions">One built-in agent stack. Clear permissions everywhere.</h2>
-				<p>
-					Whether an action comes from your built-in assistant, a background harness, an external
-					MCP client, or a browser tab, it passes through the same rules.
-				</p>
-			</div>
-
-			<div class="agent-grid">
-				<div class="agent-pillar">
-					<div class="pillar-top">
-						<h3>Built-in assistant vs external agents</h3>
-					</div>
-					<ul class="stack-list">
-						<li>
-							<strong>In-app assistant (<code>smrt-chat</code> · Stable)</strong>
-							<span>
-								<code>AssistantDock</code>, <code>FloatingAssistant</code>, and
-								<code>mountAssistantRoutes</code> ship a conversational assistant (agent id
-								<code>smrt-assistant</code>) wired directly to mounted page surfaces and user
-								sessions.
-							</span>
-						</li>
-						<li>
-							<strong>Background harness (<code>smrt-harness</code> · Preview)</strong>
-							<span>
-								<code>HarnessOrchestrator</code> and <code>HeadlessForeman</code> run bounded
-								headless tool turns (<code>runHeadlessToolTurn</code>) and CLI/ACP workers, checking
-								outputs before publishing.
-							</span>
-						</li>
-						<li>
-							<strong
-								>Scheduled &amp; learning agents (<code>smrt-agents</code> /
-								<code>smrt-personas</code>)</strong
-							>
-							<span>
-								Run scheduled tenant agents (<code>Stable</code>) and review proposed instruction
-								changes in <code>DirectiveReviewQueue</code> (<code>Preview</code>) before anything
-								changes.
-							</span>
-						</li>
-						<li>
-							<strong
-								>External agents (<code>smrt-app-mcp</code>, <code>smrt-web</code>,
-								<code>smrt-app-cli</code>)</strong
-							>
-							<span>
-								Offer the same vetted tools to Claude, ChatGPT (<code>Preview</code>), browser
-								WebMCP, and terminal CLIs without building a second backend.
-							</span>
-						</li>
-					</ul>
-				</div>
-
-				<div class="agent-pillar">
-					<div class="pillar-top">
-						<h3>The four layers of agent permissions</h3>
-					</div>
-					<ol class="layers-list">
-						<li>
-							<span class="layer-num">01</span>
-							<div>
-								<strong>Opt-in actions &amp; hidden fields (<code>smrt-core</code>)</strong>
-								<p>
-									API and MCP requests require authentication by default, while
-									<code>@smrt({`{ api: false }`})</code> or <code>include</code> lists narrow which
-									routes and tools are generated. <code>@field({`{ sensitive: true }`})</code> stays out
-									of AI inputs and filters.
-								</p>
-							</div>
-						</li>
-						<li>
-							<span class="layer-num">02</span>
-							<div>
-								<strong
-									>Real user, role &amp; workspace checks (<code>smrt-users</code>,
-									<code>smrt-tenancy</code>)</strong
-								>
-								<p>
-									Agents act as the signed-in person or a non-login service account, checked by role
-									permissions, <code>requiredScopes</code>, and PostgreSQL row-level isolation.
-								</p>
-							</div>
-						</li>
-						<li>
-							<span class="layer-num">03</span>
-							<div>
-								<strong>Human review in browser &amp; approvals on server</strong>
-								<p>
-									<code>&lt;Form webmcp&gt;</code> stages edits in
-									<code>&lt;StagedControlReview&gt;</code>
-									for Apply/Undo, while <code>smrt-approvals</code> (<span class="inline-badge"
-										>Experimental</span
-									>) holds sensitive server actions for sign-off.
-								</p>
-							</div>
-						</li>
-						<li>
-							<span class="layer-num">04</span>
-							<div>
-								<strong
-									>AI spend limits &amp; full run audit (<code>smrt-inference/gate</code>)</strong
-								>
-								<p>
-									<code>registerHostedInferenceGate</code> enforces kill switches and
-									per-user/workspace spend caps before a hosted model call runs, while
-									<code>_smrt_ai_runs</code> logs every step.
-								</p>
-							</div>
-						</li>
-					</ol>
-				</div>
-			</div>
+			<p class="more-row">
+				<a href="/packages">Browse all packages &amp; building blocks →</a>
+				<a href="/domains">Compare domain readiness tables →</a>
+			</p>
 		</div>
 	</section>
 
 	<section class="band" aria-labelledby="code-showcase">
 		<div class="wrap">
 			<div class="head">
-				<h2 id="code-showcase">See the built-in agent and permission wiring in real code.</h2>
+				<h2 id="code-showcase">See how it looks in TypeScript.</h2>
 				<p>
-					Here is how one <code>SupportCase</code> model connects to the built-in assistant, background
-					harness, external MCP, staged browser forms, server approvals, and spend caps—using shipped
-					APIs.
+					When you want the technical proof: here is one <code>SupportCase</code> model connected to the
+					built-in assistant, background harness, external MCP, staged browser forms, server approvals,
+					and spend caps.
 				</p>
 			</div>
 
@@ -551,125 +491,13 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 		</div>
 	</section>
 
-	<section class="band" aria-labelledby="platform-domains">
-		<div class="wrap">
-			<div class="head">
-				<h2 id="platform-domains">Seven platform domains, clearly badged.</h2>
-				<p>
-					Start with the three core platform layers, then switch on only the capability and
-					operations packages your application needs.
-				</p>
-			</div>
-			<ul class="domains">
-				<li>
-					<a class="domain-card core" href="/domains/core-data">
-						<div class="domain-meta">
-							<span class="layer-tag">Core platform</span>
-							<span class="badge stable">Stable</span>
-						</div>
-						<h3>Core Model, Tenancy &amp; Storage</h3>
-						<p>
-							<code>SmrtObject</code>, collections, SQLite/PostgreSQL/DuckDB migrations, row-level
-							tenancy, field policies, and local Vitest isolation.
-						</p>
-					</a>
-				</li>
-				<li>
-					<a class="domain-card core" href="/domains/ai-inference">
-						<div class="domain-meta">
-							<span class="layer-tag">Core platform</span>
-							<span class="badge stable">Stable</span>
-							<span class="badge preview">Preview</span>
-						</div>
-						<h3>AI Calls, Prompts, Inference &amp; Learning</h3>
-						<p>
-							<code>_smrt_ai_*</code> usage and run telemetry, prompt overrides, quality-tier fallback
-							chains, spend gates, and reviewable persona directives.
-						</p>
-					</a>
-				</li>
-				<li>
-					<a class="domain-card core" href="/domains/agent-integration">
-						<div class="domain-meta">
-							<span class="layer-tag">Core platform</span>
-							<span class="badge stable">Stable</span>
-							<span class="badge preview">Preview</span>
-						</div>
-						<h3>Built-in Assistant, Harness, Permissions &amp; MCP</h3>
-						<p>
-							Built-in <code>AssistantDock</code>, <code>smrt-harness</code> orchestration, role/tenant
-							agent permissions, browser WebMCP staging, and principal-bound MCP/CLI.
-						</p>
-					</a>
-				</li>
-				<li>
-					<a class="domain-card" href="/domains/workflows-approvals">
-						<div class="domain-meta">
-							<span class="layer-tag">Capability &amp; platform</span>
-							<span class="badge preview">Preview</span>
-							<span class="badge experimental">Experimental</span>
-						</div>
-						<h3>Workflows, Jobs, Ingestion &amp; Approvals</h3>
-						<p>
-							Background jobs and workflows alongside <code>smrt-harness</code> orchestration and experimental
-							human-in-the-loop approval ledgers.
-						</p>
-					</a>
-				</li>
-				<li>
-					<a class="domain-card" href="/domains/content-comms">
-						<div class="domain-meta">
-							<span class="layer-tag">Capability &amp; platform</span>
-							<span class="badge stable">Stable</span>
-							<span class="badge preview">Preview</span>
-						</div>
-						<h3>Content, Media &amp; Communications</h3>
-						<p>
-							Structured content, asset ownership, messaging, events, and notifications built on the
-							same tenant and permission model.
-						</p>
-					</a>
-				</li>
-				<li>
-					<a class="domain-card" href="/domains/operations-modules">
-						<div class="domain-meta">
-							<span class="layer-tag">Capability &amp; platform</span>
-							<span class="badge preview">Preview</span>
-						</div>
-						<h3>Ready-to-Use Operations Modules</h3>
-						<p>
-							Optional commerce, CRM, ledger, project, and sales models. Switch on only the modules
-							your application needs.
-						</p>
-					</a>
-				</li>
-				<li>
-					<a class="domain-card" href="/domains/ui-platforms">
-						<div class="domain-meta">
-							<span class="layer-tag">Capability &amp; platform</span>
-							<span class="badge stable">Stable</span>
-							<span class="badge preview">Preview</span>
-							<span class="badge experimental">Experimental</span>
-						</div>
-						<h3>Browser, Desktop &amp; Native Mobile UI</h3>
-						<p>
-							Svelte components and themes, desktop shells, shared Kotlin Multiplatform mobile
-							logic, and experimental Android host support.
-						</p>
-					</a>
-				</li>
-			</ul>
-			<p class="more"><a href="/domains">Browse all domains and readiness badges →</a></p>
-		</div>
-	</section>
-
 	<section class="band solid" aria-labelledby="five-minute-start">
 		<div class="wrap">
 			<div class="head">
-				<h2 id="five-minute-start">Start in five minutes.</h2>
+				<h2 id="five-minute-start">Three ways to a running app.</h2>
 				<p>
-					Plan your stack in the browser, inspect live components in the playground, or scaffold a
-					local project on your machine.
+					Plan your features visually in the browser, start from a ready cookbook, or clone a
+					minimal project on your machine.
 				</p>
 			</div>
 			<ul class="ways">
@@ -677,8 +505,8 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 					<span class="tag">in the browser</span>
 					<h3>Plan in build-a-boilerplate</h3>
 					<p>
-						Pick domains and recipes, preview a working mockup, and export a cookbook file or a
-						prompt for your coding agent.
+						Tick the capabilities you want, poke at a working mockup, and export a cookbook file or
+						a prompt for your coding agent.
 					</p>
 					<a class="go" href="/build-a-boilerplate">Open build-a-boilerplate →</a>
 				</li>
@@ -687,7 +515,7 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 					<h3>Start from a cookbook</h3>
 					<p>
 						Run the kitchen command or apply a library cookbook with the CLI to generate a ready
-						SvelteKit project.
+						project.
 					</p>
 					<a class="go" href="/docs/getting-started#cookbook">Read the cookbook guide →</a>
 				</li>
@@ -695,13 +523,13 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 					<span class="tag">from scratch</span>
 					<h3>Clone smrt-start</h3>
 					<p>
-						Begin with the minimal template: local SQLite, one owner, a notes model, read-only dev
-						MCP, and WebMCP starter wiring.
+						Begin with the minimal starter: local SQLite, one owner, a notes model, read-only dev
+						MCP, and browser page-tool wiring.
 					</p>
 					<a class="go" href="/docs/getting-started/smrt-start">Get smrt-start →</a>
 				</li>
 			</ul>
-			<p class="ways-more"><a href="/start">Compare all evaluation tracks →</a></p>
+			<p class="ways-more"><a href="/build">Compare all build tracks &amp; live playground →</a></p>
 		</div>
 	</section>
 
@@ -710,7 +538,7 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 			<div class="head">
 				<h2 id="agents-welcome">Agents are welcome here too.</h2>
 				<p>
-					Your coding agent should not have to guess how smrt works. Every page ships plain text and
+					Your coding agent shouldn't have to guess how smrt works. Every page ships plain text and
 					structured guidance alongside the UI.
 				</p>
 			</div>
@@ -729,7 +557,7 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 				</li>
 				<li>
 					<a href="/docs/tooling/app-mcp"><b>Application MCP</b></a>
-					<span>The operations your app permits, exposed to agents with principal auth.</span>
+					<span>The operations your software permits, exposed to agents with user auth.</span>
 				</li>
 			</ul>
 		</div>
@@ -746,7 +574,7 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 	}
 
 	.wrap {
-		width: min(1120px, 100% - 32px);
+		width: min(1140px, 100% - 32px);
 		margin-inline: auto;
 	}
 
@@ -760,19 +588,27 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 	}
 
 	.hero {
-		padding-block: 68px 72px;
+		padding-block: 44px 64px;
 	}
-	.hero-grid {
+	.hero-top {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-		gap: 44px;
-		align-items: start;
+		grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+		gap: 36px;
+		align-items: end;
+		padding-bottom: 36px;
+		border-bottom: 1px solid var(--site-line);
 	}
 	.hero-copy {
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 20px;
+		gap: 14px;
+	}
+	.hero-actions {
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
 	}
 	.kicker {
 		color: var(--site-accent);
@@ -782,10 +618,10 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 	}
 	h1 {
 		font-family: var(--site-font-display);
-		font-size: clamp(2.3rem, 4.9vw, 3.65rem);
+		font-size: clamp(2.15rem, 4.2vw, 3.35rem);
 		font-weight: 700;
 		letter-spacing: -0.03em;
-		line-height: 1.03;
+		line-height: 1.05;
 		text-wrap: balance;
 	}
 	h1 em {
@@ -798,9 +634,10 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 		text-decoration-skip-ink: none;
 	}
 	.sub {
-		max-width: 34em;
+		max-width: 44em;
 		color: var(--site-muted);
-		font-size: 1.08rem;
+		font-size: 1.06rem;
+		line-height: 1.58;
 	}
 	.sub b {
 		color: var(--site-ink);
@@ -849,7 +686,7 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 		border-radius: 10px;
 		background: var(--site-sunken);
 		font-family: var(--site-font-mono);
-		font-size: 0.85rem;
+		font-size: 0.82rem;
 		overflow-wrap: anywhere;
 	}
 	.cmd::before {
@@ -861,102 +698,38 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 	}
 	.fine {
 		color: var(--site-muted);
-		font-size: 0.85rem;
+		font-size: 0.83rem;
+		line-height: 1.45;
 	}
 
-	/* Above-the-fold built-in + external agent summary card */
-	.hero-map {
-		min-width: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 14px;
-		padding: 22px;
-		border: 1px solid var(--panel-line);
-		border-radius: 16px;
-		background: var(--site-code-bg);
-		color: var(--site-code-ink);
+	/* Above-the-fold clickable lead problem cards */
+	.lead-problems {
+		padding-top: 28px;
 	}
-	.map-eyebrow {
-		color: var(--site-brass);
-		font-family: var(--site-font-mono);
-		font-size: 0.72rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-	}
-	.map-lanes {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-		list-style: none;
-	}
-	.map-lanes li {
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-		padding: 14px 16px;
-		border: 1px solid rgb(255 255 255 / 12%);
-		border-radius: 12px;
-		background: rgb(255 255 255 / 4%);
-	}
-	.lane-head {
+	.lead-head {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		align-items: baseline;
 		justify-content: space-between;
-		gap: 8px;
+		gap: 12px 24px;
+		margin-bottom: 18px;
 	}
-	.lane-head strong {
-		font-family: var(--site-font-display);
-		font-size: 0.98rem;
-		font-weight: 700;
+	.lead-head h2 {
+		font-size: clamp(1.25rem, 2.2vw, 1.55rem);
 	}
-	.lane-head a {
-		color: var(--site-code-ink);
+	.lead-link {
+		color: var(--site-accent);
+		font-size: 0.93rem;
+		font-weight: 600;
 		text-decoration: none;
 	}
-	.lane-head a:hover {
-		color: var(--site-brass);
+	.lead-link:hover {
 		text-decoration: underline;
-	}
-	.map-lanes p {
-		color: var(--site-code-dim);
-		font-size: 0.85rem;
-		line-height: 1.5;
-	}
-	.map-lanes code {
-		font-family: var(--site-font-mono);
-		font-size: 0.88em;
-		color: var(--site-code-ink);
-	}
-	.status-note {
-		color: var(--site-brass);
-		font-size: 0.85em;
-	}
-	.map-rule {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
-		padding-top: 12px;
-		border-top: 1px solid var(--panel-line);
-		font-size: 0.84rem;
-	}
-	.map-rule span {
-		color: var(--site-code-dim);
-	}
-	.map-rule span code {
-		font-family: var(--site-font-mono);
-		color: var(--site-code-ink);
-	}
-	.map-rule strong {
-		color: var(--site-brass);
-		font-family: var(--site-font-mono);
-		font-size: 0.8rem;
-		font-weight: 600;
 	}
 
 	/* bands */
 	.band {
-		padding-block: 68px;
+		padding-block: 64px;
 		border-top: 1px solid var(--site-line);
 	}
 	.band.solid {
@@ -969,7 +742,7 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 		display: flex;
 		flex-direction: column;
 		gap: 10px;
-		margin-bottom: 32px;
+		margin-bottom: 28px;
 	}
 	h2 {
 		font-family: var(--site-font-display);
@@ -998,128 +771,91 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 		border-radius: 3px;
 		background: var(--site-brass);
 	}
-	ul {
+	ul,
+	ol {
 		list-style: none;
 	}
 
-	/* 6 human-word problem cards */
+	/* 6 clickable human-word problem cards — 3x2 grid on wide screens */
 	.problems {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 14px;
 	}
+	.problems li {
+		display: flex;
+		min-width: 0;
+	}
 	.problem-card {
-		padding: 22px 24px;
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		padding: 20px 22px;
 		border: 1px solid var(--site-line);
 		border-top: 3px solid var(--site-brass);
 		border-radius: 14px;
 		background: var(--site-surface);
+		color: inherit;
+		text-decoration: none;
+		transition:
+			border-color 0.15s ease,
+			transform 0.15s ease;
+	}
+	.problem-card:hover {
+		border-color: var(--site-accent);
+		transform: translateY(-2px);
 	}
 	.problem-card h3 {
 		font-family: var(--site-font-display);
-		font-size: 1.18rem;
+		font-size: 1.1rem;
 		font-weight: 700;
-		line-height: 1.25;
+		line-height: 1.26;
 	}
 	.problem-card p {
 		margin-top: 8px;
 		color: var(--site-muted);
-		font-size: 0.95rem;
+		font-size: 0.92rem;
+		line-height: 1.54;
 	}
-	.problem-card code,
-	.agent-pillar code {
-		font-family: var(--site-font-mono);
-		font-size: 0.87em;
-		color: var(--site-ink);
+	.card-cta {
+		margin-top: auto;
+		padding-top: 14px;
+		color: var(--site-accent);
+		font-size: 0.86rem;
+		font-weight: 600;
 	}
-	.inline-badge {
-		display: inline-block;
-		padding: 1px 6px;
-		border-radius: 999px;
-		background: var(--site-warn-soft);
-		color: var(--site-warn);
-		font-family: var(--site-font-mono);
-		font-size: 0.72em;
-		font-weight: 700;
-		vertical-align: baseline;
+	.problem-card:hover .card-cta {
+		text-decoration: underline;
 	}
 
-	/* Built-in agent & 4-layer permissions section */
-	.agent-grid {
+	/* Shared wiring 5-item ribbon above unified 7 domains */
+	.wiring-strip {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 18px;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 10px;
+		margin-bottom: 20px;
 	}
-	.agent-pillar {
+	.wiring-strip li {
 		display: flex;
-		flex-direction: column;
-		gap: 16px;
-		padding: 24px;
-		border: 1px solid var(--site-line);
-		border-radius: 14px;
-		background: var(--site-surface);
-	}
-	.pillar-top h3 {
-		font-family: var(--site-font-display);
-		font-size: 1.24rem;
-		font-weight: 700;
-		letter-spacing: -0.015em;
-	}
-	.stack-list,
-	.layers-list {
-		display: flex;
-		flex-direction: column;
-		gap: 14px;
-		list-style: none;
-	}
-	.stack-list li {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
-		padding-top: 12px;
-		border-top: 1px solid var(--site-line);
-	}
-	.stack-list li:first-child {
-		padding-top: 0;
-		border-top: 0;
-	}
-	.stack-list strong,
-	.layers-list strong {
-		font-size: 0.96rem;
-		font-weight: 700;
-		color: var(--site-ink);
-	}
-	.stack-list span,
-	.layers-list p {
-		color: var(--site-muted);
-		font-size: 0.9rem;
-		line-height: 1.55;
-	}
-	.layers-list li {
-		display: grid;
-		grid-template-columns: 2.2rem minmax(0, 1fr);
-		gap: 12px;
-		align-items: start;
-		padding-top: 12px;
-		border-top: 1px solid var(--site-line);
-	}
-	.layers-list li:first-child {
-		padding-top: 0;
-		border-top: 0;
-	}
-	.layer-num {
-		display: inline-flex;
 		align-items: center;
-		justify-content: center;
-		width: 2rem;
-		height: 2rem;
-		border-radius: 8px;
+		gap: 10px;
+		padding: 12px 14px;
+		border: 1px solid var(--site-line);
+		border-radius: 12px;
 		background: var(--site-sunken);
-		border: 1px solid var(--site-line-strong);
+	}
+	.wiring-strip span {
+		flex: 0 0 auto;
 		color: var(--site-accent);
 		font-family: var(--site-font-mono);
-		font-size: 0.78rem;
+		font-size: 0.75rem;
 		font-weight: 700;
+	}
+	.wiring-strip strong {
+		font-size: 0.85rem;
+		font-weight: 600;
+		line-height: 1.3;
 	}
 
 	/* Below-the-fold agentic & permission code explorer */
@@ -1159,6 +895,7 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 	}
 	.surfaces-bar {
 		display: flex;
+		flex-wrap: wrap;
 		flex-direction: column;
 		gap: 10px;
 		padding: 14px 20px;
@@ -1243,42 +980,10 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 	.domain-card:hover {
 		border-color: var(--site-accent);
 	}
-	.domain-meta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 6px;
-	}
 	.layer-tag {
 		color: var(--site-muted);
 		font-family: var(--site-font-mono);
-		font-size: 0.7rem;
-		margin-inline-end: auto;
-	}
-	.badge {
-		display: inline-flex;
-		align-items: center;
-		padding: 2px 8px;
-		border-radius: 999px;
-		font-family: var(--site-font-mono);
-		font-size: 0.68rem;
-		font-weight: 600;
-	}
-	.badge.stable {
-		background: var(--site-ok-soft);
-		color: var(--site-ok);
-	}
-	.badge.preview {
-		background: var(--site-warn-soft);
-		color: var(--site-warn);
-	}
-	.badge.experimental {
-		background: var(--site-danger-soft);
-		color: var(--site-danger);
-	}
-	.badge.neutral {
-		background: rgb(255 255 255 / 12%);
-		color: var(--site-code-ink);
+		font-size: 0.72rem;
 	}
 	.domain-card h3 {
 		font-family: var(--site-font-display);
@@ -1290,22 +995,20 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 		color: var(--site-muted);
 		font-size: 0.91rem;
 	}
-	.domain-card code {
-		font-family: var(--site-font-mono);
-		font-size: 0.88em;
-		color: var(--site-ink);
-	}
 
-	.more {
+	.more-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px 28px;
 		margin-top: 22px;
 		font-weight: 600;
 	}
-	.more a,
+	.more-row a,
 	.list a {
 		color: var(--site-accent);
 		text-decoration: none;
 	}
-	.more a:hover,
+	.more-row a:hover,
 	.list a:hover,
 	.go:hover,
 	.ways-more a:hover {
@@ -1390,12 +1093,15 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 	}
 
 	@media (max-width: 960px) {
-		.hero-grid,
-		.agent-grid,
+		.hero-top,
 		.agents {
 			grid-template-columns: minmax(0, 1fr);
-			gap: 32px;
+			gap: 24px;
 		}
+		.wiring-strip {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.problems,
 		.domains {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -1406,11 +1112,12 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 
 	@media (max-width: 640px) {
 		.hero {
-			padding-block: 42px 52px;
+			padding-block: 32px 48px;
 		}
 		.band {
 			padding-block: 48px;
 		}
+		.wiring-strip,
 		.problems,
 		.domains {
 			grid-template-columns: minmax(0, 1fr);
