@@ -46,10 +46,13 @@ describe('site shell docs sidebar', () => {
 
 	it.each([
 		['/'],
-		['/why-smrt'],
+		['/why'],
+		['/why/building-blocks'],
+		['/why/ai-tuning'],
+		['/packages'],
 		['/domains'],
 		['/domains/core-data'],
-		['/start'],
+		['/build'],
 		['/demo'],
 		['/tools'],
 		['/build-a-boilerplate'],

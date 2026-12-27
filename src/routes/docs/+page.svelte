@@ -23,6 +23,16 @@
 			label: 'Task guides',
 			href: '/docs/guides',
 			description: 'Each guide takes you through one job, start to finish.'
+		},
+		{
+			label: 'Platform domains',
+			href: '/domains',
+			description: 'Seven domain inventories with exact package lists and readiness badges.'
+		},
+		{
+			label: 'Packages overview',
+			href: '/packages',
+			description: 'Browse every building block and package across the framework.'
 		}
 	];
 

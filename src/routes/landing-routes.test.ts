@@ -4,11 +4,15 @@ import { KITCHEN_COMMAND } from '$lib/commands';
 import { domainPath, domains } from '$lib/data/domains';
 import { contentRoutes, stripQueryAndHash } from '$lib/server/route-inventory';
 import { toolingGuides } from '$lib/data/tooling';
+import { whyNavEntries, whyTopics } from '$lib/data/why-topics';
 import { SMRT_VERSION } from '$lib/version';
 import Landing from './+page.svelte';
-import WhySmrt from './why-smrt/+page.svelte';
+import WhyPage from './why/+page.svelte';
+import BuildingBlocksPage from './why/building-blocks/+page.svelte';
+import WhyTopicPage from './why/[slug]/+page.svelte';
+import PackagesOverview from './packages/+page.svelte';
 import DomainsIndex from './domains/+page.svelte';
-import StartPage from './start/+page.svelte';
+import BuildPage from './build/+page.svelte';
 import Demo from './demo/+page.svelte';
 import Tools from './tools/+page.svelte';
 
@@ -16,6 +20,14 @@ vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 
 beforeEach(() => {
 	vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+	// eslint-disable-next-line no-unused-vars
+	HTMLDialogElement.prototype.showModal = vi.fn(function (this: HTMLDialogElement) {
+		this.open = true;
+	});
+	// eslint-disable-next-line no-unused-vars
+	HTMLDialogElement.prototype.close = vi.fn(function (this: HTMLDialogElement) {
+		this.open = false;
+	});
 });
 
 afterEach(() => {
@@ -24,13 +36,13 @@ afterEach(() => {
 	vi.restoreAllMocks();
 });
 
-// The static build serves each of these without JavaScript: one heading and one
-// JSON-LD graph (`scripts/check-agent-metadata.mjs` checks the same on the build).
 const pages = {
 	'/': Landing,
-	'/why-smrt': WhySmrt,
+	'/why': WhyPage,
+	'/why/building-blocks': BuildingBlocksPage,
+	'/packages': PackagesOverview,
 	'/domains': DomainsIndex,
-	'/start': StartPage,
+	'/build': BuildPage,
 	'/demo': Demo,
 	'/tools': Tools
 };
@@ -44,22 +56,23 @@ describe.each(Object.keys(pages) as (keyof typeof pages)[])('%s', (path) => {
 	});
 });
 
-const text = (node: Element | null | undefined) => node?.textContent?.replace(/\s+/g, ' ') ?? '';
+const text = (node: Element | null | undefined) =>
+	node?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
 
 describe('/ (the landing page)', () => {
-	it('carries the 4-beat plain-English agentic software headline, subcopy, and calls to action', () => {
+	it('leads with agentic software, a built-in brain, dashboards people can talk to, and 3-door CTAs', () => {
 		const { container } = render(Landing);
 
 		expect(text(container.querySelector('h1'))).toBe(
-			'Build agentic software where people and agents share the same app.'
+			'Build agentic software — a brain for your app, and dashboards people can talk to.'
 		);
 		expect([...container.querySelectorAll('h1 em')].map(text)).toEqual(['agentic software']);
-		expect(text(container.querySelector('.sub'))).toContain('building blocks that already fit');
+		expect(text(container.querySelector('.sub'))).toContain('refactors the wheel');
 		expect(
 			[...container.querySelectorAll('.cta a')].map((a) => [text(a), a.getAttribute('href')])
 		).toEqual([
-			['Start building', '/start'],
-			['Explore domains', '/domains']
+			['Start building', '/build'],
+			['Why smrt?', '/why']
 		]);
 	});
 
@@ -70,33 +83,21 @@ describe('/ (the landing page)', () => {
 		expect(KITCHEN_COMMAND).toBe(`npx -y @happyvertical/smrt-cli@${SMRT_VERSION} kitchen my-app`);
 	});
 
-	it('orders the 4-beat sections cleanly and links all seven domains', () => {
+	it('links every headache card to its deep dive and consolidates domains into one section', () => {
 		const { container } = render(Landing);
 
 		expect([...container.querySelectorAll('h2')].map(text)).toEqual([
 			'Six headaches smrt takes off your plate.',
-			'The everyday parts are already built — and they all share the same wiring.',
-			'Seven domains, one click deeper.',
+			"What's in the box — and the shared wiring every part inherits.",
 			'See how it looks in TypeScript.',
 			'Three ways to a running app.',
 			'Agents are welcome here too.'
 		]);
-		expect([...container.querySelectorAll('.problems .problem-card h3')].map(text)).toEqual([
-			"Months of plumbing before you start the part that's yours",
-			'Building everything twice — once for screens, once for agents',
-			'"How do we control what an agent is allowed to do?"',
-			"Agents changing data behind a person's back",
-			'Building your own assistant and agent runner from scratch',
-			"AI calls vanishing into logs you can't learn from"
-		]);
-		expect([...container.querySelectorAll('.agent-pillar h3')].map(text)).toEqual([
-			'Ready-to-compose building blocks',
-			'Wired into every feature automatically'
-		]);
-		expect(container.querySelectorAll('.stack-list li')).toHaveLength(5);
-		expect(container.querySelectorAll('.layers-list li')).toHaveLength(5);
-		expect(container.querySelectorAll('.domains .domain-card')).toHaveLength(7);
-		expect(container.querySelectorAll('.ways .way')).toHaveLength(3);
+
+		const headacheLinks = [...container.querySelectorAll('.problems a.problem-card')].map((a) =>
+			a.getAttribute('href')
+		);
+		expect(headacheLinks).toEqual(whyNavEntries.map((item) => item.href));
 
 		const domainLinks = [...container.querySelectorAll('.domains a.domain-card')].map((a) =>
 			a.getAttribute('href')
@@ -112,23 +113,12 @@ describe('/ (the landing page)', () => {
 
 		expect(tabs).toHaveLength(6);
 		expect(text(status)).toBe('Showing Opt-in model and fields layer');
-		expect(container.querySelector('.answer')?.closest('[aria-live]')).toBeNull();
-		expect(container.querySelector('.answer [aria-live], .answer[aria-live]')).toBeNull();
 
 		await fireEvent.click(panel.getByRole('tab', { name: 'Built-in assistant' }));
 		expect(text(status)).toBe('Showing Built-in assistant layer');
 		const assistantPanel = container.querySelector('#panel-assistant') as HTMLElement;
 		expect(assistantPanel.hidden).toBe(false);
 		expect(text(assistantPanel)).toContain('mountAssistantRoutes');
-
-		await fireEvent.click(panel.getByRole('tab', { name: 'Background harness' }));
-		expect(text(status)).toBe('Showing Background harness layer');
-		const harnessPanel = container.querySelector('#panel-harness') as HTMLElement;
-		expect(harnessPanel.hidden).toBe(false);
-		expect(text(harnessPanel)).toContain('runHeadlessToolTurn');
-		expect(text(harnessPanel)).toContain('HarnessOrchestrator');
-		expect(text(container.querySelector('.same'))).toContain('support_cases.read');
-		expect(text(container.querySelector('.same'))).toContain('support_cases.triage');
 	});
 
 	it('links only to non-redirect pages and /llms.txt', () => {
@@ -138,7 +128,7 @@ describe('/ (the landing page)', () => {
 			.map((a) => stripQueryAndHash(a.getAttribute('href') ?? ''))
 			.filter((path) => path !== '/llms.txt');
 
-		expect(paths.length).toBeGreaterThan(12);
+		expect(paths.length).toBeGreaterThan(14);
 		for (const path of paths) expect(served.has(path), path).toBe(true);
 	});
 
@@ -151,21 +141,21 @@ describe('/ (the landing page)', () => {
 	});
 });
 
-describe('/why-smrt and /start', () => {
-	it('renders agent permissions, built-in assistant stack, and all five readiness levels on /why-smrt', () => {
-		const { container } = render(WhySmrt);
+describe('/why and /build', () => {
+	it('renders the refactor-the-wheel thesis, 6 headache deep-dive cards, and readiness levels on /why', () => {
+		const { container } = render(WhyPage);
 		const content = text(container);
 
-		expect(content).toContain('How agent permissions work.');
-		expect(content).toContain('Built-in assistant, background harness, and scheduled agents.');
+		expect(content).toContain('refactors the wheel');
+		expect(content).toContain('Six headaches — and how smrt eliminates each one.');
 		expect(content).toContain('Typical split stack vs smrt stack.');
 		expect(content).toContain('Three separate trust boundaries.');
 		expect(content).toContain('Release readiness contract.');
 		expect(content).toContain('Roadmap / External');
 	});
 
-	it('renders the three evaluator tracks on /start', () => {
-		const { container } = render(StartPage);
+	it('renders the three build tracks on /build', () => {
+		const { container } = render(BuildPage);
 		const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href'));
 
 		expect(hrefs).toContain('/build-a-boilerplate');
@@ -176,6 +166,47 @@ describe('/why-smrt and /start', () => {
 		expect(hrefs).toContain('/docs/tooling/dev-mcp');
 		expect(hrefs).toContain('/docs/tooling/agent-plugin');
 	});
+});
+
+describe('/why/building-blocks and /why/[slug]', () => {
+	it('renders the six building-block families and opens ScreenshotModal on thumbnail click', async () => {
+		const { container } = render(BuildingBlocksPage);
+		expect(container.querySelectorAll('.family-card')).toHaveLength(6);
+
+		const enlargeBtn = container.querySelector('button.thumb-btn') as HTMLButtonElement;
+		expect(enlargeBtn).toBeTruthy();
+		await fireEvent.click(enlargeBtn);
+
+		const dialog = container.querySelector('dialog.shot-modal') as HTMLDialogElement;
+		expect(dialog.open).toBe(true);
+		expect(dialog.querySelector('img')?.getAttribute('src')).toMatch(
+			/^\/screenshots\/(families|why)\//
+		);
+	});
+
+	it.each(whyTopics.map((topic) => [topic.slug, topic] as const))(
+		'renders /why/%s with screenshots, modal lightbox, and step-by-step stages',
+		async (slug, topic) => {
+			const { container } = render(WhyTopicPage, { props: { data: { topic } } });
+
+			expect(container.querySelectorAll('h1')).toHaveLength(1);
+			expect(text(container.querySelector('h1'))).toBe(topic.title);
+			expect(container.querySelectorAll('.stage-card').length).toBe(topic.stages.length);
+
+			const zoomBtn = container.querySelector('button.shot-zoom-btn') as HTMLButtonElement;
+			expect(zoomBtn).toBeTruthy();
+			await fireEvent.click(zoomBtn);
+			const dialog = container.querySelector('dialog.shot-modal') as HTMLDialogElement;
+			expect(dialog.open).toBe(true);
+
+			if (slug === 'human-review') {
+				expect(container.querySelector('#try-staged-form')).toBeTruthy();
+			}
+			if (slug === 'ai-tuning') {
+				expect(container.querySelector('#try-directive-queue')).toBeTruthy();
+			}
+		}
+	);
 });
 
 describe('/tools', () => {

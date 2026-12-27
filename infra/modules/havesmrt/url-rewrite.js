@@ -34,12 +34,13 @@ function handler(event) {
 	// Genuine HTTP 301 responses before S3/CloudFront rewrites paths to `.html`,
 	// avoiding HTTP 200 meta-refresh pages for retired IA and alias routes.
 	var EXACT = {
+		'/why-smrt': '/why',
+		'/start': '/build',
 		'/features': '/domains',
 		'/domains/workflows': '/domains/workflows-approvals',
 		'/domains/operations': '/domains/operations-modules',
 		'/modules': '/domains',
 		'/blocks': '/domains',
-		'/packages': '/docs/reference/packages',
 		'/faq': '/docs/reference/faq',
 		'/sdk': '/docs/reference/have-sdk',
 		'/saadl': '/docs/reference/saadl',

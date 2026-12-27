@@ -6,7 +6,7 @@ const packageWorkbench = readFileSync('src/lib/components/PackageWorkbench.svelt
 const referenceIndex = readFileSync('src/routes/docs/reference/+page.svelte', 'utf8');
 
 describe('Reference-owned discovery contracts', () => {
-	it('defaults package back-links to the canonical Reference base — /packages is a redirect, not a second home', () => {
+	it('defaults package back-links to the canonical Reference base while /packages links into Reference and /packages/<slug> redirects', () => {
 		expect(packageIndex).toContain("backHref = '/docs/reference/packages'");
 		expect(packageWorkbench).toContain("backHref = '/docs/reference/packages'");
 		expect(readFileSync('src/routes/docs/reference/packages/+page.svelte', 'utf8')).toContain(
@@ -15,8 +15,8 @@ describe('Reference-owned discovery contracts', () => {
 		expect(
 			readFileSync('src/routes/docs/reference/packages/[slug]/+page.svelte', 'utf8')
 		).toContain('<PackageWorkbench pkg={data.pkg} />');
-		expect(readFileSync('src/routes/packages/+page.server.ts', 'utf8')).toContain(
-			"redirect(301, '/docs/reference/packages')"
+		expect(readFileSync('src/routes/packages/+page.svelte', 'utf8')).toContain(
+			'href={`/docs/reference/packages/${pkg.slug}`}'
 		);
 		expect(readFileSync('src/routes/packages/[slug]/+page.server.ts', 'utf8')).toContain(
 			'redirect(301, `/docs/reference/packages/${params.slug}`)'

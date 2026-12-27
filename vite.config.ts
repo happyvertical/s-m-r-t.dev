@@ -55,6 +55,7 @@ export default defineConfig({
 			'@happyvertical/smrt-images',
 			'@happyvertical/smrt-jobs',
 			'@happyvertical/smrt-messages',
+			'@happyvertical/smrt-personas',
 			'@happyvertical/smrt-projects',
 			'@happyvertical/smrt-reports',
 			'@happyvertical/smrt-tenancy',

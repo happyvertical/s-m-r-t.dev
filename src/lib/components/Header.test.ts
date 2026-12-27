@@ -31,13 +31,8 @@ describe('application bar', () => {
 		const links = within(nav).getAllByRole('link');
 
 		// Sentence case in the markup, and no CSS transform changes it.
-		expect(links.map((link) => link.textContent)).toEqual(['Why smrt', 'Domains', 'Start', 'Docs']);
-		expect(links.map((link) => link.getAttribute('href'))).toEqual([
-			'/why-smrt',
-			'/domains',
-			'/start',
-			'/docs'
-		]);
+		expect(links.map((link) => link.textContent)).toEqual(['Why?', 'Build', 'Docs']);
+		expect(links.map((link) => link.getAttribute('href'))).toEqual(['/why', '/build', '/docs']);
 		expect(readFileSync('src/lib/components/Header.svelte', 'utf8')).not.toContain(
 			'text-transform'
 		);
@@ -88,7 +83,7 @@ describe('application bar', () => {
 		await fireEvent.click(toggle);
 		const navs = screen.getAllByRole('navigation', { name: 'Primary navigation' });
 		expect(navs).toHaveLength(2);
-		expect(within(navs[1]).getAllByRole('link')).toHaveLength(4);
+		expect(within(navs[1]).getAllByRole('link')).toHaveLength(3);
 		expect(toggle.getAttribute('aria-expanded')).toBe('true');
 	});
 });

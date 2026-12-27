@@ -89,8 +89,9 @@ describe('emitted-route inventory (#187 S4)', () => {
 			'/sdk',
 			'/saadl',
 			'/themes',
-			'/packages',
 			'/faq',
+			'/why-smrt',
+			'/start',
 			// #338: the ground-up page became /starters/smrt-start; the SaaS
 			// starter page was retired. Both are guarded in legacy-routes.test.ts.
 			'/starters/ground-up',
