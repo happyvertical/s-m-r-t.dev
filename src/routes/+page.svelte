@@ -112,10 +112,11 @@
 							<span class="badge neutral">Web · Desktop · Mobile</span>
 						</div>
 						<p>
-							<code>smrt-svelte</code> · <code>smrt-ui</code>
-							<span class="status-note">(Stable)</span> · <code>smrt-app-shell</code> ·
-							<code>smrt-desktop</code> <span class="status-note">(Preview)</span> ·
-							<code>smrt-mobile</code> <span class="status-note">(Internal, KMP source)</span>
+							<span class="status-note">Stable:</span> <code>smrt-svelte</code>,
+							<code>smrt-ui</code> · <span class="status-note">Preview:</span>
+							<code>smrt-app-shell</code>, <code>smrt-desktop</code> ·
+							<span class="status-note">Internal:</span> <code>smrt-mobile</code>
+							<span class="status-note">(KMP source)</span>
 						</p>
 					</li>
 				</ul>
