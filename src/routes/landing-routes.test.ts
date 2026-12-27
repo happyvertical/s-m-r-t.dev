@@ -47,20 +47,14 @@ describe.each(Object.keys(pages) as (keyof typeof pages)[])('%s', (path) => {
 const text = (node: Element | null | undefined) => node?.textContent?.replace(/\s+/g, ' ') ?? '';
 
 describe('/ (the landing page)', () => {
-	it('carries the full-stack SaaS + agentic headline, compatible package stack card, and calls to action', () => {
+	it('carries the 4-beat plain-English agentic software headline, subcopy, and calls to action', () => {
 		const { container } = render(Landing);
 
 		expect(text(container.querySelector('h1'))).toBe(
-			'Ship full-stack apps where people and agents share the same product.'
+			'Build agentic software where people and agents share the same app.'
 		);
-		expect([...container.querySelectorAll('h1 em')].map(text)).toEqual(['people and agents']);
-		expect(text(container.querySelector('.sub'))).toContain('mutually compatible SaaS');
-		expect(text(container.querySelector('.hero-map'))).toContain(
-			'Compatible packages, already wired together'
-		);
-		expect(text(container.querySelector('.hero-map'))).toContain('SaaS Foundations');
-		expect(text(container.querySelector('.hero-map'))).toContain('Product & Business Modules');
-		expect(text(container.querySelector('.hero-map'))).toContain('AI & Built-in Teammates');
+		expect([...container.querySelectorAll('h1 em')].map(text)).toEqual(['agentic software']);
+		expect(text(container.querySelector('.sub'))).toContain('building blocks that already fit');
 		expect(
 			[...container.querySelectorAll('.cta a')].map((a) => [text(a), a.getAttribute('href')])
 		).toEqual([
@@ -76,22 +70,31 @@ describe('/ (the landing page)', () => {
 		expect(KITCHEN_COMMAND).toBe(`npx -y @happyvertical/smrt-cli@${SMRT_VERSION} kitchen my-app`);
 	});
 
-	it('orders the sections cleanly and links all seven domains with readiness badges', () => {
+	it('orders the 4-beat sections cleanly and links all seven domains', () => {
 		const { container } = render(Landing);
 
 		expect([...container.querySelectorAll('h2')].map(text)).toEqual([
-			'Six problems smrt takes off your plate.',
-			'One built-in agent stack. Clear permissions everywhere.',
-			'See the built-in agent and permission wiring in real code.',
-			'Seven platform domains, clearly badged.',
-			'Start in five minutes.',
+			'Six headaches smrt takes off your plate.',
+			'The everyday parts are already built — and they all share the same wiring.',
+			'Seven domains, one click deeper.',
+			'See how it looks in TypeScript.',
+			'Three ways to a running app.',
 			'Agents are welcome here too.'
 		]);
-		expect(container.querySelectorAll('.problems .problem-card')).toHaveLength(6);
-		expect(text(container.querySelector('.problems .problem-card:first-child h3'))).toBe(
-			'Months of SaaS plumbing before you build your actual product'
-		);
-		expect(container.querySelectorAll('.layers-list li')).toHaveLength(4);
+		expect([...container.querySelectorAll('.problems .problem-card h3')].map(text)).toEqual([
+			"Months of plumbing before you start the part that's yours",
+			'Building everything twice — once for screens, once for agents',
+			'"How do we control what an agent is allowed to do?"',
+			"Agents changing data behind a person's back",
+			'Building your own assistant and agent runner from scratch',
+			"AI calls vanishing into logs you can't learn from"
+		]);
+		expect([...container.querySelectorAll('.agent-pillar h3')].map(text)).toEqual([
+			'Ready-to-compose building blocks',
+			'Wired into every feature automatically'
+		]);
+		expect(container.querySelectorAll('.stack-list li')).toHaveLength(5);
+		expect(container.querySelectorAll('.layers-list li')).toHaveLength(5);
 		expect(container.querySelectorAll('.domains .domain-card')).toHaveLength(7);
 		expect(container.querySelectorAll('.ways .way')).toHaveLength(3);
 

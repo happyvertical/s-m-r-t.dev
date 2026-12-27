@@ -4,20 +4,21 @@
 </script>
 
 <SEO
-	title="Full-stack SaaS architecture and agent permissions"
-	description="Why smrt combines compatible SaaS packages (auth, tenancy, commerce, content, chat, jobs, UI) with a built-in assistant, background harness, and shared permissions under one TypeScript model."
+	title="Agentic software architecture and permissions"
+	description="Why smrt combines compatible software building blocks—accounts, workspaces, commerce, content, chat, workflows, and UI—with a built-in assistant, background harness, and shared permissions."
 	url={siteUrl('/why-smrt')}
 />
 
 <article class="why-page">
 	<header class="wrap hero">
-		<p class="kicker">Full-stack SaaS &amp; agentic architecture</p>
+		<p class="kicker">Agentic software architecture</p>
 		<h1>Why smrt</h1>
 		<p class="sub">
-			Most teams either piece together half a dozen incompatible SaaS libraries or bolt an external
-			AI wrapper onto a brittle API. <b>smrt</b> is a full-stack application and SaaS framework of mutually
-			compatible packages—auth, customer workspaces, billing, content, messaging, jobs, and UI—already
-			wired for human screens, a built-in assistant, and external agents under one TypeScript model.
+			Most teams either spend months gluing incompatible libraries together or bolt an external AI
+			wrapper onto a brittle API. <b>smrt</b> is a TypeScript framework for agentic software—giving you
+			compatible building blocks for accounts, workspaces, commerce, content, messaging, jobs, and UI
+			across web, desktop, and mobile, all wired for human screens, a built-in assistant, and external
+			agents under one model.
 		</p>
 		<p class="cta">
 			<a class="btn" href="/domains">Explore platform domains</a>
