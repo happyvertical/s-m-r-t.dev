@@ -31,7 +31,7 @@
 
 <SEO
 	title="smrt framework"
-	description="smrt is an MIT-licensed TypeScript framework for agentic apps where people, a built-in assistant, background harnesses, and external agents share one set of permissions."
+	description="smrt is an MIT-licensed full-stack TypeScript and SaaS framework of compatible domain packages—auth, workspaces, commerce, content, chat, jobs, UI, AI tracking, and built-in or external agents under one permission model."
 	url={siteUrl()}
 />
 
@@ -39,63 +39,92 @@
 	<section class="hero">
 		<div class="wrap hero-grid">
 			<div class="hero-copy">
-				<p class="kicker">TypeScript framework · MIT licensed</p>
-				<h1>Apps where <em>people and agents</em> work safely together.</h1>
+				<p class="kicker">Full-stack TypeScript &amp; SaaS framework · MIT licensed</p>
+				<h1>Ship full-stack apps where <em>people and agents</em> share the same product.</h1>
 				<p class="sub">
-					<b>smrt</b> gives you a built-in in-app assistant, a background agent harness, and clean doors
-					for external agents—all running under the same user roles, customer workspaces, and human approval
-					checks as your screens.
+					<b>smrt</b> gives you mutually compatible SaaS and product packages—auth, customer workspaces,
+					commerce, content, messaging, jobs, and UI—already wired for human screens, a built-in assistant,
+					and external agents under one permission model.
 				</p>
 				<p class="cta">
 					<a class="btn" href="/start">Start building</a>
-					<a class="btn quiet" href="/why-smrt">How agent permissions work</a>
+					<a class="btn quiet" href="/domains">Explore domains</a>
 				</p>
 				<div class="install">
 					<p class="cmd"><code>{`${KITCHEN_COMMAND}`}</code></p>
 					<p class="fine">
-						Opens the planner in your browser. Pick what you need, then generate a working app.
+						Pick the SaaS and AI packages you need in the browser planner, then generate a working
+						app.
 					</p>
 				</div>
 			</div>
 
-			<aside class="hero-map" aria-label="Built-in agent and permission summary">
-				<p class="map-eyebrow">Built-in + external · one permission model</p>
+			<aside class="hero-map" aria-label="Compatible smrt packages already wired together">
+				<p class="map-eyebrow">Compatible packages, already wired together</p>
 				<ul class="map-lanes">
 					<li>
 						<div class="lane-head">
-							<strong>Built-in in-app assistant</strong>
+							<strong><a href="/domains/core-data">SaaS Foundations</a></strong>
 							<span class="badge stable">Stable</span>
 						</div>
 						<p>
-							<code>AssistantDock</code> and <code>FloatingAssistant</code> (<code>smrt-chat</code>)
-							live inside your app, see the open screen, and answer as the signed-in user.
+							<code>smrt-users</code> · <code>smrt-tenancy</code> · <code>smrt-jobs</code> ·
+							<code>smrt-events</code> · <code>smrt-config</code>
 						</p>
 					</li>
 					<li>
 						<div class="lane-head">
-							<strong>Background agent harness</strong>
-							<span class="badge preview">Preview</span>
+							<strong
+								><a href="/domains/operations-modules">Product &amp; Business Modules</a></strong
+							>
+							<span class="badge preview">Stable + Preview</span>
 						</div>
 						<p>
-							<code>smrt-harness</code> and <code>smrt-agents</code> run bounded multi-step worker jobs
-							that verify outputs and require live permission before publishing.
+							<code>smrt-commerce</code> · <code>smrt-sales</code> · <code>smrt-ledgers</code> ·
+							<code>smrt-products</code> · <code>smrt-projects</code> ·
+							<code>smrt-approvals</code> <span class="status-note">(Experimental)</span>
 						</p>
 					</li>
 					<li>
 						<div class="lane-head">
-							<strong>External AI &amp; browser tools</strong>
-							<span class="badge preview">Preview</span>
+							<strong><a href="/domains/content-comms">Content, Support &amp; Comms</a></strong>
+							<span class="badge stable">Stable</span>
 						</div>
 						<p>
-							Connect MCP clients (<code>smrt-app-mcp</code>), browser agents (<code
-								>&lt;Form webmcp&gt;</code
-							>), or branded CLIs without rewriting rules.
+							<code>smrt-content</code> · <code>smrt-assets</code> · <code>smrt-messages</code> ·
+							<code>smrt-chat</code> <span class="status-note">(email, threads, chat)</span>
+						</p>
+					</li>
+					<li>
+						<div class="lane-head">
+							<strong><a href="/domains/agent-integration">AI &amp; Built-in Teammates</a></strong>
+							<span class="badge preview">Stable + Preview</span>
+						</div>
+						<p>
+							<code>smrt-inference</code> · <code>smrt-prompts</code> · <code>smrt-personas</code> ·
+							<code>smrt-agents</code> · <code>smrt-harness</code>
+							<span class="status-note">(Preview)</span> · built-in <code>smrt-chat</code> assistant
+						</p>
+					</li>
+					<li>
+						<div class="lane-head">
+							<strong><a href="/domains/ui-platforms">Every App Surface</a></strong>
+							<span class="badge neutral">Web · Desktop · Mobile</span>
+						</div>
+						<p>
+							<span class="status-note">Stable:</span> <code>smrt-svelte</code>,
+							<code>smrt-ui</code> · <span class="status-note">Preview:</span>
+							<code>smrt-app-shell</code>, <code>smrt-desktop</code> ·
+							<span class="status-note">Internal:</span> <code>smrt-mobile</code>
+							<span class="status-note">(KMP source)</span>
 						</p>
 					</li>
 				</ul>
 				<div class="map-rule">
-					<span>Every door checks the same four safeguards:</span>
-					<strong>Opt-in actions · User roles &amp; workspace · Human review · AI spend caps</strong
+					<span>Shared <code>@smrt()</code> wiring across compatible packages:</span>
+					<strong
+						>Database migrations · Opted-in REST, CLI &amp; MCP · Host-mounted assistant &amp;
+						WebMCP · Shared permissions &amp; AI run tables</strong
 					>
 				</div>
 			</aside>
@@ -107,12 +136,28 @@
 			<div class="head">
 				<h2 id="problems-eliminated">Six problems smrt takes off your plate.</h2>
 				<p>
-					Building AI into a real product usually stalls on the same headaches: runaway permissions,
-					reinvented chat loops, duplicated work, and silent mistakes. Here is what smrt removes
-					from day one.
+					Building a modern SaaS product usually means stitching together incompatible auth,
+					billing, UI, and AI tools. Here is what smrt removes from day one.
 				</p>
 			</div>
 			<ul class="problems">
+				<li class="problem-card">
+					<h3>Months of SaaS plumbing before you build your actual product</h3>
+					<p>
+						Users, logins, roles, customer workspaces, billing, background jobs, migrations, email
+						and chat channels, and web or desktop shells come as mutually compatible
+						packages—already sharing the same permissions, forms, AI tables, and agent tools instead
+						of wiring six separate vendors together.
+					</p>
+				</li>
+				<li class="problem-card">
+					<h3>Building every feature twice — once for screens, once for AI</h3>
+					<p>
+						Usually teams build forms for users and then hand-wire separate APIs, tool schemas, and
+						prompts for AI that break whenever a field changes. In <b>smrt</b>, one definition
+						powers your database, screens, CLI, and agent tools together.
+					</p>
+				</li>
 				<li class="problem-card">
 					<h3>How do we control what an agent is allowed to do?</h3>
 					<p>
@@ -133,14 +178,6 @@
 					</p>
 				</li>
 				<li class="problem-card">
-					<h3>Building every feature twice — once for screens, once for AI</h3>
-					<p>
-						Usually teams build forms for users and then hand-wire separate APIs, tool schemas, and
-						prompts for AI that break whenever a field changes. In <b>smrt</b>, one definition
-						powers your database, screens, CLI, and agent tools together.
-					</p>
-				</li>
-				<li class="problem-card">
 					<h3>Agents changing data silently with no review or undo</h3>
 					<p>
 						In the browser, agents fill and stage form changes into
@@ -157,14 +194,6 @@
 						call usage and costs in your database, tracked run lifecycles link multi-step jobs,
 						<code>smrt-prompts</code> layers versioned overrides, and
 						<code>recordAiEvaluation()</code> saves quality scores for model tuning.
-					</p>
-				</li>
-				<li class="problem-card">
-					<h3>Months of SaaS plumbing before you build your product</h3>
-					<p>
-						Users, logins, roles, customer workspaces, background jobs, database migrations, email
-						and chat channels, and web or mobile shells come ready to compose—and already follow the
-						same agent and permission rules.
 					</p>
 				</li>
 			</ul>
@@ -878,18 +907,30 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 	}
 	.lane-head strong {
 		font-family: var(--site-font-display);
-		font-size: 1.02rem;
+		font-size: 0.98rem;
 		font-weight: 700;
+	}
+	.lane-head a {
+		color: var(--site-code-ink);
+		text-decoration: none;
+	}
+	.lane-head a:hover {
+		color: var(--site-brass);
+		text-decoration: underline;
 	}
 	.map-lanes p {
 		color: var(--site-code-dim);
-		font-size: 0.88rem;
+		font-size: 0.85rem;
 		line-height: 1.5;
 	}
 	.map-lanes code {
 		font-family: var(--site-font-mono);
-		font-size: 0.86em;
+		font-size: 0.88em;
 		color: var(--site-code-ink);
+	}
+	.status-note {
+		color: var(--site-brass);
+		font-size: 0.85em;
 	}
 	.map-rule {
 		display: flex;
@@ -901,6 +942,10 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 	}
 	.map-rule span {
 		color: var(--site-code-dim);
+	}
+	.map-rule span code {
+		font-family: var(--site-font-mono);
+		color: var(--site-code-ink);
 	}
 	.map-rule strong {
 		color: var(--site-brass);
@@ -1230,6 +1275,10 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 	.badge.experimental {
 		background: var(--site-danger-soft);
 		color: var(--site-danger);
+	}
+	.badge.neutral {
+		background: rgb(255 255 255 / 12%);
+		color: var(--site-code-ink);
 	}
 	.domain-card h3 {
 		font-family: var(--site-font-display);
