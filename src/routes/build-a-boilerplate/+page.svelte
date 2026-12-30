@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { createHeadlessPlanner } from '@happyvertical/smrt-planner/core';
+	import { createHeadlessPlanner, getLibraryCookbook } from '@happyvertical/smrt-planner/core';
 	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { siteUrl } from '$lib/site';
@@ -52,36 +52,78 @@
 	const notice = $derived(noticeFor(selected));
 
 	type PlanSnapshot = import('@happyvertical/smrt-planner').PlanSnapshot;
+	type WorkspaceStorage = PlannerHandle['workspaceStorage'];
 
-	function hasDraftMetadata(snap: PlanSnapshot): boolean {
+	const COOKBOOK_STORAGE_KEY = 'smrt-planner:cookbook-doc:v1';
+
+	function readStoredCookbook(storage?: WorkspaceStorage): Record<string, unknown> | null {
+		try {
+			const raw = storage?.getItem(COOKBOOK_STORAGE_KEY);
+			if (!raw) return null;
+			const parsed: unknown = JSON.parse(raw);
+			return parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : null;
+		} catch {
+			return null;
+		}
+	}
+
+	function hasDraftMetadata(snap: PlanSnapshot, storage?: WorkspaceStorage): boolean {
+		const stored = readStoredCookbook(storage);
+		const hasLayoutOrOverviews = Boolean(
+			(stored?.layout && Object.keys(stored.layout as object).length > 0) ||
+			(stored?.overviews && Object.keys(stored.overviews as object).length > 0) ||
+			stored?.theme
+		);
 		return Boolean(
+			hasLayoutOrOverviews ||
 			snap.app.specs?.trim() ||
 			snap.app.description?.trim() ||
 			(snap.app.name && snap.app.name !== 'my-app')
 		);
 	}
 
-	function isUntouchedLibraryCookbook(snap: PlanSnapshot): boolean {
+	function isUntouchedLibraryCookbook(snap: PlanSnapshot, storage?: WorkspaceStorage): boolean {
 		const id = snap.app.cookbook;
 		if (!id) return false;
+		const libraryEntry = getLibraryCookbook(id);
+		if (!libraryEntry) return false;
 		const probe = createHeadlessPlanner();
 		const res = probe.run({ name: 'apply_cookbook', input: { id } });
 		if (!res.ok) return false;
 		const expected = probe.snapshot();
+		const stored = readStoredCookbook(storage);
+		if (stored) {
+			if (
+				JSON.stringify(stored.overviews ?? null) !==
+				JSON.stringify(libraryEntry.document.overviews ?? null)
+			) {
+				return false;
+			}
+			if (
+				JSON.stringify(stored.layout ?? null) !==
+				JSON.stringify(libraryEntry.document.layout ?? null)
+			) {
+				return false;
+			}
+		}
 		return (
 			JSON.stringify({
 				app: snap.app,
 				recipes: snap.recipes,
 				features: snap.features,
 				settings: snap.settings,
-				policies: snap.policies
+				policies: snap.policies,
+				sections: snap.sections,
+				theme: { ...snap.theme, colorScheme: 'system' }
 			}) ===
 			JSON.stringify({
 				app: expected.app,
 				recipes: expected.recipes,
 				features: expected.features,
 				settings: expected.settings,
-				policies: expected.policies
+				policies: expected.policies,
+				sections: expected.sections,
+				theme: { ...expected.theme, colorScheme: 'system' }
 			})
 		);
 	}
@@ -91,7 +133,13 @@
 		replaceState(`${BUILD_PATH}${hash}`, page.state);
 	}
 
-	async function onready({ controller, nativeAssistant, openAssistant, reset }: PlannerHandle) {
+	async function onready({
+		controller,
+		nativeAssistant,
+		openAssistant,
+		reset,
+		workspaceStorage
+	}: PlannerHandle) {
 		const current = controller.snapshot();
 
 		if (activeCookbookId) {
@@ -100,8 +148,8 @@
 					current.recipes.length === 0 &&
 					current.features.length === 0 &&
 					current.policies === 0 &&
-					!hasDraftMetadata(current)) ||
-				isUntouchedLibraryCookbook(current);
+					!hasDraftMetadata(current, workspaceStorage)) ||
+				isUntouchedLibraryCookbook(current, workspaceStorage);
 
 			if (safeToApply) {
 				const applied = controller.run({
@@ -127,7 +175,7 @@
 		}
 
 		if (selected.length) {
-			if (isUntouchedLibraryCookbook(current)) {
+			if (isUntouchedLibraryCookbook(current, workspaceStorage)) {
 				reset?.({ silent: true });
 				if (initialConversation) nativeAssistant?.seed(initialConversation);
 			}
@@ -147,13 +195,13 @@
 		}
 
 		if (startBlankCustom) {
-			if (isUntouchedLibraryCookbook(current)) {
+			if (isUntouchedLibraryCookbook(current, workspaceStorage)) {
 				reset?.({ silent: true });
 			} else if (
 				current.recipes.length > 0 ||
 				current.features.length > 0 ||
 				current.policies > 0 ||
-				hasDraftMetadata(current)
+				hasDraftMetadata(current, workspaceStorage)
 			) {
 				keptSavedCustomPlan = true;
 			}
