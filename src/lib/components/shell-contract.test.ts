@@ -16,10 +16,8 @@ describe('site shell contract', () => {
 		expect(siteShell).toContain('{#snippet docsPanel()}');
 		expect(siteShell).toContain('appPanel={inDocs ? docsPanel : undefined}');
 		expect(siteShell).toContain('edgeToggles={{ top: inDocs }}');
-		// The demo (`/demo`) has no site header (#381); `/` and every other page do.
-		expect(siteShell).toContain('pathname === DEMO_PATH');
-		expect(siteShell).toContain('appBar={onDemo ? undefined : appBar}');
-		expect(siteShell).toContain('brandInSlot={onDemo}');
+		// Every route inside SiteShell mounts the shared site header, `/demo` included (#462).
+		expect(siteShell).toContain('{appBar}');
 		expect(readFileSync('src/lib/data/doors.ts', 'utf8')).toContain("DEMO_PATH = '/demo'");
 	});
 

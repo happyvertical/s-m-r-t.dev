@@ -2,108 +2,112 @@
 	"description": "What src/lib/data/*.ts was last verified against. Regenerate with `pnpm run audit:data -- --update` after re-reading the changed packages.",
 	"packages": {
 		"@happyvertical/smrt-agents": {
-			"version": "0.80.12",
-			"agentsMd": "cc42eb516445ba54f57292d628e5f1f75d7de4003da075894915089cc9ae7897"
+			"version": "0.81.5",
+			"agentsMd": "cac818176be6360dc03caa93930341c11cb27ecc9a4b7f2d5ef1ca5893536e5d"
 		},
 		"@happyvertical/smrt-analytics": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "717c16e4cfe1d56e0d434f46ca4aa1c41c22efc09377a6229ca0d22483e93bfa"
 		},
 		"@happyvertical/smrt-assets": {
-			"version": "0.80.12",
-			"agentsMd": "57d57d3eff49cb185e2a8cadf8b14b06d26a4a7750862a41a09e5000dc9570b6"
+			"version": "0.81.5",
+			"agentsMd": "911b8cfa8bf525a00599c9c471d6bbecd4f595cc9e58db79a5df50c9d01a35d2"
 		},
 		"@happyvertical/smrt-chat": {
-			"version": "0.80.12",
-			"agentsMd": "9f6d6b8985f8e72d5cc775bdfe75cf2f9ed9418c99a1d7f6cb79bcac034d5acb"
+			"version": "0.81.5",
+			"agentsMd": "6b8e9ba9a5fcdaacbdbe49be543c990cc208149232b0dd45f481c12bc1bf2004"
 		},
 		"@happyvertical/smrt-cli": {
-			"version": "0.80.12",
-			"agentsMd": "d1ac136500294f4e63e61ddd215dab6723ae8e1bc661565d4668628124f2582c"
+			"version": "0.81.5",
+			"agentsMd": "c2d24dea645ec4346fd4f206b248e3f4abcbdd6f6fe4ffb61933e13551c31452"
 		},
 		"@happyvertical/smrt-commerce": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "a041aeca7677eaa73535effe794337e9e9d07dcf1b99721056aecf880a82b7e2"
 		},
 		"@happyvertical/smrt-content": {
-			"version": "0.80.12",
-			"agentsMd": "505870d118c5cbd1ab6b95f8ebe823b3c2a65acf44d6397d0b1a76c7c9902958"
+			"version": "0.81.5",
+			"agentsMd": "1d4ce164fcfc9d7a3d3ba486660c16041f9acc89a0c2535dcd4ba20f4ff5528b"
 		},
 		"@happyvertical/smrt-core": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "619c1b5ee8441b65958205434e17e266eab99565692c2d755c8110f32fb888a4"
 		},
 		"@happyvertical/smrt-events": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "fd92563513c75d3b1f4107a239a7030bbcb8ac45e0e13e87afdbbebc84b0d4be"
 		},
 		"@happyvertical/smrt-fields": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "413832aeda58f9ff04360a170182849c6415384b7b46e16740f29ccb7963a7f1"
 		},
 		"@happyvertical/smrt-images": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "fafb7120269532afd016c85506c079862595ad1374477ee2ed32119862a03fef"
 		},
 		"@happyvertical/smrt-jobs": {
-			"version": "0.80.12",
-			"agentsMd": "871b02d8807d6c7d3aac3a98d45bedc3110be262d87d8f875fb0db140f016151"
+			"version": "0.81.5",
+			"agentsMd": "4eb84e0c38bd40bd8a1379897176ae85232e53911e59a66e565fb06bd487126d"
 		},
 		"@happyvertical/smrt-ledgers": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "72fcafd8b7f7f224d37687f9fb48587909b5b332e88d4b6f6806fff1541985ca"
 		},
 		"@happyvertical/smrt-messages": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "8305919ea86c741247d6058a142cf158a7577b92ab693198f0c452124203fbb0"
 		},
 		"@happyvertical/smrt-personas": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "ef4db3763d31ed64fdf316b724d2d671f460c188ca85617081b9c72d8752b911"
 		},
 		"@happyvertical/smrt-planner": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "ba94e22a00b725ad27fc099d3e1d38b874ebef72366e240b09ccd2131972905f"
 		},
 		"@happyvertical/smrt-playground": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "45bda33fec38ec2d8b41912426b7752faad5af8e137ffd8e35b98642de0347c3"
 		},
 		"@happyvertical/smrt-profiles": {
-			"version": "0.80.12",
-			"agentsMd": "1b5e22cf9451920cfb7035f27eedeb6ca7e6c4dd3a4762c00c313f12756df081"
+			"version": "0.81.5",
+			"agentsMd": "4ed750a16a38a9d4e59ac730961847c4004827c774c37e07242d6b838e002a53"
 		},
 		"@happyvertical/smrt-projects": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "9162fb4a24f0eef4d0ebb451f6abfe45d5b991aa6b0d9cbaee32519712801f6e"
 		},
 		"@happyvertical/smrt-reports": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "06d19fec39775737f02dd553471e74a9f4442334138ea273ea53a0fb5e45cef4"
 		},
 		"@happyvertical/smrt-spreadsheets": {
-			"version": "0.80.12",
-			"agentsMd": "689d2079c516479da228e28a2ed1ff740b3b6f0b7606cab6a60367e14c9f8be5"
+			"version": "0.81.5",
+			"agentsMd": "db9e6f7917d558063924431f8ace669e27c9ba8ff278653d78c95f22726bd515"
 		},
 		"@happyvertical/smrt-svelte": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "4b161777b6f7206ac21a8be7f22bdf8cd605c2d52d4f7047afa24e8ae268e677"
 		},
 		"@happyvertical/smrt-tenancy": {
-			"version": "0.80.12",
-			"agentsMd": "1dca3c62600e683fe6f851c89759d61d0c6903fff9faf6eb9a0cefd3545c19a5"
+			"version": "0.81.5",
+			"agentsMd": "ab7c21aa4721de19015680075ee7115567e8d3054624fd8b5e26007715880880"
 		},
 		"@happyvertical/smrt-ui": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "5192fbdfd217f4ad6ed0c4793974d2c50746c4a9f4056a2e041e66ccc3f835de"
 		},
 		"@happyvertical/smrt-users": {
-			"version": "0.80.12",
-			"agentsMd": "cb8ad9a7a599f9a4b22e354fdb2a7d6d0887ea33f5ef39e340e2ed4478d1498d"
+			"version": "0.81.5",
+			"agentsMd": "b2d504ee773e78b50b5473eae0774dc4a7a3c60ab17f78d71686a4ca9339c1cf"
 		},
 		"@happyvertical/smrt-web": {
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"agentsMd": "ed2c80c54812cad2c9b3eebbf3448306f34744082d855c8da4812a39a5c1039c"
+		},
+		"@happyvertical/smrter": {
+			"version": "0.81.5",
+			"agentsMd": "b14db0efbc2da077ba73967e3b25a1467bd20e8e98cd177fd851c94f52235468"
 		}
 	}
 }

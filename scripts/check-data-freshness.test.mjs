@@ -34,7 +34,7 @@ describe('committed baseline', () => {
 
 		expect(Object.keys(installed).length).toBeGreaterThan(20);
 		for (const [name, entry] of Object.entries(installed)) {
-			expect(name).toMatch(/^@happyvertical\/smrt-/);
+			expect(name).toMatch(/^@happyvertical\/(smrt-|smrter$)/);
 			expect(entry.version).toMatch(/^\d+\.\d+\.\d+/);
 			// `null` is a real state, not a defect: a package that ships no
 			// AGENTS.md has nothing to hash. The audit types it `string | null`.
@@ -46,7 +46,7 @@ describe('committed baseline', () => {
 		const entries = Object.entries(baseline.packages);
 		expect(entries.length).toBeGreaterThan(20);
 		for (const [name, entry] of entries) {
-			expect(name).toMatch(/^@happyvertical\/smrt-/);
+			expect(name).toMatch(/^@happyvertical\/(smrt-|smrter$)/);
 			expect(entry.version).toMatch(/^\d+\.\d+\.\d+/);
 			// Same contract as the installed audit above: `null` records a
 			// package that ships no AGENTS.md.

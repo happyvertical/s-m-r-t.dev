@@ -58,14 +58,21 @@ describe('update-smrt --check', () => {
 		}
 	);
 
-	it('holds smrt-planner to the same lockstep version as every other package', () => {
+	it('holds smrt-planner and unprefixed smrter to the same lockstep version as every other package', () => {
 		expect(
 			check({
 				'@happyvertical/smrt-core': '0.40.63',
 				'@happyvertical/smrt-svelte': '0.40.63',
-				'@happyvertical/smrt-planner': '0.40.63'
+				'@happyvertical/smrt-planner': '0.40.63',
+				'@happyvertical/smrter': '0.40.63'
 			})
-		).toContain('coherent at 0.40.63 (3 packages)');
+		).toContain('coherent at 0.40.63 (4 packages)');
+		expect(() =>
+			check({
+				'@happyvertical/smrt-core': '0.40.63',
+				'@happyvertical/smrter': '0.40.62'
+			})
+		).toThrow(/smrt dependencies must move in lockstep/);
 		expect(() =>
 			check({
 				'@happyvertical/smrt-core': '0.40.63',

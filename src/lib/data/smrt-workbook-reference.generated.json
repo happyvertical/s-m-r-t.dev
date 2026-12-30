@@ -7,12 +7,12 @@
 		{
 			"label": "runImport",
 			"name": "@happyvertical/smrt-spreadsheets",
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"importPath": "@happyvertical/smrt-spreadsheets/import",
-			"artifact": "https://npm.happyvertical.com/@happyvertical/smrt-spreadsheets/-/smrt-spreadsheets-0.80.12.tgz",
+			"artifact": "https://npm.happyvertical.com/@happyvertical/smrt-spreadsheets/-/smrt-spreadsheets-0.81.5.tgz",
 			"sourcePath": "dist/import/run.d.ts",
 			"description": "First import of a workbook into an empty target: validate, admit, check,\nplan the whole load, reserve the read-back work, and only then touch the\ntarget: build structure, load every batch, prove the result by reading it\nback. `work-over-limit` is therefore thrown before the first target call or\nnot at all. Adapter errors propagate untouched.",
-			"integrity": "sha512-BoExyAW17HtuYxVCccpGP0bCJYjVorNCGBRFhAewLxg8bVWOOnu/okHv0SrULl1Q4R/2fY2T5hG2Id2iKPnQGg==",
+			"integrity": "sha512-Lh1q8b1XrJwwnkAfPKXJCpMLDt19tFW4NGtoDoDdYUNYoPXmMkAi8ejbUIqLYNPpz/bceu+seXUN/UbfCsP6kg==",
 			"declarationDigest": "dfd5abbb8324a2ea220bb7d97e37eb19d17c3f345f3843217614f87ad5609c75",
 			"signatures": [
 				"runImport(options: RunImportOptions): Promise<RunImportResult>"
@@ -22,10 +22,10 @@
 	],
 	"catalog": {
 		"name": "@happyvertical/smrt-cli",
-		"version": "0.80.12",
+		"version": "0.81.5",
 		"sourcePath": "dist/knowledge/catalog.json",
-		"digest": "sha256:acbf4d77108f139f94123db5a4fe23ebb60c6641d9de891d502c073be630b32d",
-		"integrity": "sha512-0b5aQ4IRFMWA9qdaZoB/wzCc2IPF5mwvo4Hy7vQmigTb0AgWtgkbORczwV0h2frZFAZnIJqc03SAbCdJJrr1Dw==",
-		"artifact": "https://npm.happyvertical.com/@happyvertical/smrt-cli/-/smrt-cli-0.80.12.tgz"
+		"digest": "sha256:4d2cc7e67f797b210675bf6d9544246d2294ff178cbe6a454f1f7e21d7da3134",
+		"integrity": "sha512-YLSy+VzOpMpLeas2xVjYbnFtVWMAhxUvLBYwgvaeaKF/ugIUbDu0mgbXGg99c+Bxbl/fEmhgiJPId317FnJhXg==",
+		"artifact": "https://npm.happyvertical.com/@happyvertical/smrt-cli/-/smrt-cli-0.81.5.tgz"
 	}
 }

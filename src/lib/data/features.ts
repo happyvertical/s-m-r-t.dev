@@ -615,7 +615,7 @@ export const features: Feature[] = [
 		section: 'assistant',
 		word: 'Memory',
 		hint: 'Agents remember what worked, with confidence that fades.',
-		packages: ['smrt-agents', 'smrt-personas'],
+		packages: ['smrt-agents', 'smrt-personas', 'smrter'],
 		example: still('memory'),
 		inTheBox: ['memories', 'confidence', 'feedback', 'directives', 'delegation']
 	})

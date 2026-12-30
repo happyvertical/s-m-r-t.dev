@@ -5986,6 +5986,56 @@ export const uiComponents: UiComponentReference[] = [
 		source: 'packages/commerce/src/svelte/components/CustomerSelect.svelte'
 	},
 	{
+		slug: 'document-lines-panel',
+		name: 'DocumentLinesPanel',
+		family: 'smrt-commerce-svelte',
+		category: 'Commerce · Components',
+		importPath: '@happyvertical/smrt-commerce/svelte',
+		summary:
+			"The lines of an invoice, estimate or wholesale order on its record page. For an invoice it also marks it as sent, records full or part payments and shows what is still owed. It writes only through the model's own actions, which hold every rule.",
+		summarySynthesized: false,
+		slot: null,
+		details: [
+			{
+				name: 'record',
+				code: 'Readonly<Record<string, unknown>>',
+				status: true,
+				description: 'The record the page shows.'
+			},
+			{
+				name: 'source',
+				code: "Pick<RecipeScreensSource, 'action'>",
+				status: true,
+				description: "The record page's source; its `action` runs the model's actions."
+			},
+			{
+				name: 'onchanged',
+				code: '() => void | Promise<void>',
+				status: false,
+				description:
+					'Called after a change, so the page can show the new status and total. A page that fails to do so never makes the change itself look failed.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [
+			{
+				name: 'onchanged',
+				code: '() => void | Promise<void>',
+				status: false,
+				description:
+					'Called after a change, so the page can show the new status and total. A page that fails to do so never makes the change itself look failed.'
+			}
+		],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/commerce/src/svelte/components/DocumentLinesPanel.svelte'
+	},
+	{
 		slug: 'invoice-actions',
 		name: 'InvoiceActions',
 		family: 'smrt-commerce-svelte',
@@ -23355,6 +23405,40 @@ export const uiComponents: UiComponentReference[] = [
 		source: 'packages/smrt-svelte/src/components/screens/RecordScreen.svelte'
 	},
 	{
+		slug: 'backup-settings',
+		name: 'BackupSettings',
+		family: 'smrt-svelte-settings',
+		category: 'Svelte · Settings',
+		importPath: '@happyvertical/smrt-svelte/settings',
+		summary: 'BackupSettings is part of the svelte · settings component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'initial',
+				code: 'BackupState',
+				status: true,
+				description: 'Server-loaded state to show first; the panel then refreshes it.'
+			},
+			{
+				name: 'endpoint',
+				code: 'string',
+				status: false,
+				description: 'Where the backup routes are mounted.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-svelte/src/components/settings/BackupSettings.svelte'
+	},
+	{
 		slug: 'owner-approvals-settings',
 		name: 'OwnerApprovalsSettings',
 		family: 'smrt-svelte-settings',
@@ -23413,6 +23497,68 @@ export const uiComponents: UiComponentReference[] = [
 			href: '/docs/ui'
 		},
 		source: 'packages/smrt-svelte/src/components/settings/OwnerApprovalsSettings.svelte'
+	},
+	{
+		slug: 'phone-access-settings',
+		name: 'PhoneAccessSettings',
+		family: 'smrt-svelte-settings',
+		category: 'Svelte · Settings',
+		importPath: '@happyvertical/smrt-svelte/settings',
+		summary: 'PhoneAccessSettings is part of the svelte · settings component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'initial',
+				code: 'PhoneAccessState',
+				status: true,
+				description: 'Server-loaded state to show first; the panel then refreshes it.'
+			},
+			{
+				name: 'endpoint',
+				code: 'string',
+				status: false,
+				description: 'Where the phone access routes are mounted.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-svelte/src/components/settings/PhoneAccessSettings.svelte'
+	},
+	{
+		slug: 'phone-pages',
+		name: 'PhonePages',
+		family: 'smrt-svelte-settings',
+		category: 'Svelte · Settings',
+		importPath: '@happyvertical/smrt-svelte/settings',
+		summary: 'PhonePages is part of the svelte · settings component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'pages',
+				code: 'readonly string[]',
+				status: true,
+				description: 'What the phone listener serves.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrt-svelte/src/components/settings/PhonePages.svelte'
 	},
 	{
 		slug: 'prebuilt-components-settings',
@@ -35207,6 +35353,62 @@ export const uiComponents: UiComponentReference[] = [
 			href: '/docs/ui'
 		},
 		source: 'packages/users/src/svelte/components/UserMenu.svelte'
+	},
+	{
+		slug: 'smrter-daily-log-view',
+		name: 'SmrterDailyLogView',
+		family: 'smrter-svelte',
+		category: 'Smrter · Components',
+		importPath: '@happyvertical/smrter/svelte',
+		summary: 'SmrterDailyLogView is part of the smrter · components component family.',
+		summarySynthesized: true,
+		slot: null,
+		details: [
+			{
+				name: 'log',
+				code: 'RenderedDailyLogView',
+				status: true,
+				description: 'Viewer-scoped rendered Daily Log projection to display.'
+			},
+			{
+				name: 'questionsHost',
+				code: 'ProjectQuestionsHost',
+				status: false,
+				description:
+					'Optional host adapter passed down to embedded `ProjectQuestionCard` instances.'
+			},
+			{
+				name: 'open',
+				code: 'boolean',
+				status: false,
+				description: 'Whether the Daily Log disclosure starts expanded.'
+			},
+			{
+				name: 'onquestionchange',
+				code: '(question: ProjectQuestionRecord, operation: ProjectQuestionOperationName) => void',
+				status: false,
+				description:
+					'Notified whenever an inline `ProjectQuestionCard` writes or reloads a question.'
+			}
+		],
+		sources: [],
+		sections: [],
+		items: [
+			{
+				name: 'onquestionchange',
+				code: '(question: ProjectQuestionRecord, operation: ProjectQuestionOperationName) => void',
+				status: false,
+				description:
+					'Notified whenever an inline `ProjectQuestionCard` writes or reloads a question.'
+			}
+		],
+		components: [],
+		demo: null,
+		related: {
+			label: 'UI showcase',
+			href: '/docs/ui'
+		},
+		source: 'packages/smrter/src/svelte/components/SmrterDailyLogView.svelte'
 	}
 ];
 
@@ -35486,10 +35688,10 @@ export interface UiCoverage {
  * and authored summary comes from prose shipped inside a package.
  */
 export const uiCoverage: UiCoverage = {
-	describedProps: 3293,
-	totalProps: 3465,
-	authoredSummaries: 211,
-	totalComponents: 447
+	describedProps: 3305,
+	totalProps: 3477,
+	authoredSummaries: 212,
+	totalComponents: 452
 };
 
 export const uiComponentGroups = [

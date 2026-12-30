@@ -16,7 +16,7 @@ import BuildPage from './build/+page.svelte';
 import Demo from './demo/+page.svelte';
 import Tools from './tools/+page.svelte';
 
-vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
+vi.mock('$app/navigation', () => ({ goto: vi.fn(), replaceState: vi.fn() }));
 
 beforeEach(() => {
 	vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
