@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { createHeadlessPlanner } from '@happyvertical/smrt-planner/core';
 	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { siteUrl } from '$lib/site';
@@ -47,39 +48,89 @@
 	// The one-line landing notice: which cookbook or custom capabilities are active.
 	let noticeOpen = $state(true);
 	let confirmReplaceCookbook = $state(false);
+	let keptSavedCustomPlan = $state(false);
 	const notice = $derived(noticeFor(selected));
+
+	type PlanSnapshot = import('@happyvertical/smrt-planner').PlanSnapshot;
+
+	function hasDraftMetadata(snap: PlanSnapshot): boolean {
+		return Boolean(
+			snap.app.specs?.trim() ||
+			snap.app.description?.trim() ||
+			(snap.app.name && snap.app.name !== 'my-app')
+		);
+	}
+
+	function isUntouchedLibraryCookbook(snap: PlanSnapshot): boolean {
+		const id = snap.app.cookbook;
+		if (!id) return false;
+		const probe = createHeadlessPlanner();
+		const res = probe.run({ name: 'apply_cookbook', input: { id } });
+		if (!res.ok) return false;
+		const expected = probe.snapshot();
+		return (
+			JSON.stringify({
+				app: snap.app,
+				recipes: snap.recipes,
+				features: snap.features,
+				settings: snap.settings,
+				policies: snap.policies
+			}) ===
+			JSON.stringify({
+				app: expected.app,
+				recipes: expected.recipes,
+				features: expected.features,
+				settings: expected.settings,
+				policies: expected.policies
+			})
+		);
+	}
 
 	async function clearLaunchQuery(hash = window.location.hash) {
 		await tick();
 		replaceState(`${BUILD_PATH}${hash}`, page.state);
 	}
 
-	async function onready({ controller, openAssistant }: PlannerHandle) {
+	async function onready({ controller, nativeAssistant, openAssistant, reset }: PlannerHandle) {
+		const current = controller.snapshot();
+
 		if (activeCookbookId) {
-			// Omit `replace: true` so saved custom edits are never wiped silently:
-			// `apply_cookbook` succeeds when the workspace is empty or still holds an
-			// untouched library cookbook, and refuses when custom work would be lost.
-			const applied = controller.run({
-				name: 'apply_cookbook',
-				input: { id: activeCookbookId }
-			});
-			if (applied.ok) {
-				confirmReplaceCookbook = false;
-				const firstSection = controller.snapshot().sections[0]?.id;
-				if (firstSection) {
-					controller.run({ name: 'focus', input: { section: firstSection } });
+			const safeToApply =
+				(current.app.cookbook === null &&
+					current.recipes.length === 0 &&
+					current.features.length === 0 &&
+					current.policies === 0 &&
+					!hasDraftMetadata(current)) ||
+				isUntouchedLibraryCookbook(current);
+
+			if (safeToApply) {
+				const applied = controller.run({
+					name: 'apply_cookbook',
+					input: { id: activeCookbookId, replace: true }
+				});
+				if (applied.ok) {
+					confirmReplaceCookbook = false;
+					const firstSection = controller.snapshot().sections[0]?.id;
+					if (firstSection) {
+						controller.run({ name: 'focus', input: { section: firstSection } });
+					}
+					await clearLaunchQuery();
+					return;
 				}
-				await clearLaunchQuery();
-			} else {
-				confirmReplaceCookbook = true;
-				const detailHash = `#/configure/cookbooks/${encodeURIComponent(activeCookbookId)}/`;
-				window.location.hash = detailHash;
-				await clearLaunchQuery(detailHash);
 			}
+
+			confirmReplaceCookbook = true;
+			const detailHash = `#/configure/cookbooks/${encodeURIComponent(activeCookbookId)}/`;
+			window.location.hash = detailHash;
+			await clearLaunchQuery(detailHash);
 			return;
 		}
 
 		if (selected.length) {
+			if (isUntouchedLibraryCookbook(current)) {
+				reset?.({ silent: true });
+				if (initialConversation) nativeAssistant?.seed(initialConversation);
+			}
 			const ids = recipesFor(selected);
 			if (ids.length) {
 				controller.run({ name: 'add_recipes', input: { ids } });
@@ -96,6 +147,16 @@
 		}
 
 		if (startBlankCustom) {
+			if (isUntouchedLibraryCookbook(current)) {
+				reset?.({ silent: true });
+			} else if (
+				current.recipes.length > 0 ||
+				current.features.length > 0 ||
+				current.policies > 0 ||
+				hasDraftMetadata(current)
+			) {
+				keptSavedCustomPlan = true;
+			}
 			controller.run({ name: 'focus', input: { tab: 'recipes' } });
 			await clearLaunchQuery();
 			return;
@@ -165,6 +226,11 @@
 						<span>
 							<b>Your saved plan was kept safe.</b> Confirm replacing your current edits below if
 							you want to switch to the <b>{activeCookbookName}</b> cookbook.
+						</span>
+					{:else if keptSavedCustomPlan}
+						<span>
+							<b>Your saved plan is still here.</b> Use project settings in the bottom-left sidebar if
+							you want to reset and start from scratch.
 						</span>
 					{:else if activeCookbookName}
 						<span>

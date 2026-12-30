@@ -640,13 +640,19 @@ const rendered = await resolvePrompt(triagePrompt.key, {
 				],
 				filename: 'Terminal — daily introspection & 4-rung triage',
 				code: `$ smrt smrter logs --tenant acme --project support-ops --limit 2
+
+smrter daily logs (sqlite (.smrt/app.db))
+
 [2026-12-30] project=support-ops status=green runs=1420 calls=3110 tokens=1284900 outcomes=1396 questions=0 approvals=0 evidence=0 gaps=0 llmCalls=0
 [2026-12-29] project=support-ops status=attention runs=1385 calls=3490 tokens=1942600 outcomes=1318 questions=1 approvals=1 evidence=2 gaps=0 llmCalls=1
 
 $ smrt smrter triage --tenant acme --project support-ops --status open
-[rung-2:instruction] fp=9b4e10c2a8f1 status=open code=human_edit_pattern target=SupportAssistant prompt=support.draft_reply occurrences=14 rate=3.2%
-[rung-3:tier-drift] fp=4d7a21e9c03b status=open code=overprovisioned_tier target=BillingReviewer prompt=billing.dispute_note occurrences=38 rate=8.9%
-[rung-4:model-gap] fp=c18f552af2bf status=open code=distillation_ready target=SupportCase prompt=support.triage_case occurrences=112 rate=24.0%`
+
+smrter triage (sqlite (.smrt/app.db))
+
+[rung-2:instruction] fp=9b4e10c2a8f1 status=open code=instruction-feedback target=SupportAssistant prompt=support.draft_reply occurrences=14 rate=3.2%
+[rung-3:tier-drift] fp=4d7a21e9c03b status=open code=tier-overprovisioned target=BillingReviewer prompt=billing.dispute_note occurrences=38 rate=8.9%
+[rung-4:model-gap] fp=c18f552af2bf status=open code=teacher-rescue target=SupportCase prompt=support.triage_case occurrences=112 rate=24.0%`
 			},
 			{
 				step: 'Stage 06',
