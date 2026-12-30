@@ -1,6 +1,8 @@
 <script lang="ts">
+	import { replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import { siteUrl } from '$lib/site';
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { BUILD_PATH, DEMO_PATH } from '$lib/data/doors';
 	import SEO from '$lib/components/SEO.svelte';
 	import {
@@ -44,27 +46,40 @@
 
 	// The one-line landing notice: which cookbook or custom capabilities are active.
 	let noticeOpen = $state(true);
+	let confirmReplaceCookbook = $state(false);
 	const notice = $derived(noticeFor(selected));
 
-	async function onready({ controller, openAssistant, reset }: PlannerHandle) {
+	async function clearLaunchQuery(hash = window.location.hash) {
+		await tick();
+		replaceState(`${BUILD_PATH}${hash}`, page.state);
+	}
+
+	async function onready({ controller, openAssistant }: PlannerHandle) {
 		if (activeCookbookId) {
-			reset?.({ silent: true });
+			// Omit `replace: true` so saved custom edits are never wiped silently:
+			// `apply_cookbook` succeeds when the workspace is empty or still holds an
+			// untouched library cookbook, and refuses when custom work would be lost.
 			const applied = controller.run({
 				name: 'apply_cookbook',
-				input: { id: activeCookbookId, replace: true }
+				input: { id: activeCookbookId }
 			});
 			if (applied.ok) {
+				confirmReplaceCookbook = false;
 				const firstSection = controller.snapshot().sections[0]?.id;
 				if (firstSection) {
 					controller.run({ name: 'focus', input: { section: firstSection } });
 				}
+				await clearLaunchQuery();
+			} else {
+				confirmReplaceCookbook = true;
+				const detailHash = `#/configure/cookbooks/${encodeURIComponent(activeCookbookId)}/`;
+				window.location.hash = detailHash;
+				await clearLaunchQuery(detailHash);
 			}
-			window.history.replaceState(null, '', `${BUILD_PATH}${window.location.hash}`);
 			return;
 		}
 
 		if (selected.length) {
-			reset?.({ silent: true });
 			const ids = recipesFor(selected);
 			if (ids.length) {
 				controller.run({ name: 'add_recipes', input: { ids } });
@@ -75,15 +90,14 @@
 			} else {
 				controller.run({ name: 'focus', input: { tab: 'recipes' } });
 			}
-			window.history.replaceState(null, '', `${BUILD_PATH}${window.location.hash}`);
+			await clearLaunchQuery();
 			await openAssistant?.();
 			return;
 		}
 
 		if (startBlankCustom) {
-			reset?.({ silent: true });
 			controller.run({ name: 'focus', input: { tab: 'recipes' } });
-			window.history.replaceState(null, '', `${BUILD_PATH}${window.location.hash}`);
+			await clearLaunchQuery();
 			return;
 		}
 
@@ -116,13 +130,9 @@
 		// ready-to-go cookbook or feature-seeded app so `defaultRoute` opens the
 		// live application workspace rather than configuration tabs.
 		if ((activeCookbookId || selected.length) && window.location.hash.startsWith('#/configure')) {
-			window.history.replaceState(null, '', `${window.location.pathname}${search}`);
+			window.location.hash = '';
 		} else if (startBlankCustom) {
-			window.history.replaceState(
-				null,
-				'',
-				`${window.location.pathname}${search}#/configure/recipes/`
-			);
+			window.location.hash = '#/configure/recipes/';
 		}
 
 		import('@happyvertical/smrt-planner').then(
@@ -151,7 +161,12 @@
 		{#if noticeOpen}
 			<div class="planner-notice" role="status">
 				<p>
-					{#if activeCookbookName}
+					{#if activeCookbookName && confirmReplaceCookbook}
+						<span>
+							<b>Your saved plan was kept safe.</b> Confirm replacing your current edits below if
+							you want to switch to the <b>{activeCookbookName}</b> cookbook.
+						</span>
+					{:else if activeCookbookName}
 						<span>
 							<b>{activeCookbookName} is ready to explore.</b> Click around the menu on the left,
 							edit any sample record, or open the <b>chat bubble</b> in the top right to ask the assistant

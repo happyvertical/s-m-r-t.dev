@@ -496,7 +496,7 @@ export class ProjectBrief extends SmrtObject {
 					'DailyLogService and SmrterDailyLogView (@happyvertical/smrter/svelte) summarize per-project windows via monotonic SmrterWatermark cursors with 0 LLM and 0 embedding calls when green, resolving contributing references live against viewer permissions.',
 					'TriageService buckets anomalies across 4 rungs (bug → instruction → tier-drift → model-gap), drafting unprivileged Rung-2 proposals and side-effect-free QuickCheckService receipts while stripping PII on platform-level smrt-internals.',
 					'EvidenceEngine and TrainingStudioExporter harvest audited SmrterCuratedCase rows (@field({ sensitive: true })), reject raw PII/secrets and cross-split near-duplicates, lock sourceGroup -> split permanently, and export deterministic Training Studio v1 datasets (full or training-only).',
-					'ArtifactVerifier, LearningTrackService, and CanaryMonitor enforce separate permissions (smrter.evidence.review, smrter.evidence.export, smrter.tracks.manage), held-out regression gates (pairedRegressions === 0, permissionViolations === 0), separate generation/decision track bindings, and atomic single-track canary rollback (smrt smrter logs | triage | dataset | tracks).'
+					'ArtifactVerifier, LearningTrackService, and CanaryMonitor enforce separate permissions (smrter.evidence.review, smrter.evidence.export, smrter.tracks.manage), held-out regression gates (pairedRegressions === 0, permissionViolations === 0), separate generation/decision track bindings, and canary watch alerts (autoRollback: false default, or atomic single-track revert when autoRollback: true) via smrt smrter logs | triage | dataset | tracks.'
 				]
 			}
 		],

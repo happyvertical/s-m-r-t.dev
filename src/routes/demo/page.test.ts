@@ -1,7 +1,9 @@
 import { libraryCookbooks } from '@happyvertical/smrt-planner/core';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Page from './+page.svelte';
+
+vi.mock('$app/navigation', () => ({ goto: vi.fn(), replaceState: vi.fn() }));
 
 beforeEach(() => {
 	sessionStorage.clear();

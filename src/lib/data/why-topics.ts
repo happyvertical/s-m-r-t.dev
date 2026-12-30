@@ -639,16 +639,14 @@ const rendered = await resolvePrompt(triagePrompt.key, {
 					'**Rung 4 — `model-gap`**: genuine capability, latency, or cost gaps where a task-specific tuned model earns its keep (`smrt smrter triage`).'
 				],
 				filename: 'Terminal — daily introspection & 4-rung triage',
-				code: `$ smrt smrter logs --project support-ops --limit 3
-Window       Status     Runs   Calls   Cost     LLM Introspection   Open Triage
-2026-12-30   green      1,420  3,110   $0.84    0 calls             0
-2026-12-29   degraded   1,385  3,490   $4.92    1 call              3 (1 instruction, 1 tier-drift, 1 model-gap)
+				code: `$ smrt smrter logs --tenant acme --project support-ops --limit 2
+[2026-12-30] project=support-ops status=green runs=1420 calls=3110 tokens=1284900 outcomes=1396 questions=0 approvals=0 evidence=0 gaps=0 llmCalls=0
+[2026-12-29] project=support-ops status=attention runs=1385 calls=3490 tokens=1942600 outcomes=1318 questions=1 approvals=1 evidence=2 gaps=0 llmCalls=1
 
-$ smrt smrter triage --project support-ops --status open
-Rung  Category     Prompt                 Occurrences  Summary
-2     instruction  support.draft_reply    14           Refund policy edge case drafted into DirectiveReviewQueue
-3     tier-drift   billing.dispute_note   38           Great tier passing QuickCheck on good tier (-68% cost)
-4     model-gap    support.triage_case    112          Ready for curated Training Studio v1 dataset export`
+$ smrt smrter triage --tenant acme --project support-ops --status open
+[rung-2:instruction] fp=9b4e10c2a8f1 status=open code=human_edit_pattern target=SupportAssistant prompt=support.draft_reply occurrences=14 rate=3.2%
+[rung-3:tier-drift] fp=4d7a21e9c03b status=open code=overprovisioned_tier target=BillingReviewer prompt=billing.dispute_note occurrences=38 rate=8.9%
+[rung-4:model-gap] fp=c18f552af2bf status=open code=distillation_ready target=SupportCase prompt=support.triage_case occurrences=112 rate=24.0%`
 			},
 			{
 				step: 'Stage 06',
@@ -659,7 +657,7 @@ Rung  Category     Prompt                 Occurrences  Summary
 					'`EvidenceEngine` reads transcripts exclusively through audited core readers, rejects raw secrets, PII, unverified outputs, and cross-split near-duplicates, and permanently locks each `sourceGroup → split` (`train`, `val`, `test`) across all tracks and tombstones.',
 					'`TrainingStudioExporter` (`smrt smrter dataset`) emits SHA-256-verified Training Studio v1 UTF-8 bundles (`full` or `training-only` with zero held-out test rows) for external training in `smrt-training-studio`.',
 					'`ArtifactVerifier` and `LearningTrackService` (`smrt smrter tracks`) separate `generation` and `decision` tracks (`prompt-only`, `sft-lora`, `dpo-lora`, `decision-probe`), requiring held-out evaluation proof (`netWins >= minNetWins`, `pairedRegressions === 0`, `permissionViolations === 0`) and forbidding stacked LoRA adapters.',
-					'Three distinct permissions (`smrter.evidence.review`, `smrter.evidence.export`, `smrter.tracks.manage`) keep review, export, and promotion separate—while `CanaryMonitor` watches live cohorts and atomically reverts only the breaching track if quality slips.'
+					'Three distinct permissions (`smrter.evidence.review`, `smrter.evidence.export`, `smrter.tracks.manage`) keep review, export, and promotion separate—while `CanaryMonitor` watches live cohorts and opens an urgent rollback question plus Daily Log alert by default (`autoRollback: false`), or atomically reverts only the breaching track when `autoRollback: true` is opted in.'
 				],
 				note: "Readiness boundary: All `_smrt_ai_*` telemetry tables, `smrt-prompts`, `smrt-inference` tier routing/spend gates, `smrt-personas`, and `@happyvertical/smrter` (`Experimental`: daily logs, 4-rung triage, audited Training Studio v1 dataset export, artifact-verified multi-track promotion, and canary rollback) ship in the open-source monorepo today. GPU weight and LoRA adapter training runs externally in HappyVertical's companion tuning workshop (`smrt-training-studio`)."
 			}

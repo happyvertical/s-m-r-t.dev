@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import SEO from '$lib/components/SEO.svelte';
 	import { siteUrl } from '$lib/site';
@@ -86,7 +88,7 @@
 			const url = new URL(window.location.href);
 			if (next === 'custom') url.searchParams.set('view', 'custom');
 			else url.searchParams.delete('view');
-			window.history.replaceState({}, '', url);
+			replaceState(`${url.pathname}${url.search}${url.hash}`, page.state);
 		}
 	}
 

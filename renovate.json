@@ -19,7 +19,7 @@
 		},
 		{
 			"description": "Advance the exact-pinned smrt framework as one validated consumer update",
-			"matchPackageNames": ["@happyvertical/smrt-*"],
+			"matchPackageNames": ["@happyvertical/smrt-*", "@happyvertical/smrter"],
 			"groupName": "smrt framework",
 			"groupSlug": "smrt-framework",
 			"rangeStrategy": "pin",
@@ -28,7 +28,7 @@
 		},
 		{
 			"description": "Automerge green smrt minor and patch consumer updates",
-			"matchPackageNames": ["@happyvertical/smrt-*"],
+			"matchPackageNames": ["@happyvertical/smrt-*", "@happyvertical/smrter"],
 			"matchUpdateTypes": ["minor", "patch"],
 			"automerge": true,
 			"automergeType": "pr"
