@@ -152,6 +152,8 @@ const PROSE_PROPERTIES = new Set([
 const NON_PROSE_PROPERTIES = new Set([
 	// A function that builds a page address (search.ts guideTracks).
 	'pathOf',
+	// Screenshot file density (why-topics.ts), a number.
+	'pixelRatio',
 	// Front-page map props (#381): state and callbacks, not prose.
 	'appBar',
 	'brandInSlot',

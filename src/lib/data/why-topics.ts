@@ -4,6 +4,8 @@ export interface WhyScreenshot {
 	chromeTitle: string;
 	badge: string;
 	caption: string;
+	/** File pixels per CSS pixel; see ModalShot. */
+	pixelRatio?: number;
 }
 
 export interface WhyStage {
@@ -326,6 +328,7 @@ export const POST = mountMcpAppRoute({
 			},
 			{
 				src: '/screenshots/why/assistant-approval-card.png',
+				pixelRatio: 2.5,
 				alt: 'AssistantApprovalCard in smrt-chat holding a void invoice tool call for owner approval',
 				chromeTitle: 'In-chat & server approval hold · AssistantApprovalCard',
 				badge: 'smrt-chat + smrt-approvals',
@@ -418,6 +421,7 @@ export const POST = mountMcpAppRoute({
 		screenshots: [
 			{
 				src: '/screenshots/why/assistant-dock-live.png',
+				pixelRatio: 2.5,
 				alt: 'AssistantDock in smrt-chat docked beside a live Customer Orders table executing a page tool call',
 				chromeTitle: 'Built-in page-aware assistant · @happyvertical/smrt-chat',
 				badge: 'Stable · AssistantDock & mountAssistantRoutes',
