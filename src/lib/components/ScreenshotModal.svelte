@@ -163,8 +163,9 @@
 				onpointerup={handleStagePointerEnd}
 				onpointercancel={handleStagePointerEnd}
 			>
+				<!-- With a density, no src: browsers add it as a 1x candidate that wins on 1x screens. -->
 				<img
-					src={current.src}
+					src={current.pixelRatio ? undefined : current.src}
 					srcset={current.pixelRatio ? `${current.src} ${current.pixelRatio}x` : undefined}
 					alt={current.alt}
 					draggable="false"

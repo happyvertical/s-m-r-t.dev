@@ -103,8 +103,11 @@ describe('ScreenshotModal', () => {
 		expect(screen.getByAltText('User List preview').getAttribute('srcset')).toBe(
 			'/screenshots/families/users-list.png 2.5x'
 		);
+		expect(screen.getByAltText('User List preview').hasAttribute('src')).toBe(false);
 
 		await rerender({ activeIndex: 1 });
-		expect(screen.getByAltText('Permission Picker preview').hasAttribute('srcset')).toBe(false);
+		const plain = screen.getByAltText('Permission Picker preview');
+		expect(plain.hasAttribute('srcset')).toBe(false);
+		expect(plain.getAttribute('src')).toBe('/screenshots/families/permission-picker.png');
 	});
 });
