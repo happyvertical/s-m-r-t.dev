@@ -94,4 +94,20 @@ describe('ScreenshotModal', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Close screenshot preview' }));
 		expect(onclose).toHaveBeenCalledTimes(1);
 	});
+
+	it('passes the pixel ratio to the image only for hi-dpi shots', async () => {
+		const shots = [{ ...sampleShots[0], pixelRatio: 2.5 }, sampleShots[1]];
+		const { rerender } = render(ScreenshotModal, {
+			props: { shots, activeIndex: 0, onclose: vi.fn() }
+		});
+		expect(screen.getByAltText('User List preview').getAttribute('srcset')).toBe(
+			'/screenshots/families/users-list.png 2.5x'
+		);
+		expect(screen.getByAltText('User List preview').hasAttribute('src')).toBe(false);
+
+		await rerender({ activeIndex: 1 });
+		const plain = screen.getByAltText('Permission Picker preview');
+		expect(plain.hasAttribute('srcset')).toBe(false);
+		expect(plain.getAttribute('src')).toBe('/screenshots/families/permission-picker.png');
+	});
 });

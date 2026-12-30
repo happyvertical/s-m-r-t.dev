@@ -5,6 +5,8 @@
 		chromeTitle: string;
 		badge?: string;
 		caption: string;
+		/** File pixels per CSS pixel, so a hi-dpi file is not enlarged at 1:1. */
+		pixelRatio?: number;
 	}
 
 	let {
@@ -161,7 +163,13 @@
 				onpointerup={handleStagePointerEnd}
 				onpointercancel={handleStagePointerEnd}
 			>
-				<img src={current.src} alt={current.alt} draggable="false" />
+				<!-- With a density, no src: browsers add it as a 1x candidate that wins on 1x screens. -->
+				<img
+					src={current.pixelRatio ? undefined : current.src}
+					srcset={current.pixelRatio ? `${current.src} ${current.pixelRatio}x` : undefined}
+					alt={current.alt}
+					draggable="false"
+				/>
 			</div>
 
 			<footer class="modal-caption">

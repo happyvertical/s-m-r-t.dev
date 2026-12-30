@@ -118,6 +118,7 @@
 				{
 					shortLabel: 'Approval Hold',
 					src: '/screenshots/why/assistant-approval-card.png',
+					pixelRatio: 2.5,
 					alt: 'AssistantApprovalCard holding a destructive invoice void action for human confirmation',
 					chromeTitle: 'Single-Use Approval Hold · @happyvertical/smrt-chat + smrt-approvals',
 					badge: 'Human sign-off',
@@ -136,6 +137,7 @@
 				{
 					shortLabel: 'AssistantDock',
 					src: '/screenshots/why/assistant-dock-live.png',
+					pixelRatio: 2.5,
 					alt: 'AssistantDock in smrt-chat docked beside a live orders table answering questions and staging changes',
 					chromeTitle: 'Docked Application Assistant · @happyvertical/smrt-chat',
 					badge: 'Dashboard you can talk to',
