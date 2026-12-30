@@ -398,9 +398,14 @@ export class ProjectBrief extends SmrtObject {
 					'Inference fallback chains, fusions, and hosted spend gates (smrt-inference), persona reflection loop (smrt-personas), and field usage counters (smrt-fields).'
 			},
 			{
+				status: 'Experimental',
+				summary:
+					'Zero-token-when-green daily introspection, 4-rung triage ladder, audited Training Studio v1 dataset export, and canary-guarded multi-track promotion/rollback (@happyvertical/smrter).'
+			},
+			{
 				status: 'Roadmap / External',
 				summary:
-					'Dataset export and weight/adapter tuning workshop (happyvertical/smrt#6185 smrt-learning open; private smrt-training-studio repository).'
+					'External GPU weight and LoRA adapter fine-tuning runner (companion smrt-training-studio workshop repository).'
 			}
 		],
 		problems: [
@@ -480,6 +485,19 @@ export class ProjectBrief extends SmrtObject {
 					'DirectiveReviewQueue (@happyvertical/smrt-personas/svelte) requires a human to approve, edit, or reject proposals before persona instructions change.',
 					'@happyvertical/smrt-fields tracks tenant-bucketed submission counts in FieldUsageCounter (pruned via pruneFieldUsageCounters) to inform form defaults and visibility.'
 				]
+			},
+			{
+				title: 'Periodic introspection, 4-rung triage, dataset export & multi-track canaries',
+				status: 'Experimental',
+				packages: ['smrter', 'smrt-cli'],
+				summary:
+					'@happyvertical/smrter closes the tuning loop in-repo with zero-token-when-green daily logs, cheapest-fix-first triage, deterministic Training Studio v1 bundles, and artifact-verified learning tracks.',
+				points: [
+					'DailyLogService and SmrterDailyLogView (@happyvertical/smrter/svelte) summarize per-project windows via monotonic SmrterWatermark cursors with 0 LLM and 0 embedding calls when green, resolving contributing references live against viewer permissions.',
+					'TriageService buckets anomalies across 4 rungs (bug → instruction → tier-drift → model-gap), drafting unprivileged Rung-2 proposals and side-effect-free QuickCheckService receipts while stripping PII on platform-level smrt-internals.',
+					'EvidenceEngine and TrainingStudioExporter harvest audited SmrterCuratedCase rows (@field({ sensitive: true })), reject raw PII/secrets and cross-split near-duplicates, lock sourceGroup -> split permanently, and export deterministic Training Studio v1 datasets (full or training-only).',
+					'ArtifactVerifier, LearningTrackService, and CanaryMonitor enforce separate permissions (smrter.evidence.review, smrter.evidence.export, smrter.tracks.manage), held-out regression gates (pairedRegressions === 0, permissionViolations === 0), separate generation/decision track bindings, and atomic single-track canary rollback (smrt smrter logs | triage | dataset | tracks).'
+				]
 			}
 		],
 		example: {
@@ -553,8 +571,8 @@ export async function recordHumanReview(db: DatabaseInterface, callId: string, l
 		caveats: [
 			{
 				variant: 'warning',
-				title: 'Roadmap / External: no weight or adapter tuning workshop in happyvertical/smrt',
-				body: 'No LoRA or fine-tuning runner, dataset curation studio, or adapter promotion UI ships in happyvertical/smrt today. Issue happyvertical/smrt#6185 (smrt-learning) remains OPEN for reviewed dataset export and adapter rollback contracts, while the weight/adapter tuning studio lives in a separate private repository (smrt-training-studio). The inference tuning guide covers tier, fallback, and key binding only.'
+				title: 'Boundary between @happyvertical/smrter (Experimental) and external GPU training',
+				body: '@happyvertical/smrter ships in happyvertical/smrt today (Experimental) for daily introspection, 4-rung triage, audited evidence curation, deterministic Training Studio v1 dataset export, artifact verification, and canary-guarded multi-track promotion/rollback. Actual GPU weight and LoRA adapter training runs externally in the companion smrt-training-studio workshop.'
 			},
 			{
 				variant: 'note',
@@ -585,7 +603,7 @@ export async function recordHumanReview(db: DatabaseInterface, callId: string, l
 				href: packageRefHref('smrt-cli'),
 				provenance: 'Core & upstream',
 				status: 'Stable',
-				role: 'smrt ai:usage, smrt ai:compare, smrt ai:transcript, smrt prompts:history, smrt doctor --ai [--probe]'
+				role: 'smrt ai:usage, smrt ai:compare, smrt ai:transcript, smrt prompts:history, smrt doctor --ai [--probe], smrt smrter logs|triage|dataset|tracks'
 			},
 			{
 				name: '@happyvertical/smrt-inference',
@@ -613,11 +631,19 @@ export async function recordHumanReview(db: DatabaseInterface, callId: string, l
 				role: 'FieldUsageCounter tenant-bucketed field submission tracking'
 			},
 			{
-				name: 'smrt-learning (#6185) & smrt-training-studio',
-				slug: 'smrt-learning',
-				provenance: 'OPEN issue / separate private repo',
+				name: '@happyvertical/smrter',
+				slug: 'smrter',
+				href: packageRefHref('smrter'),
+				provenance: 'Core & upstream',
+				status: 'Experimental',
+				role: 'DailyLogService, SmrterDailyLogView, 4-rung TriageService, EvidenceEngine, TrainingStudioExporter, ArtifactVerifier, LearningTrackService, CanaryMonitor'
+			},
+			{
+				name: 'smrt-training-studio',
+				slug: 'smrt-training-studio',
+				provenance: 'Companion tuning workshop repository',
 				status: 'Roadmap / External',
-				role: 'Reviewed dataset export contracts and external weight/adapter fine-tuning studio'
+				role: 'External GPU weight and LoRA adapter training consuming smrter Training Studio v1 dataset bundles'
 			}
 		],
 		relatedDocs: [

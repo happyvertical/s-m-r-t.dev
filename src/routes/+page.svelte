@@ -132,9 +132,9 @@
 						<a class="problem-card" href="/why/ai-tuning">
 							<h3>AI calls vanishing into logs you can't learn from</h3>
 							<p>
-								Every prompt version, model call, multi-step run, token count, cost, and quality
-								score is saved in your database—so you can set spend limits, compare models, and use
-								real runs from your software to tune smaller, task-specific models.
+								Every prompt version, model call, run, token count, cost, and quality score is saved
+								in your database—so your app gets <b>smrter</b> over time with zero-token daily checks,
+								4-rung triage, Training Studio dataset export, and canary-guarded tuned models.
 							</p>
 							<span class="card-cta">Follow an AI call to a tuned model →</span>
 						</a>
@@ -503,12 +503,12 @@ registerHostedInferenceGate({ killSwitch, spend }); // enforces kill switch + te
 			<ul class="ways">
 				<li class="way">
 					<span class="tag">in the browser</span>
-					<h3>Plan in build-a-boilerplate</h3>
+					<h3>Launch a demo cookbook or custom stack</h3>
 					<p>
-						Tick the capabilities you want, poke at a working mockup, and export a cookbook file or
-						a prompt for your coding agent.
+						Open one of 16 ready-to-use cookbook apps in your browser—or pick a custom stack in
+						build-a-boilerplate and export a cookbook file or coding-agent prompt.
 					</p>
-					<a class="go" href="/build-a-boilerplate">Open build-a-boilerplate →</a>
+					<a class="go" href="/demo">Explore live demo apps →</a>
 				</li>
 				<li class="way">
 					<span class="tag">one command</span>

@@ -57,11 +57,11 @@ function titleCase(value) {
 		.join(' ');
 }
 
-/** Every installed `@happyvertical/smrt-*` package, in a stable order. */
+/** Every installed `@happyvertical/smrt-*` (and `@happyvertical/smrter`) package, in a stable order. */
 function installedPackages() {
 	if (!existsSync(SCOPE_ROOT)) return [];
 	return readdirSync(SCOPE_ROOT)
-		.filter((name) => name.startsWith('smrt-'))
+		.filter((name) => name.startsWith('smrt-') || name === 'smrter')
 		.filter((name) => existsSync(join(SCOPE_ROOT, name, 'package.json')))
 		.sort();
 }

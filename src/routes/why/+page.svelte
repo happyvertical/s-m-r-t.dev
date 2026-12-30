@@ -130,9 +130,8 @@
 							<td>Hardcoded prompt strings, vendor lock-in, and unsearchable plain-text logs.</td>
 							<td>
 								Structured <code>_smrt_ai_*</code> usage and run tables, live prompt overrides, tier
-								fallbacks, spend gates, and tuning datasets (<a href="/why/ai-tuning"
-									>AI calls &amp; tuning</a
-								>).
+								fallbacks, spend gates, and <code>smrter</code> daily logs, 4-rung triage, dataset
+								export, and canary tracks (<a href="/why/ai-tuning">AI calls &amp; tuning</a>).
 							</td>
 						</tr>
 					</tbody>

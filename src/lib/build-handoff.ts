@@ -1,24 +1,28 @@
 /**
- * The map's selection and its hand-off to build-a-boilerplate (#367).
+ * Hand-off from `/demo` (ready-made cookbooks and custom capability selection)
+ * into `build-a-boilerplate` (#367, #462).
  *
- * The planner's own URL selection (`?p=`) names packages, not recipes, and the
- * mounted `Planner` does not read it, so a recipe selection cannot travel in
- * it. The site names features in `?features=` instead and the build page
- * switches their recipes on through the planner's public controller
- * (`add_recipes`). The selection itself lives in sessionStorage so a showcase
- * visit and Back keep it.
+ * - `?cookbook=<id>` launches a curated library cookbook straight into its
+ *   live assembled application workspace.
+ * - `?features=<id,id,...>` resets any active demo cookbook and switches on the
+ *   planner recipes behind the chosen capabilities.
+ * - `?custom=1` resets any active demo cookbook and opens the planner's
+ *   custom recipe picker directly.
  */
 
+import { getLibraryCookbook } from '@happyvertical/smrt-planner/core';
 import { BUILD_PATH } from '$lib/data/doors';
 import { features, getFeature } from '$lib/data/features';
 
 export { BUILD_PATH };
+export const COOKBOOK_PARAM = 'cookbook';
+export const CUSTOM_PARAM = 'custom';
 export const FEATURES_PARAM = 'features';
 const STORAGE_KEY = 'smrt-map-selection';
 
 const featureIds = new Set(features.map((feature) => feature.id));
 
-/** Known feature ids only, de-duplicated, in the map's own order. */
+/** Known feature ids only, de-duplicated, in the catalog's own order. */
 export function normalizeSelection(ids: Iterable<string>): string[] {
 	const wanted = new Set(ids);
 	return features.filter((feature) => wanted.has(feature.id)).map((feature) => feature.id);
@@ -27,6 +31,31 @@ export function normalizeSelection(ids: Iterable<string>): string[] {
 export function buildHref(ids: Iterable<string>): string {
 	const selected = normalizeSelection(ids);
 	return selected.length ? `${BUILD_PATH}?${FEATURES_PARAM}=${selected.join(',')}` : BUILD_PATH;
+}
+
+/** Direct URL to launch a ready-to-go cookbook application in the browser. */
+export function cookbookHref(id: string): string {
+	return `${BUILD_PATH}?${COOKBOOK_PARAM}=${encodeURIComponent(id)}`;
+}
+
+/** Direct URL to open the custom planner, pre-seeded with `ids` or blank. */
+export function customPlannerHref(ids: Iterable<string> = []): string {
+	const selected = normalizeSelection(ids);
+	return selected.length
+		? `${BUILD_PATH}?${FEATURES_PARAM}=${selected.join(',')}`
+		: `${BUILD_PATH}?${CUSTOM_PARAM}=1`;
+}
+
+/** Known library cookbook id from `window.location.search`, or `null`. */
+export function parseCookbookId(search: string): string | null {
+	const raw = new URLSearchParams(search).get(COOKBOOK_PARAM)?.trim() ?? '';
+	if (!raw) return null;
+	return getLibraryCookbook(raw)?.id ?? null;
+}
+
+/** True when `?custom=1` asks for a clean blank planner session. */
+export function isCustomPlannerReset(search: string): boolean {
+	return new URLSearchParams(search).get(CUSTOM_PARAM) === '1';
 }
 
 export function parseFeatures(search: string): string[] {
@@ -84,7 +113,7 @@ export function noticeFor(ids: string[]): { on: string | null; off: string | nul
 	const { mapped, unmapped } = splitSelection(ids);
 	return {
 		on: mapped.length ? `Switched on: ${mapped.map(wordFor).join(', ')}` : null,
-		off: unmapped.length ? `Not in the planner yet: ${unmapped.map(wordFor).join(', ')}` : null
+		off: unmapped.length ? `Add via CLI or code: ${unmapped.map(wordFor).join(', ')}` : null
 	};
 }
 
@@ -108,43 +137,13 @@ export function seedFor(ids: string[]): {
 	}
 	const total = mapped.length + unmapped.length;
 	return {
-		id: `map-selection:${ids.join(',')}`,
+		id: `custom-selection:${ids.join(',')}`,
 		messages: [
-			{ role: 'user', content: `I picked these features on the smrt map: ${picked}.` },
+			{ role: 'user', content: `I picked these capabilities for a custom smrt app: ${picked}.` },
 			{
 				role: 'assistant',
 				content: `${parts.join(' ')} Tell me what your app is for and who uses it, and I will ask what I still need to know about ${total === 1 ? 'it' : 'them'}.`
 			}
 		]
 	};
-}
-
-/**
- * The warp hand-off (#373): the map sets this flag just before it navigates, so
- * the planner page grows in only when the visitor arrives from the map. The
- * page reads and clears it, so Back, reload and a shared link never replay it.
- * The value is a timestamp, so a flag left behind by an aborted navigation
- * expires.
- */
-export const WARP_KEY = 'smrt:warp';
-const WARP_MAX_AGE_MS = 15_000;
-
-export function markWarp(now = Date.now()): void {
-	try {
-		sessionStorage.setItem(WARP_KEY, String(now));
-	} catch {
-		// Storage can be blocked; the planner then simply appears.
-	}
-}
-
-/** True once, when the map just warped here; clears the flag either way. */
-export function takeWarp(now = Date.now()): boolean {
-	try {
-		const raw = sessionStorage.getItem(WARP_KEY);
-		sessionStorage.removeItem(WARP_KEY);
-		const at = Number(raw);
-		return raw !== null && Number.isFinite(at) && now - at >= 0 && now - at <= WARP_MAX_AGE_MS;
-	} catch {
-		return false;
-	}
 }

@@ -36,7 +36,7 @@
 				</p>
 				<p class="cta">
 					<a class="btn" href={BUILD_PATH}>Open build-a-boilerplate</a>
-					<a class="btn quiet" href={DEMO_PATH}>Pick features on the map first</a>
+					<a class="btn quiet" href={DEMO_PATH}>Browse ready-to-go demo cookbooks</a>
 				</p>
 			</div>
 			<div class="tool-side">

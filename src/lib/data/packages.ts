@@ -1209,6 +1209,43 @@ export const packages: SmrtPackage[] = [
 	),
 	definePackage(
 		'Agents & runtime',
+		'smrter',
+		'Periodic introspection, viewer-scoped daily logs, four-rung triage, Training Studio dataset export, and canary-guarded model tracks.',
+		{
+			kind: 'runtime',
+			status: 'experimental',
+			highlights: [
+				'Daily introspection passes use zero model or embedding calls whenever a window is green',
+				'Four-rung triage classifies issues into bug, instruction, tier-drift, and model-gap buckets',
+				'Audited transcript harvesting locks splits permanently and exports deterministic Training Studio v1 bundles',
+				'Artifact-gated learning tracks check held-out evaluations and roll back breaching canaries'
+			],
+			components: ['SmrterDailyLogView'],
+			componentImport: '@happyvertical/smrter/svelte',
+			details: [
+				{
+					title: 'Zero-token daily logs and viewer scoping',
+					body: 'DailyLogService advances monotonic watermarks across runs, usage, outcomes, questions, jobs, and feedback. A green window makes zero LLM or embedding calls. Anomalous windows can generate one tracked narrative summary. SmrterDailyLogView renders counts, triage items, questions, and viewer-authorized evidence.'
+				},
+				{
+					title: 'Four-rung triage ladder and quick checks',
+					body: 'TriageService classifies recurring signals cheapest-fix-first: bug, instruction, tier-drift, and model-gap. Platform-wide triage strips tenant and user identifiers through a structural envelope. Instruction triage drafts unprivileged directive proposals for human review. QuickCheckService records evaluation receipts without mutating facts, decisions, or routing.'
+				},
+				{
+					title: 'Audited evidence and Training Studio v1 export',
+					body: 'EvidenceEngine reads transcripts through audited core readers and rejects raw secrets, PII, or cross-split near-duplicates. Each source group locks permanently to train, validation, or test across tracks and tombstones. TrainingStudioExporter emits deterministic UTF-8 bundles in full or training-only mode.'
+				},
+				{
+					title: 'Multi-track promotion, canaries, and separate permissions',
+					body: 'ArtifactVerifier checks candidate limits and held-out evaluations with zero paired regressions or permission violations. LearningTrackService binds generation and decision tracks separately. CanaryMonitor watches cohort comparisons and opens an urgent rollback question or reverts only the breaching track. Separate permissions guard review, export, and track management.'
+				}
+			],
+			surfaceNote:
+				'The smrter persistence models declare no generated REST, CLI, or MCP routes. Operators use smrt smrter commands and permission-checked services.'
+		}
+	),
+	definePackage(
+		'Agents & runtime',
 		'smrt-jobs',
 		'Persistent background work, schedules, retries, runners, queue controls, and operational visibility.',
 		{

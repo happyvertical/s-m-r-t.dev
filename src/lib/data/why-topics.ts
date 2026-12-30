@@ -92,7 +92,7 @@ export const whyNavEntries: readonly WhyNavEntry[] = [
 		cardTitle: "AI calls vanishing into logs you can't learn from",
 		href: '/why/ai-tuning',
 		summary:
-			'Capture every model call, prompt override, multi-step run, cost, and evaluation in your database—then turn real traffic into tuned app-specific models.'
+			'Capture every model call, prompt override, run, cost, and evaluation in your database—then let smrter run zero-token daily checks, four-rung triage, dataset export, and canary-guarded model tracks.'
 	}
 ];
 
@@ -528,8 +528,16 @@ const turn = await runHeadlessToolTurn({
 		usualPain:
 			'You launch on an expensive frontier model to move fast, scatter prompts across dozens of handlers, and then realize you have zero structured dataset, evaluations, or routing layer when it is time to cut latency and cost.',
 		smrtFix:
-			"Every call, multi-step run, prompt version, token count, cost, transcript, and evaluation lands in `_smrt_ai_*` tables in your database—powering live prompt arenas, quality-tier model routing, spend kill-switches, and dataset preparation for HappyVertical's model tuning workshop.",
+			"Every call, multi-step run, prompt version, token count, cost, transcript, and evaluation lands in `_smrt_ai_*` tables in your database—powering live prompt arenas, quality-tier routing, spend kill-switches, and `@happyvertical/smrter`'s daily introspection, four-rung triage, Training Studio dataset export, and canary-guarded model promotion.",
 		screenshots: [
+			{
+				src: '/screenshots/why/smrter-daily-log.png',
+				alt: 'SmrterDailyLogView showing a daily introspection window, run and token totals, 4-rung triage items, inline reviewer question, and viewer-scoped evidence',
+				chromeTitle: 'Daily introspection, 4-rung triage & canary watch · @happyvertical/smrter',
+				badge: 'Experimental · 0 LLM calls when green',
+				caption:
+					'SmrterDailyLogView summarizing a 24-hour workspace window: run counts and spend, cheapest-fix-first 4-rung triage (bug, instruction, tier-drift, model-gap), inline reviewer questions, and live permission-scoped evidence.'
+			},
 			{
 				src: '/screenshots/why/inference-tiers-usage.png',
 				alt: 'InferenceUsageTable and InferenceSettingsPanel showing recorded AI call counts, tokens, costs, evaluations, transcripts, and tier routing',
@@ -619,15 +627,41 @@ const rendered = await resolvePrompt(triagePrompt.key, {
 			},
 			{
 				step: 'Stage 05',
-				title: 'From captured production runs to tuned app-specific models (Tuning Workshop)',
+				title:
+					'Zero-token-when-green daily introspection & the 4-rung triage ladder (`@happyvertical/smrter` · Experimental)',
 				plain:
-					"Because every prompt key, input/output transcript, tier label, and human evaluation score is already structured in `_smrt_ai_*`, you don't start from zero when a high-volume workflow is ready for its own specialized model.",
+					'Most days your software runs fine, so burning AI tokens just to inspect yesterday’s logs is wasted budget. `@happyvertical/smrter` sweeps new runs, usage, outcomes, and feedback with monotonic watermarks—spending zero model calls whenever a window is green—and sorts real problems cheapest-fix-first before anyone reaches for fine-tuning.',
 				bullets: [
-					'Start on a `great` or `best` frontier tier while launching your product so quality is high from day one and every reviewed run builds your golden evidence set.',
-					"Export high-scoring, redacted prompt/completion pairs and human corrections into HappyVertical's companion tuning workshop (`smrt-training-studio`) to train or distill a fast, task-specific adapter or local model.",
-					"Point that prompt's `cheap` or `good` tier alias at your newly tuned model in `InferenceSettingsPanel` (with automatic hosted fallback if the local/tuned endpoint is busy)—zero application code changes required."
+					'`DailyLogService.runDailyIntrospectionPass()` (`smrt smrter logs`) makes 0 LLM and 0 embedding calls on healthy windows, generating an optional tracked narrative summary only when anomalies appear and rendering viewer-authorized results in `SmrterDailyLogView`.',
+					'**Rung 1 — `bug`**: deterministic tool, schema, or retrieval bugs (redacted through a zero-PII `StructuralEnvelope` on platform-level `smrt-internals` signals).',
+					'**Rung 2 — `instruction`**: prompt or persona drift—drafting unprivileged `DirectiveProposal` candidates for human approval without permission to self-activate.',
+					'**Rung 3 — `tier-drift`**: tasks pointed at the wrong quality tier, verified safely with side-effect-free `QuickCheckService` evaluation receipts.',
+					'**Rung 4 — `model-gap`**: genuine capability, latency, or cost gaps where a task-specific tuned model earns its keep (`smrt smrter triage`).'
 				],
-				note: "Readiness boundary: All `_smrt_ai_*` telemetry tables, evaluations, `smrt-prompts` (`PromptSettingsPanel`, `PromptArenaPanel`), `smrt-inference` tier routing/spend gates, and `smrt-personas` (`DirectiveReviewQueue`) ship in the open-source monorepo today. Open dataset redaction/export/promotion contracts are tracked in `smrt-learning` (happyvertical/smrt#6185), while GPU weight/adapter training runs in HappyVertical's companion tuning workshop (`smrt-training-studio`)."
+				filename: 'Terminal — daily introspection & 4-rung triage',
+				code: `$ smrt smrter logs --project support-ops --limit 3
+Window       Status     Runs   Calls   Cost     LLM Introspection   Open Triage
+2026-12-30   green      1,420  3,110   $0.84    0 calls             0
+2026-12-29   degraded   1,385  3,490   $4.92    1 call              3 (1 instruction, 1 tier-drift, 1 model-gap)
+
+$ smrt smrter triage --project support-ops --status open
+Rung  Category     Prompt                 Occurrences  Summary
+2     instruction  support.draft_reply    14           Refund policy edge case drafted into DirectiveReviewQueue
+3     tier-drift   billing.dispute_note   38           Great tier passing QuickCheck on good tier (-68% cost)
+4     model-gap    support.triage_case    112          Ready for curated Training Studio v1 dataset export`
+			},
+			{
+				step: 'Stage 06',
+				title: 'Audited Training Studio v1 dataset export, multi-track promotion & canary rollback',
+				plain:
+					'When Rung 4 confirms a real model gap, `@happyvertical/smrter` harvests audited `(prompt, chosenOutput, rejectedOutput?)` cases, exports deterministic bundles for HappyVertical’s tuning workshop, and guards live promotion with held-out gates and per-track canaries.',
+				bullets: [
+					'`EvidenceEngine` reads transcripts exclusively through audited core readers, rejects raw secrets, PII, unverified outputs, and cross-split near-duplicates, and permanently locks each `sourceGroup → split` (`train`, `val`, `test`) across all tracks and tombstones.',
+					'`TrainingStudioExporter` (`smrt smrter dataset`) emits SHA-256-verified Training Studio v1 UTF-8 bundles (`full` or `training-only` with zero held-out test rows) for external training in `smrt-training-studio`.',
+					'`ArtifactVerifier` and `LearningTrackService` (`smrt smrter tracks`) separate `generation` and `decision` tracks (`prompt-only`, `sft-lora`, `dpo-lora`, `decision-probe`), requiring held-out evaluation proof (`netWins >= minNetWins`, `pairedRegressions === 0`, `permissionViolations === 0`) and forbidding stacked LoRA adapters.',
+					'Three distinct permissions (`smrter.evidence.review`, `smrter.evidence.export`, `smrter.tracks.manage`) keep review, export, and promotion separate—while `CanaryMonitor` watches live cohorts and atomically reverts only the breaching track if quality slips.'
+				],
+				note: "Readiness boundary: All `_smrt_ai_*` telemetry tables, `smrt-prompts`, `smrt-inference` tier routing/spend gates, `smrt-personas`, and `@happyvertical/smrter` (`Experimental`: daily logs, 4-rung triage, audited Training Studio v1 dataset export, artifact-verified multi-track promotion, and canary rollback) ship in the open-source monorepo today. GPU weight and LoRA adapter training runs externally in HappyVertical's companion tuning workshop (`smrt-training-studio`)."
 			}
 		],
 		related: [

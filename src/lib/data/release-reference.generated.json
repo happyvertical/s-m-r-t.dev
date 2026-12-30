@@ -7,12 +7,12 @@
 		{
 			"label": "PersonaMessagingService.send",
 			"name": "@happyvertical/smrt-messages",
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"importPath": "@happyvertical/smrt-messages",
-			"artifact": "https://npm.happyvertical.com/@happyvertical/smrt-messages/-/smrt-messages-0.80.12.tgz",
+			"artifact": "https://npm.happyvertical.com/@happyvertical/smrt-messages/-/smrt-messages-0.81.5.tgz",
 			"sourcePath": "dist/services/PersonaMessagingService.d.ts",
 			"description": "Resolves a persona-owned route and delivers a persisted outbound message.",
-			"integrity": "sha512-Ka3/eNLmHIj/IHlzfrDFjhZUYzmLvEh3zrgb8Hkky1L9CAUEhPuxsX8Txtyg85zY03Md0bTRSLAFf1wtvbke0g==",
+			"integrity": "sha512-QwHvcWFBnwMa2L4lmbzHM5JhPlyTMRjB7aknQmUSxRNsDXBc3SOeY5WseYJiDj9DqEAEgsBGa4a6rZ7P5ONOYA==",
 			"declarationDigest": "7cfde573da097872968ee72c63d7f6f19c12421ab335eb29845f899dcda847df",
 			"signatures": [
 				"send(input: SendPersonaMessageOptions): Promise<PersonaMessageSendResult>"
@@ -37,13 +37,13 @@
 		{
 			"label": "Invoice.markSent",
 			"name": "@happyvertical/smrt-commerce",
-			"version": "0.80.12",
+			"version": "0.81.5",
 			"importPath": "@happyvertical/smrt-commerce",
-			"artifact": "https://npm.happyvertical.com/@happyvertical/smrt-commerce/-/smrt-commerce-0.80.12.tgz",
+			"artifact": "https://npm.happyvertical.com/@happyvertical/smrt-commerce/-/smrt-commerce-0.81.5.tgz",
 			"sourcePath": "dist/models/Invoice.d.ts",
 			"description": "Mark invoice as sent",
-			"integrity": "sha512-mfOSS08/DidFm6tdENR8RnFSGztWomkM4o956/n+Io8Ky9beII3wYqkaufaAEdYU+QcFH7LzUigqsgnufpxQPQ==",
-			"declarationDigest": "7e12ebeac966e401dea1f509152d6ee2d43fbf79b452ab6b6a4a2857921b021c",
+			"integrity": "sha512-K3By0vogNdWKcXim8MUoXZqW9DZkknYIMhL+G8152vuK6fkdIXxPThsCgXPbEOtV1aS8gswbblB7r44tFWqKUg==",
+			"declarationDigest": "9e78c081a1fdd978777d6a57e7a16d4c89864081f8ad7a6e41f4ea324c2b9265",
 			"signatures": [
 				"markSent(): void"
 			],

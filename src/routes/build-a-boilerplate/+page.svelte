@@ -1,9 +1,17 @@
 <script lang="ts">
 	import { siteUrl } from '$lib/site';
 	import { onMount } from 'svelte';
-	import { TOOLS_PATH } from '$lib/data/doors';
+	import { BUILD_PATH, DEMO_PATH } from '$lib/data/doors';
 	import SEO from '$lib/components/SEO.svelte';
-	import { noticeFor, parseFeatures, recipesFor, seedFor, takeWarp } from '$lib/build-handoff';
+	import {
+		isCustomPlannerReset,
+		noticeFor,
+		parseCookbookId,
+		parseFeatures,
+		recipesFor,
+		seedFor
+	} from '$lib/build-handoff';
+	import { findDemoCookbookName } from '$lib/data/demo-cookbooks';
 
 	// This page is called build-a-boilerplate; the package keeps its name.
 	// `Planner` is the complete planner: the framework's own cookbook-driven
@@ -23,67 +31,73 @@
 	type PlannerHandle = import('@happyvertical/smrt-planner').PlannerHandle;
 	type PlannerConversationSeed = import('@happyvertical/smrt-planner').PlannerConversationSeed;
 
-	// A selection from the front-page map (`?features=`, #367), read after
-	// mount so the prerender never depends on the query. The planner's own
-	// `?p=` names packages, so the recipes go in through its controller.
+	// Arrival intent from `/demo` (`?cookbook=`, `?features=`, or `?custom=1`),
+	// read after mount so static prerendering never depends on query parameters.
+	let activeCookbookId = $state<string | null>(null);
 	let selected = $state.raw<string[]>([]);
+	let startBlankCustom = $state(false);
+
+	const activeCookbookName = $derived(findDemoCookbookName(activeCookbookId));
 	const initialConversation = $derived<PlannerConversationSeed | undefined>(
 		selected.length ? seedFor(selected) : undefined
 	);
 
-	// The one-line landing notice: what the selection switched on, no model
-	// needed. The visitor can dismiss it.
+	// The one-line landing notice: which cookbook or custom capabilities are active.
 	let noticeOpen = $state(true);
-
-	// Arriving from the map's warp (#373): the planner grows from a point to
-	// full size, and the notice waits until it has. Reduced motion, Back, a
-	// reload and a shared link skip it.
-	const GROW_MS = 1100;
-	let host: HTMLElement | undefined = $state();
-	let arriving = $state(false);
-	let grown = $state(true);
-	const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	function grow(node: HTMLElement) {
-		if (typeof node.animate !== 'function') return;
-		arriving = true;
-		grown = false;
-		const finish = () => {
-			arriving = false;
-			grown = true;
-		};
-		node
-			.animate(
-				[
-					{ transform: 'scale(0.04)', opacity: 0 },
-					{ opacity: 1, offset: 0.33 },
-					{ transform: 'scale(1)', opacity: 1 }
-				],
-				{ duration: GROW_MS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
-			)
-			.finished.then(finish, finish);
-	}
 	const notice = $derived(noticeFor(selected));
 
-	async function onready({ controller, openAssistant }: PlannerHandle) {
-		const ids = recipesFor(selected);
-		if (ids.length) await controller.run({ name: 'add_recipes', input: { ids } });
-		// Opens only once an inference mode is ready; until then the planner's
-		// own AI setup page is where the visitor starts.
+	async function onready({ controller, openAssistant, reset }: PlannerHandle) {
+		if (activeCookbookId) {
+			reset?.({ silent: true });
+			const applied = controller.run({
+				name: 'apply_cookbook',
+				input: { id: activeCookbookId, replace: true }
+			});
+			if (applied.ok) {
+				const firstSection = controller.snapshot().sections[0]?.id;
+				if (firstSection) {
+					controller.run({ name: 'focus', input: { section: firstSection } });
+				}
+			}
+			window.history.replaceState(null, '', `${BUILD_PATH}${window.location.hash}`);
+			return;
+		}
+
+		if (selected.length) {
+			reset?.({ silent: true });
+			const ids = recipesFor(selected);
+			if (ids.length) {
+				controller.run({ name: 'add_recipes', input: { ids } });
+				const firstSection = controller.snapshot().sections[0]?.id;
+				if (firstSection) {
+					controller.run({ name: 'focus', input: { section: firstSection } });
+				}
+			} else {
+				controller.run({ name: 'focus', input: { tab: 'recipes' } });
+			}
+			window.history.replaceState(null, '', `${BUILD_PATH}${window.location.hash}`);
+			await openAssistant?.();
+			return;
+		}
+
+		if (startBlankCustom) {
+			reset?.({ silent: true });
+			controller.run({ name: 'focus', input: { tab: 'recipes' } });
+			window.history.replaceState(null, '', `${BUILD_PATH}${window.location.hash}`);
+			return;
+		}
+
 		await openAssistant?.();
 	}
 
-	// The way back to the tools index, rendered by the planner at the start of its own
-	// header beside the brand; the site header above it holds the rest.
-	const backLink = { href: TOOLS_PATH, label: 'Back to tools' };
+	// Return directly to the `/demo` cookbook index and custom stack chooser.
+	const backLink = { href: DEMO_PATH, label: 'Demo & cookbooks' };
 
 	// On-device inference first: the AI page offers to download a small model
 	// (WebLLM) into the visitor's browser, so nothing leaves their device and
 	// no key is needed. Bringing their own OpenAI-compatible endpoint stays as
 	// the deliberate alternative, narrowed to a local Ollama or an address they
-	// type; any key is held in memory for the tab only, the policy the planner
-	// documents for a public host. The site runs no model and has no server
-	// endpoint, so no `host` mode. The browser model list is the package's.
-	// Nothing here is a secret or an address.
+	// type; any key is held in memory for the tab only.
 	const inference: PlannerInference = {
 		mode: 'browser',
 		alternatives: ['byo'],
@@ -93,9 +107,24 @@
 
 	onMount(() => {
 		let cancelled = false;
-		selected = parseFeatures(window.location.search);
-		// Read and clear even when motion is reduced, so the flag never lingers.
-		if (takeWarp() && !reducedMotion() && host) grow(host);
+		const search = window.location.search;
+		activeCookbookId = parseCookbookId(search);
+		selected = activeCookbookId ? [] : parseFeatures(search);
+		startBlankCustom = !activeCookbookId && selected.length === 0 && isCustomPlannerReset(search);
+
+		// Clear any stale `#/configure` fragment before mounting when launching a
+		// ready-to-go cookbook or feature-seeded app so `defaultRoute` opens the
+		// live application workspace rather than configuration tabs.
+		if ((activeCookbookId || selected.length) && window.location.hash.startsWith('#/configure')) {
+			window.history.replaceState(null, '', `${window.location.pathname}${search}`);
+		} else if (startBlankCustom) {
+			window.history.replaceState(
+				null,
+				'',
+				`${window.location.pathname}${search}#/configure/recipes/`
+			);
+		}
+
 		import('@happyvertical/smrt-planner').then(
 			(planner) => {
 				if (!cancelled) Planner = planner.Planner;
@@ -112,18 +141,36 @@
 
 <SEO
 	title="build-a-boilerplate"
-	description="Add recipes or packages and an app mock-up assembles around them: navigation, list views, forms and help per model. Its Export tab gives you two ways out: download the cookbook and run smrt cookbook apply on the file to create a project, or copy a prompt that has your coding agent build the app from it."
+	description="Explore a ready-to-run cookbook app or assemble your own custom stack in the browser: navigation, list views, staged forms, reports, and help per model. Export the cookbook JSON or copy a coding-agent prompt to scaffold a project."
 	url={siteUrl('/build-a-boilerplate')}
 />
 
-<div class="planner-page" class:arriving>
-	<section class="planner-host" aria-label="build-a-boilerplate" bind:this={host}>
+<div class="planner-page">
+	<section class="planner-host" aria-label="build-a-boilerplate">
 		<h1 class="planner-page__title">build-a-boilerplate</h1>
-		{#if grown && selected.length && noticeOpen && (notice.on || notice.off)}
+		{#if noticeOpen}
 			<div class="planner-notice" role="status">
 				<p>
-					{#if notice.on}<span>{notice.on}</span>{/if}
-					{#if notice.off}<span>{notice.off}</span>{/if}
+					{#if activeCookbookName}
+						<span>
+							<b>{activeCookbookName} is ready to explore.</b> Click around the menu on the left,
+							edit any sample record, or open the <b>chat bubble</b> in the top right to ask the assistant
+							for help.
+						</span>
+					{:else if selected.length && (notice.on || notice.off)}
+						{#if notice.on}<span>{notice.on}</span>{/if}
+						{#if notice.off}<span>{notice.off}</span>{/if}
+					{:else}
+						<span>
+							<b>Want to talk to the app?</b> Open the <b>chat bubble</b> in the top right to ask the
+							assistant to add features, move things around, or change the look.
+						</span>
+					{/if}
+					<span>
+						Since this demo runs right in your browser with no server behind it, chatting loads a
+						small starter model first—in a real app, your assistant runs on a full-strength model
+						that's much smarter.
+					</span>
 				</p>
 				<button type="button" aria-label="Dismiss" onclick={() => (noticeOpen = false)}>
 					<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -138,6 +185,7 @@
 					basePath="/build-a-boilerplate"
 					persistence="self"
 					themeControls
+					headerNav="labelled"
 					defaultTitle="build-a-boilerplate"
 					{inference}
 					{backLink}
@@ -150,7 +198,7 @@
 				<p class="planner-status" role="status">Loading build-a-boilerplate…</p>
 				<p class="planner-status">
 					Add recipes or packages and an app mock-up assembles around them: navigation, list views,
-					forms and help per model. Its Export tab gives you two ways out: download the cookbook and
+					forms and help per model. Its Build tab gives you two ways out: download the cookbook and
 					run smrt cookbook apply on the file to create a project, or copy a prompt that has your
 					coding agent build the app from it.
 				</p>
@@ -173,14 +221,6 @@
 		background: var(--site-paper);
 		color: var(--site-ink);
 	}
-	/* While the planner grows in it is still on the map's night sky, or on the
-	   white-out the light scheme's flight ends in (#381). */
-	.planner-page.arriving {
-		background: #0a0604;
-	}
-	:global(html[data-color-scheme='light']) .planner-page.arriving {
-		background: #fff;
-	}
 	.planner-page__title {
 		position: absolute;
 		width: 1px;
@@ -199,8 +239,7 @@
 	   bottom bar) unless the host sets --smrt-admin-shell-block-size, which is
 	   inherited and so crosses the planner's own theme provider. The frame is a
 	   size container, so 100cqb is the frame's height under the site header and
-	   the notice. The loading and error paragraphs are the frame's other
-	   children and keep their own size. */
+	   the notice. */
 	.planner-frame {
 		flex: 1;
 		min-height: 0;
@@ -212,7 +251,7 @@
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.5rem 1rem;
-		background: var(--site-paper);
+		background: var(--site-surface);
 		color: var(--site-ink);
 		border-bottom: 1px solid var(--site-line, currentColor);
 		font-size: 0.9rem;

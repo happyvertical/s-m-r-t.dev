@@ -43,6 +43,7 @@ const DATA_DIR = join(ROOT, 'src', 'lib', 'data');
 
 const SCOPE = '@happyvertical';
 const PREFIX = 'smrt-';
+const isSmrtPackage = (name) => name.startsWith(`${SCOPE}/${PREFIX}`) || name === `${SCOPE}/smrter`;
 
 /**
  * The per-package file the site's prose is written against, named only in the
@@ -115,7 +116,7 @@ export function collectInstalled(root) {
 	/** @type {Map<string, { version: string, agentsMd: string | null }>} */
 	const packages = new Map();
 	for (const pkg of index.packages ?? []) {
-		if (typeof pkg.name !== 'string' || !pkg.name.startsWith(`${SCOPE}/${PREFIX}`)) continue;
+		if (typeof pkg.name !== 'string' || !isSmrtPackage(pkg.name)) continue;
 		if (typeof pkg.version !== 'string') continue;
 		packages.set(pkg.name, {
 			version: pkg.version,
@@ -138,7 +139,8 @@ export function collectInstalled(root) {
  * tooling.ts, so neither can match. The trailing lookahead then rejects a slug
  * that is merely a prefix of a longer word.
  */
-const PACKAGE_LITERAL = /(?:['"`])(?:@happyvertical\/)?(smrt-[a-z0-9]+(?:-[a-z0-9]+)*)(?=['"`/:])/g;
+const PACKAGE_LITERAL =
+	/(?:['"`])(?:@happyvertical\/)?(smrter|smrt-[a-z0-9]+(?:-[a-z0-9]+)*)(?=['"`/:])/g;
 
 /**
  * Which data files name each package.

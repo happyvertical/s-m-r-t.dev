@@ -25,6 +25,7 @@ import { join } from 'node:path';
 
 const SCOPE = '@happyvertical';
 const SCOPE_PREFIX = `${SCOPE}/smrt-`;
+const isSmrtPackage = (name) => name.startsWith(SCOPE_PREFIX) || name === `${SCOPE}/smrter`;
 const DEFAULT_REGISTRY = 'https://npm.happyvertical.com';
 const LOCAL_SPEC = /^(file:|link:|workspace:)/;
 
@@ -135,7 +136,7 @@ for (const field of ['dependencies', 'devDependencies']) {
 	const deps = pkg[field];
 	if (!deps) continue;
 	for (const [name, spec] of Object.entries(deps)) {
-		if (!name.startsWith(SCOPE_PREFIX)) continue;
+		if (!isSmrtPackage(name)) continue;
 		if (LOCAL_SPEC.test(spec)) {
 			if (checkOnly) {
 				targets.push({ name, field, current: spec });

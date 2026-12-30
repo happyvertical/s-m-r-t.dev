@@ -24,18 +24,20 @@
 		<h2 id="evaluator-tracks" class="sr">Three ways to build</h2>
 		<div class="tracks">
 			<section class="track-card" aria-labelledby="track-browser">
-				<span class="tag">01 · Plan in the browser</span>
-				<h3 id="track-browser">build-a-boilerplate</h3>
+				<span class="tag">01 · Try or plan in the browser</span>
+				<h3 id="track-browser">Cookbook demos &amp; build-a-boilerplate</h3>
 				<p>
-					Tick the capabilities you want, test a live mockup right in your browser, and export a
-					cookbook file or a structured coding-agent prompt with nothing to install.
+					Launch one of 16 ready-to-go cookbook apps directly in your browser, or choose a custom
+					stack of capabilities and export a cookbook file or coding-agent prompt with nothing to
+					install.
 				</p>
 				<div class="actions">
-					<a class="btn" href="/build-a-boilerplate">Open build-a-boilerplate</a>
-					<a class="btn quiet" href="/demo">Explore the feature map</a>
+					<a class="btn" href="/demo">Browse live demo apps</a>
+					<a class="btn quiet" href="/build-a-boilerplate?custom=1">Custom stack in planner</a>
 				</div>
 				<p class="track-note">
-					Also see <a href="/tools">the developer tools index</a>.
+					Also see <a href="/tools">the developer tools index</a> and direct
+					<a href="/build-a-boilerplate">build-a-boilerplate</a> workspace.
 				</p>
 			</section>
 

@@ -238,12 +238,21 @@ const startItem: NavigationItem = {
 	keywords: ['build', 'start', 'quickstart', 'smrt-start', 'playground', 'build-a-boilerplate']
 };
 
-/** The map flow (map, selection, warp into build-a-boilerplate), moved from `/`. */
+/** The interactive demo index: ready-to-go cookbook apps plus custom capability & package chooser. */
 const demoItem: NavigationItem = {
 	label: 'Demo',
 	href: DEMO_PATH,
-	description: 'Pick features on the map, then send the selection to build-a-boilerplate.',
-	keywords: ['demo', 'features map', 'map', 'galaxy', 'selection', 'warp']
+	description:
+		'Launch ready-to-go cookbook apps in your browser, or pick a custom stack of capabilities and packages for build-a-boilerplate.',
+	keywords: [
+		'demo',
+		'cookbooks',
+		'demo apps',
+		'custom stack',
+		'package chooser',
+		'features map',
+		'build-a-boilerplate'
+	]
 };
 
 /** The tools index; build-a-boilerplate is listed there. */

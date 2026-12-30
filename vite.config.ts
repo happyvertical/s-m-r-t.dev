@@ -63,7 +63,8 @@ export default defineConfig({
 			'@happyvertical/smrt-ui',
 			'@happyvertical/smrt-svelte',
 			'@happyvertical/smrt-planner',
-			'@happyvertical/smrt-playground'
+			'@happyvertical/smrt-playground',
+			'@happyvertical/smrter'
 		],
 		// `@happyvertical/utils` (reached through smrt-ui, excluded above) default-
 		// imports the CommonJS `pluralize`. Served unbundled, that import has no
